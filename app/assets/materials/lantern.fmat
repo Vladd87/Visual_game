@@ -169,13 +169,14 @@ fragment {
     float ink = 0.0;
     if (side < 0.5) {
       // M11: 平和 on panels 0 and 2, 心 on 1 and 3, about 4 cm a character.
-      // Seen from outside, u runs right to left: mirror it.
+      // Seen from outside, u runs left to right (round 43's A/B critic read
+      // the mirrored 和 of an earlier flip as 咊).
       bool two = fract(panel * 0.5) < 0.25;
       float cw = 0.4, ch = 0.31;
       float c0 = two ? 0.9 - ch * 2.0 : 0.47;
       float rows = two ? 2.0 : 1.0;
       float row = floor((v - c0) / ch);
-      vec2 q = vec2(0.5 - (u - 0.5) / cw, fract((v - c0) / ch));
+      vec2 q = vec2((u - 0.5) / cw + 0.5, fract((v - c0) / ch));
       if (row >= 0.0 && row < rows && abs(u - 0.5) < cw * 0.5) {
         int id = two ? (row > 0.5 ? 0 : 1) : 2;
         ink = Kanji(q, id);
