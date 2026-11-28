@@ -830,8 +830,12 @@ class GameScene {
 
     // Lantern: bob and sway on the water, yaw from the sim.
     final bob = 0.004 * math.sin(realTime * 2.1) + 0.002 * math.sin(realTime * 3.7 + 1);
-    final tiltX = 0.05 * math.sin(realTime * 1.6 + 0.4);
-    final tiltZ = 0.05 * math.sin(realTime * 1.3);
+    // M11: plus a small standing lean: a paper lantern rides a little
+    // askew on its tray, never dead upright (round 43 critics). `?lean=0`
+    // holds it level.
+    final lean = _tune('lean', 1.0);
+    final tiltX = 0.05 * math.sin(realTime * 1.6 + 0.4) + 0.055 * lean;
+    final tiltZ = 0.05 * math.sin(realTime * 1.3) - 0.035 * lean;
     _lantern.localTransform = vm.Matrix4.compose(
       vm.Vector3(pose.pos.x, bob, -pose.pos.y),
       vm.Quaternion.axisAngle(vm.Vector3(0, 1, 0), pose.angle) *
