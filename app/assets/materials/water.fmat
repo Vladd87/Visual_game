@@ -270,11 +270,12 @@ fragment {
     // screen, and from the lower camera, with the bright sky corridor
     // behind them, the banks' mirrored edges showed as stair-steps (round
     // 43 critics). Rippled water blurs a reflection anyway.
+    // (Round 44 critics still saw stair-steps at 0.6 texel: 1.2.)
     vec2 ts = 1.0 / vec2(textureSize(planar_reflection, 0));
-    return (texture(planar_reflection, uv + ts * vec2(0.6, 0.2)) +
-            texture(planar_reflection, uv + ts * vec2(-0.2, 0.6)) +
-            texture(planar_reflection, uv + ts * vec2(-0.6, -0.2)) +
-            texture(planar_reflection, uv + ts * vec2(0.2, -0.6))) * 0.25;
+    return (texture(planar_reflection, uv + ts * vec2(1.2, 0.4)) +
+            texture(planar_reflection, uv + ts * vec2(-0.4, 1.2)) +
+            texture(planar_reflection, uv + ts * vec2(-1.2, -0.4)) +
+            texture(planar_reflection, uv + ts * vec2(0.4, -1.2))) * 0.25;
   }
 
   void Surface(inout MaterialInputs material) {
@@ -394,12 +395,21 @@ fragment {
     float gain = 1.0;
     if (material_params.glitter > 0.0) {
       float amp = material_params.glitter_sigma * (1.0 + 0.8 * material_params.rain + 0.8 * turb);
-      vec2 gl = (SampleSlope(p * 9.0 + vec2(t * 0.09, -t * 0.06)) * 0.65 +
-                 SampleSlope(p * 17.0 + vec2(-t * 0.11, t * 0.08) + 0.37) * 0.35) * amp;
+      // v2 (round 44 critics: "round dots in a compact patch at the
+      // lantern's base"): ripple crests long across the stream (world x,
+      // screen horizontal) and short along it, and more tilt along the
+      // view, so the fragments are thin horizontal glints in a column
+      // reaching toward the camera (refs 02, 11).
+      highp vec2 ga = p * vec2(3.2, 10.0);
+      highp vec2 gb = p * vec2(6.0, 19.0);
+      vec2 gl = (SampleSlope(ga + vec2(t * 0.05, -t * 0.09)) * 0.65 +
+                 SampleSlope(gb + vec2(-t * 0.06, t * 0.12) + 0.37) * 0.35) * amp * vec2(0.8, 1.5);
       vec2 gs = slope + gl;
       nM = normalize(vec3(-gs.x, 1.0, -gs.y));
       fM = 0.025 + 0.975 * pow(1.0 - clamp(dot(nM, v), 0.0, 1.0), 5.0);
-      gain = material_params.glitter;
+      // Fade out past about 0.6 m, where a stray glint read as a speck.
+      highp vec2 lr = wp.xz - material_params.lantern_pos.xz;
+      gain = material_params.glitter * (1.0 - smoothstep(0.55, 0.9, float(length(lr))));
     }
     reflected += LanternMirror(wp, reflect(-v, nM)) * fM * material_params.lantern_mirror * gain;
 
@@ -445,7 +455,11 @@ fragment {
     // The lit model now only adds the lantern's specular (glints); F0 0.04.
     material.specular = 1.0;
     vec3 foamAmbient = material.base_color.rgb * material_params.ambient * 2.0;
-    material.emissive = ((behind * trans + scatter) * (1.0 - f) + reflected * (1.0 + 0.3 * shore)) * (1.0 - foamCover) + foamAmbient;
+    // M11: no meniscus brightening: from the lower camera it traced every
+    // rock's waterline with a thin white line of constant width, "like a
+    // sticker edge" (round 43-44 critics). At this distance a real
+    // meniscus is far too small to see.
+    material.emissive = ((behind * trans + scatter) * (1.0 - f) + reflected) * (1.0 - foamCover) + foamAmbient;
     // Rain splashes: tiny crowns lit by the lantern and the sky. A crown
     // faces every way, so near the lantern it glints where the flat surface
     // cannot (ref03's splash crowns).
