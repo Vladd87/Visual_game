@@ -900,7 +900,11 @@ class GameScene {
     // fade. Each has its own size and brightness, and its velocity draws its
     // glow out into a short streak.
     var nff = 0;
-    final ffSize = _tune('ffsize', 0.045), ffGlow = _tune('ffglow', 3.0);
+    // M11.4: smaller (2 cm sprites, a 4-6 mm core), as a firefly's light is;
+    // from the closer M11 camera the 4.5 cm sprites read as "glowing orbs ...
+    // 5-10 times too large ... game pickups" (rounds 43-46). `?ffm11=0`
+    // restores M7's size.
+    final ffSize = _tune('ffsize', _tune('ffm11', 1) > 0 ? 0.02 : 0.045), ffGlow = _tune('ffglow', 3.0);
     for (var i = 0; i < w.fireflies.length && nff < _fireflyGeom.capacity; i++) {
       final ff = w.fireflies[i];
       vm.Vector3 at(double tt) {
