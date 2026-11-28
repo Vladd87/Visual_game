@@ -42,10 +42,10 @@ material {
     { type: float, name: normal_strength, default: 1.0 },
     { type: float, name: refraction, default: 1.4 },
     { type: float, name: foam_amount, default: 1.0 },
-    // M11: glitter from the lantern on small ripples (ref02): strength and
-    // the spread (rad) of the facet tilts on calm water.
-    { type: float, name: glitter, default: 4.0 },
-    { type: float, name: glitter_sigma, default: 0.3 },
+    // M11: the glitter path (ref02): brightness of the broken mirror image
+    // (0 = the M7 mirror) and the extra fine ripple slope that breaks it.
+    { type: float, name: glitter, default: 1.3 },
+    { type: float, name: glitter_sigma, default: 0.45 },
     // M11: the finer rain dimple layers (1 = on).
     { type: float, name: rain_fine, default: 1.0 },
     { type: float, name: reflection, default: 1.0 },
@@ -258,61 +258,6 @@ fragment {
     return material_params.lantern_light * (profile * edge * span);
   }
 
-  // M11: glitter (ref02). On real water at night a light source is seen
-  // in thousands of tiny glints: capillary ripples and rain dimples tilt
-  // small patches of surface every which way, and each patch tilted just
-  // right mirrors the light into the camera. With the light low on the
-  // water, the lit patches form a path from the light toward the viewer.
-  // Here the surface is cut into 8 mm cells; each has one facet with a
-  // random tilt (spread [sigma]) on top of the ripples, renewed several
-  // times a second, and lights up when that facet mirrors the paper
-  // (LanternMirror). A glint keeps its true brightness but is drawn at
-  // least about a pixel wide, dimmed by the area it covers.
-  vec3 Glitter(highp vec3 wp, vec3 v, vec2 macroSlope, highp float t, float sigma, highp vec2 dpx, highp vec2 dpy) {
-    highp vec2 rel = wp.xz - material_params.lantern_pos.xz;
-    if (dot(rel, rel) > 1.44) return vec3(0.0);
-    // M11 v2 (round 42 showed v1 as faint dashes on a grid): 6 mm cells, the
-    // glint at a random spot in its cell, and the dot measured in screen
-    // pixels (through the surface's pixel footprint), so a glint is a round
-    // point at any view angle, about 1.5 px across. A glint shows the
-    // paper's mirrored brightness: at night a camera saturates on them.
-    const float cell = 0.006;
-    highp vec2 q = wp.xz / cell;
-    highp vec2 id = floor(q);
-    vec2 fq = vec2(fract(q));
-    // World offset (m) to screen pixels: invert the 2x2 footprint.
-    highp float det = dpx.x * dpy.y - dpx.y * dpy.x;
-    if (abs(det) < 1e-12) return vec3(0.0);
-    highp float ts = t * 6.0;
-    highp float slot = floor(ts);
-    float w = float(fract(ts));
-    vec3 acc = vec3(0.0);
-    for (int k = 0; k < 2; k++) {
-      highp float sl = slot + float(k);
-      float wk = k == 0 ? 1.0 - w : w;
-      highp vec2 h1 = RainHash2(id + sl * 7.31);
-      highp vec2 h2 = RainHash2(id * 1.73 + sl * 3.17 + 11.0);
-      // A bell-shaped random tilt (sum of two uniforms, sd = sigma).
-      vec2 g = (vec2(h1) + vec2(h2) - 1.0) * 2.45 * sigma;
-      vec2 fs = macroSlope + g;
-      vec3 nf = normalize(vec3(-fs.x, 1.0, -fs.y));
-      vec3 L = LanternMirror(wp, reflect(-v, nf));
-      if (L.r + L.g + L.b <= 0.0) continue;
-      highp vec2 h3 = RainHash2(id * 2.37 + sl * 5.11 + 3.0);
-      vec2 c = 0.1 + 0.8 * vec2(h3);
-      highp vec2 off = (vec2(fq) - c) * cell;
-      highp vec2 sp = vec2(dpy.y * off.x - dpy.x * off.y, -dpx.y * off.x + dpx.x * off.y) / det;
-      float dd = float(length(sp));
-      // At least a pixel lit, whatever the glint falls between (v2 dots
-      // under 0.85 px often lit nothing: round 43 preview).
-      float dotm = 1.0 - smoothstep(0.7, 1.15, dd);
-      float ndv = clamp(dot(nf, v), 0.0, 1.0);
-      float fr = 0.025 + 0.975 * pow(1.0 - ndv, 5.0);
-      acc += L * (fr * dotm * wk);
-    }
-    return acc;
-  }
-
   // Planar reflection sampled at a ripple-displaced world point.
   vec4 Mirror(highp vec3 wp, vec2 slope) {
     if (planar_reflection_info.params.x < 0.5) return vec4(0.0);
@@ -423,13 +368,28 @@ fragment {
     // restores the reflection a photo shows (ref02).
     // Full ripple and rain tilt (the sky reflection uses a gentler one).
     vec3 nG = normalize(vec3(-slope.x, 1.0, -slope.y));
-    reflected += LanternMirror(wp, reflect(-v, nG)) * f * material_params.lantern_mirror;
-    // M11: the glitter path (ref02); rougher in rain and turbulence.
-    {
-      highp vec2 gdx = dFdx(p), gdy = dFdy(p);
-      float sigma = material_params.glitter_sigma * (1.0 + 0.8 * material_params.rain + 0.8 * turb);
-      reflected += Glitter(wp, v, slope, t, sigma, gdx, gdy) * material_params.lantern_mirror * material_params.glitter;
+    // M11: the glitter path (ref02). At night a light low over rippled water
+    // is seen as a column of many short, bright fragments reaching toward
+    // the camera: capillary ripples and rain dimples tilt small patches of
+    // surface every which way, and each one tilted just right mirrors the
+    // light. Fine ripple slopes (1-3 cm features, drifting) are added to the
+    // tilt this reflection uses, so the mirror image breaks into fragments
+    // and spreads further toward the viewer; the oblique view stretches
+    // each one sideways, as in the photo. `glitter` 0 keeps the M7 mirror.
+    // (Round 42's sparse sub-pixel glints, one per cell, did not read.)
+    vec3 nM = nG;
+    float fM = f;
+    float gain = 1.0;
+    if (material_params.glitter > 0.0) {
+      float amp = material_params.glitter_sigma * (1.0 + 0.8 * material_params.rain + 0.8 * turb);
+      vec2 gl = (SampleSlope(p * 9.0 + vec2(t * 0.09, -t * 0.06)) * 0.65 +
+                 SampleSlope(p * 17.0 + vec2(-t * 0.11, t * 0.08) + 0.37) * 0.35) * amp;
+      vec2 gs = slope + gl;
+      nM = normalize(vec3(-gs.x, 1.0, -gs.y));
+      fM = 0.025 + 0.975 * pow(1.0 - clamp(dot(nM, v), 0.0, 1.0), 5.0);
+      gain = material_params.glitter;
     }
+    reflected += LanternMirror(wp, reflect(-v, nM)) * fM * material_params.lantern_mirror * gain;
 
     // --- foam ----------------------------------------------------------------------
     // Streaks: long along the flow, narrow across it, advected downstream.

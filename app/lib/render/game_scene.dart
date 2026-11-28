@@ -462,11 +462,10 @@ class GameScene {
     // M11: dimmed with the paper's glow (paperDim).
     _waterMat!.parameters.setFloat('lantern_mirror', _tune('lmirror', 13.0 * 0.6));
     // M11: glitter path (water.fmat Glitter).
-    // Glints are the brightest points of a night photo (ref02): a camera
-    // clips on them. The paper's emission here is far below a real candle-lit
-    // paper's (see lantern_mirror), so they get 4 times the mirror's level.
-    _waterMat!.parameters.setFloat('glitter', _tune('glitter', 4.0));
-    _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.3));
+    // The broken mirror image a little brighter than the M7 mirror: its
+    // fragments are the brightest points on the water (ref02).
+    _waterMat!.parameters.setFloat('glitter', _tune('glitter', 1.3));
+    _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.45));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
     // Ground and rocks bind few textures: Android guarantees only 16 fragment
     // samplers and the lit pipeline already uses about ten (surface_pack.dart).
