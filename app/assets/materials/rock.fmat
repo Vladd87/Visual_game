@@ -120,14 +120,22 @@ fragment {
     // M11: the rain's water film on stone (refs 01, 04, 13): a glossy coat
     // over the textured rock, thinner on moss, full in the splash band;
     // beads of water on the upward faces above it.
-    float coat = clamp(max(band, damp * 1.8 * (1.0 - moss * 0.6)), 0.0, 1.0) * (1.0 - under);
-    float coatRough = mix(0.12, 0.05, band);
+    // v2 (round 45): the film on the splash band and on bare upward stone
+    // only, rougher so the lantern smears across it; no film on moss.
+    float coat = clamp(max(band, damp * 1.2 * (1.0 - moss) * smoothstep(0.3, 0.7, geo.y)), 0.0, 1.0) * (1.0 - under);
+    float coatRough = mix(0.2, 0.1, band);
     vec3 coatN = normalize(mix(n, geo, 0.65));
     if (geo.y > 0.35 && y > 0.03) {
       highp vec2 dq = wp.xz / 0.008 + 0.61;
       highp vec2 did = floor(dq);
       vec2 df = vec2(fract(dq));
-      if (RockHash(did + 2.3) < 0.3) {
+      float nearL = 0.0;
+      {
+        // Lantern position is not a rock parameter: beads only on the band's
+        // upper edge, where wet stone is (sky-lit beads read as glitter).
+        nearL = band;
+      }
+      if (RockHash(did + 2.3) < 0.3 * nearL) {
         vec2 c = 0.3 + 0.4 * vec2(RockHash(did + 4.1), RockHash(did + 8.7));
         float rad = 0.22 + 0.14 * RockHash(did + 6.2);
         vec2 o = (df - c) / rad;

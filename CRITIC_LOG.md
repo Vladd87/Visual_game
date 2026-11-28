@@ -65,6 +65,7 @@ Every round follows the same steps (PLAN.md §5):
 | round-42 | M11.2 water v1 (not judged) | | | | | | Glitter v1 too faint to see (sparse sub-pixel glints); not sent to critics. See round 44 |
 | round-43 | M11.1 camera and lantern v2 (panel) | 4.97 | 5.50 | 5.23 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 41: **+1.45** (critics +1.66 / +1.25). New best: sky corridor in the far water, soft tray shade, brush characters, dimmer paper |
 | round-44 | M11.2 water v1 (panel) | 4.78 | 5.31 | 5.05 | 4.25 | 0/4 (A/B-only critic) | Panel vs round 43: **+0.06** (critics −0.38 / +0.50). New best by the ratchet; 1st sub-0.3 round of M11.2 |
+| round-45 | M11.3 wet film v1 (panel) | 5.09 | 5.73 | 5.41 | 4.80 | 0/4 (A/B-only critic) | Panel vs round 44: **−0.08** (critics +0.23 / −0.39). Rejected; round 44 stays the best. 1st sub-0.3 round of M11.3 |
 
 ## Round 1: water v1
 
@@ -1653,4 +1654,27 @@ Captured with the glitter path v1 and finer rain dimples (round 41 plus water). 
 - The banks (game-grass tufts, dry), the fireflies (flat glowing discs), and a water surface that doesn't flow (critic a: no current lines, wakes trailing downstream, or fine rain everywhere).
 
 **Next for the water (round 46):** glints stretched into thin horizontal streaks in a longer column (ripple crests long across the stream, more tilt along the view), fading out past 0.6 m; a wider mirror blur; no meniscus line.
+
+## Round 45: wet film v1 (M11.3)
+
+**What changed** (built on round 44): the engine's physical model with a clear coat, a thin glossy film over rain-wet ground (thicker on soil than moss, full at the soaked margin and in puddles), on rocks (full in the splash band) and thinly on leaves and plants; beads of water, 2–3 mm, on a quarter of 8 mm cells on banks and rock tops.
+
+**Panel** (each critic compared this round with `captures/round-44`, order flipped)
+
+| Critic | Round 45 (new) | Round 44 (best) | Difference | Wetness, new vs best |
+|---|---|---|---|---|
+| a (new = Y) | 5.49 | 5.27 | +0.23 | 5 vs 3 |
+| b (new = X) | 5.33 | 5.72 | −0.39 | 5 vs 4 |
+
+- **Gain −0.08**, critic spread 0.62. Rejected; round 44 stays the best. First sub-0.3 round of M11.3.
+- **A/B:** 0/4 fooled, 96–97 %.
+- Tokens: 211k + 200k for the panel, 73k for the A/B critic.
+
+**What both saw.** Only the land changed (the water is identical to within a level):
+- **A blue-grey sky veil** over soil and moss, up to +15–20 levels on the far bank: "frost or grey sand, not wet earth" (critic b). Real rain-wet soil and moss go darker and more saturated (refs 01, 09); mirror-like sheen gathers only where water pools (refs 04, 07). Critic a counted the veil as "land and water finally agree that it is raining", but still "a uniform sky-coloured film".
+- **Cool pinpoint glints spread evenly** over the far bank, about 1,000 in one frame, brighter than the sky they should reflect: "a glitter shader". Real droplets glint only near a light, warm (ref04: highlights follow the lamps).
+- **The lantern is reflected by no wet surface on land.** The coat was so glossy (roughness 0.05–0.14) that a point lantern's highlight was a pinprick that rarely met the eye; ref05 shows every lamp as a sharp streak on wet ground.
+- The lighter ground also showed off the repeated grass tufts as dark stamps on a grey floor.
+
+**For round 47 (wet film v2):** wet soil and moss darker and more saturated; the film only where water pools or soaks the margin, rough enough (0.12–0.22) for the lantern to smear across it; beads only within about 0.7 m of the lantern; on rocks the film only on the splash band and bare upward stone; a much thinner film on plants and leaves.
 

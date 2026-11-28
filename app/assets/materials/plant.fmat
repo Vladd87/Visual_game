@@ -107,7 +107,7 @@ fragment {
     material.occlusion = 1.0;
     // The rain's film: glossy, following the blade.
     material.clearcoat = material_params.wet_coat;
-    material.clearcoat_roughness = 0.1;
+    material.clearcoat_roughness = 0.2;
     material.clearcoat_normal = n;
     // Thin leaves let some of the lantern's light through from behind.
     material.diffuse_transmission = material_params.transmission;

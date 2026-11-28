@@ -268,10 +268,19 @@ fragment {
       rough = mix(rough, 0.25, soak);
       rough = mix(rough, 0.04, puddle);
       n = normalize(mix(n, geo, puddle));
-      // M11: the film: thicker on soil than on moss, full on the soaked
-      // margin and in puddles; it follows the ground's shape, smoothed.
-      coat = clamp(damp * mix(1.6, 0.9, mossW) + soak * 0.6 + puddle, 0.0, 1.0);
-      coatRough = mix(0.14, 0.05, max(soak, puddle));
+      // M11 v2 (round 45 critics): a film everywhere read as "a blue-grey
+      // sky veil ... frost or grey sand". Rain-wet soil and moss go darker
+      // and more saturated (refs 01, 09); a mirror-like film lies only where
+      // water pools or soaks the margin (refs 04, 07). Rough enough that the
+      // lantern smears across it as a soft warm highlight (ref05) instead
+      // of a pinprick that rarely meets the eye.
+      {
+        float l = dot(col, vec3(0.3, 0.55, 0.15));
+        col = mix(vec3(l), col, 1.0 + 0.25 * damp * material_params.wet_coat);
+        col *= 1.0 - 0.18 * damp * material_params.wet_coat;
+      }
+      coat = clamp(soak * 0.7 + puddle, 0.0, 1.0);
+      coatRough = mix(0.22, 0.12, puddle);
       coatN = normalize(mix(n, geo, 0.6));
       // Beads of rain, 2-3 mm, on about a quarter of 8 mm cells: each is a
       // tiny dome, so the lantern finds a spot on it to glint from.
@@ -280,7 +289,11 @@ fragment {
         highp vec2 did = floor(dq);
         vec2 df = vec2(fract(dq));
         float hb = Hash12(did + 5.1);
-        if (hb < 0.26) {
+        // v2: only near the lantern, where its light makes them glint (the
+        // sky-lit beads all over the bank read as "a glitter shader").
+        highp vec2 lrel = p - material_params.lantern_pos.xz;
+        float nearL = 1.0 - smoothstep(0.45, 0.75, float(length(lrel)));
+        if (hb < 0.26 * nearL) {
           vec2 c = 0.3 + 0.4 * vec2(Hash12(did + 1.7), Hash12(did + 9.3));
           float rad = 0.22 + 0.14 * Hash12(did + 3.9);
           vec2 o = (df - c) / rad;

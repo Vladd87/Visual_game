@@ -387,8 +387,8 @@ class GameScene {
       ..doubleSided = true;
     // M11: a film of water over the leaf (it floats in the rain).
     leafMat
-      ..clearcoat = 0.9 * _wetCoat
-      ..clearcoatRoughness = 0.07;
+      ..clearcoat = 0.5 * _wetCoat
+      ..clearcoatRoughness = 0.15;
     _leafMesh = InstancedMesh(geometry: leafGeometry(), material: leafMat);
     // Mixed yellow and brown, as fallen leaves on a stream (ref08).
     const leafShades = [
@@ -507,9 +507,10 @@ class GameScene {
       ..metallicFactor = 0
       // Rain-wet blades: a soft sheen.
       ..roughnessFactor = 0.5
-      // M11: and a thin glossy film of rain on top.
-      ..clearcoat = 0.6 * _wetCoat
-      ..clearcoatRoughness = 0.12;
+      // M11: and a thin film of rain on top (v2: thinner; round 45's read
+      // as a sky veil).
+      ..clearcoat = 0.2 * _wetCoat
+      ..clearcoatRoughness = 0.2;
     // `?grassm11=0`: the four M6 clumps, all living blades.
     final grassM11 = _tune('grassm11', 1) > 0;
     _grassClumps = grassM11
@@ -628,9 +629,9 @@ class GameScene {
     ..doubleSided = true
     ..metallicFactor = 0
     ..roughnessFactor = 0.5
-    // M11: rain-wet fronds and leaves: a thin glossy film.
-    ..clearcoat = 0.6 * _wetCoat
-    ..clearcoatRoughness = 0.12;
+    // M11: rain-wet fronds and leaves: a thin film (v2: thinner).
+    ..clearcoat = 0.2 * _wetCoat
+    ..clearcoatRoughness = 0.2;
 
   /// M11: a plant material that bends in the wind (plant.fmat).
   Future<Material> _windPlant(Texture2D tex, {required double height, required double roughness}) async {
@@ -641,7 +642,7 @@ class GameScene {
       ..setFloat('roughness', roughness)
       // `?wind=0` holds them still.
       ..setFloat('wind', _tune('wind', 1.0))
-      ..setFloat('wet_coat', 0.6 * _wetCoat)
+      ..setFloat('wet_coat', 0.2 * _wetCoat)
       ..setFloat('patches', _tune('patches', 1.0))
       ..setFloat('transmission', _tune('ptrans', 0.25));
     _plantMats.add(m);
