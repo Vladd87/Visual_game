@@ -66,6 +66,7 @@ Every round follows the same steps (PLAN.md §5):
 | round-43 | M11.1 camera and lantern v2 (panel) | 4.97 | 5.50 | 5.23 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 41: **+1.45** (critics +1.66 / +1.25). New best: sky corridor in the far water, soft tray shade, brush characters, dimmer paper |
 | round-44 | M11.2 water v1 (panel) | 4.78 | 5.31 | 5.05 | 4.25 | 0/4 (A/B-only critic) | Panel vs round 43: **+0.06** (critics −0.38 / +0.50). New best by the ratchet; 1st sub-0.3 round of M11.2 |
 | round-45 | M11.3 wet film v1 (panel) | 5.09 | 5.73 | 5.41 | 4.80 | 0/4 (A/B-only critic) | Panel vs round 44: **−0.08** (critics +0.23 / −0.39). Rejected; round 44 stays the best. 1st sub-0.3 round of M11.3 |
+| round-46 | M11.2 water v2 (panel) | 4.61 | 5.12 | 4.87 | 4.12 | 0/4 (A/B-only critic) | Panel vs round 44: **+0.00** (critics −0.16 / +0.16). Rejected. 2nd sub-0.3 round in a row → **M11.2 stops at round 44** |
 
 ## Round 1: water v1
 
@@ -1677,4 +1678,36 @@ Captured with the glitter path v1 and finer rain dimples (round 41 plus water). 
 - The lighter ground also showed off the repeated grass tufts as dark stamps on a grey floor.
 
 **For round 47 (wet film v2):** wet soil and moss darker and more saturated; the film only where water pools or soaks the margin, rough enough (0.12–0.22) for the lantern to smear across it; beads only within about 0.7 m of the lantern; on rocks the film only on the splash band and bare upward stone; a much thinner film on plants and leaves.
+
+## Round 46: water v2 (M11.2)
+
+**What changed** (built on round 44): the glitter's fine ripples stretched across the stream and tilted more along the view (thin horizontal glints in a longer column), fading out past 0.6 m; the mirror read with a wider blur (1.2 texels); no meniscus brightening.
+
+**Panel** (each critic compared this round with `captures/round-44`, order flipped)
+
+| Critic | Round 46 (new) | Round 44 (best) | Difference | Water, new vs best |
+|---|---|---|---|---|
+| a (new = X) | 4.88 | 5.03 | −0.16 | 5.0 vs 5.25 |
+| b (new = Y) | 4.86 | 4.70 | +0.16 | 5.75 vs 5.5 |
+
+- **Gain +0.00**, critic spread 0.31. Rejected (the ratchet keeps a round only above zero). Second sub-0.3 round in a row (rounds 44 and 46), so **M11.2 stops at round 44**; the water shader is back at round 44.
+- **A/B:** 0/4 fooled, 97–98 %.
+- Tokens: 223k + 213k for the panel, 74k for the A/B critic.
+
+**Why it split:** both saw only the water change.
+- Critic b: round 46's reflection under the lantern is dimmer and more broken (10–25 % darker), with less crinkle and fewer stray specks; closer to refs 01 and 11, where a lantern's own reflection is far dimmer than the lantern.
+- Critic a: round 46 loses most of the reflection below the lantern in shots 3–5 (16 px against 51 px in shot 5), so the lantern "looks pasted onto a dark sheet"; "the ideal is round 44's length and brightness with round 46's banding".
+- **The white seams along the rocks' waterlines remain in both**, so they were not the meniscus line.
+
+## M11.2 water: summary
+
+M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
+
+| Round | Change | Gain over best |
+|---|---|---|
+| 42 | sparse sub-pixel glints, finer dimples | not judged (glitter invisible) |
+| 44 | the lantern's mirror broken by fine ripples; round crowns; mirror four-tap and alpha coverage; characters unmirrored | **+0.06** |
+| 46 | glints stretched into horizontal streaks, wider mirror blur, no meniscus line | +0.00 (rejected) |
+
+**What the critics still ask of the water:** rain that visibly breaks the surface everywhere (dense small overlapping rings and crowns, softened reflections; refs 01, 04); flow structure (V-wakes and foam lines behind rocks instead of rings radiating from them; refs 02, 09); a glitter column of thin horizontal glints; no swirly "crumpled foil" crinkle on the sky reflection; and no white seams at the rocks' waterlines.
 
