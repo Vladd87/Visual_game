@@ -114,7 +114,11 @@ fragment {
     n = normalize(mix(n, geo, film * 0.5));
     // Rain-wet bare stone is glossy (refs 01, 04); moss stays matte (M5).
     rough = mix(rough, rough * 0.45, damp * (1.0 - moss));
-    rough = mix(rough, 0.07, band * (1.0 - moss * 0.8));
+    // M11 v2: 0.07 mirrored the dusk sky in each flat facet of the scanned
+    // stone as a crisp pale plane, which the lower camera showed as "white
+    // seams" along every rock's waterline (rounds 43-46). Wet stone keeps a
+    // soft sheen instead. `wet_coat` 0 keeps the M5 value.
+    rough = mix(rough, mix(0.07, 0.22, min(material_params.wet_coat, 1.0)), band * (1.0 - moss * 0.8));
     rough = mix(rough, 0.25, under);
 
     // M11: the rain's water film on stone (refs 01, 04, 13): a glossy coat
