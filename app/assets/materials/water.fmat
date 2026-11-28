@@ -44,7 +44,7 @@ material {
     { type: float, name: foam_amount, default: 1.0 },
     // M11: glitter from the lantern on small ripples (ref02): strength and
     // the spread (rad) of the facet tilts on calm water.
-    { type: float, name: glitter, default: 1.0 },
+    { type: float, name: glitter, default: 4.0 },
     { type: float, name: glitter_sigma, default: 0.3 },
     // M11: the finer rain dimple layers (1 = on).
     { type: float, name: rain_fine, default: 1.0 },
@@ -147,6 +147,12 @@ fragment {
   // drop per cycle at a random spot and moment. Every drop has its own size
   // (ring speed, crest spacing) and strength, so rings are not stamped
   // copies. Returns slope (xy) and splash glint (z).
+  // M11: how much the view squashes the surface along world z on screen
+  // (set in Surface). A splash crown stands up off the water, so it should
+  // look round, not flattened into a horizontal dash like a mark painted on
+  // the surface (rounds 41-43, with the lower camera).
+  vec2 gCrownScale = vec2(1.0);
+
   vec3 RingLayer(highp vec2 p, highp float t, float cell, float seed, float speed,
                  float crest, float decay, float amp0) {
     highp vec2 q = p / cell + vec2(seed * 0.37, seed * 0.71);
@@ -175,8 +181,9 @@ fragment {
     o.xy = d / max(r, 1e-4) * s;
     // Splash: the crown, a small vertical sheet of water facing every way,
     // catches light for a few frames after impact; then a bright bead.
-    o.z = ((1.0 - smoothstep(0.001, 0.0035, r)) * (1.0 - smoothstep(0.0, 0.09, life))
-          + (1.0 - smoothstep(0.0, 0.0015, r)) * (1.0 - smoothstep(0.05, 0.2, life)) * 0.4)
+    float rc = length(d * gCrownScale);
+    o.z = ((1.0 - smoothstep(0.001, 0.0035, rc)) * (1.0 - smoothstep(0.0, 0.09, life))
+          + (1.0 - smoothstep(0.0, 0.0015, rc)) * (1.0 - smoothstep(0.05, 0.2, life)) * 0.4)
           * strength * size;
     return o;
   }
@@ -296,7 +303,9 @@ fragment {
       highp vec2 off = (vec2(fq) - c) * cell;
       highp vec2 sp = vec2(dpy.y * off.x - dpy.x * off.y, -dpx.y * off.x + dpx.x * off.y) / det;
       float dd = float(length(sp));
-      float dotm = 1.0 - smoothstep(0.45, 0.85, dd);
+      // At least a pixel lit, whatever the glint falls between (v2 dots
+      // under 0.85 px often lit nothing: round 43 preview).
+      float dotm = 1.0 - smoothstep(0.7, 1.15, dd);
       float ndv = clamp(dot(nf, v), 0.0, 1.0);
       float fr = 0.025 + 0.975 * pow(1.0 - ndv, 5.0);
       acc += L * (fr * dotm * wk);
@@ -339,6 +348,14 @@ fragment {
     fine *= amp;
     // Rain rings ride on top of the wind ripples; their slopes are true
     // dh/dx, while these tilts are scaled by 0.42 below.
+    {
+      // M11: round crowns on screen (see gCrownScale): shrink the world
+      // offset along the axis the view stretches.
+      vec2 fx = dFdx(p), fy = dFdy(p);
+      float ex = max(abs(fx.x), abs(fy.x)), ez = max(abs(fx.y), abs(fy.y));
+      float m = max(min(ex, ez), 1e-6);
+      gCrownScale = vec2(m / max(ex, 1e-6), m / max(ez, 1e-6));
+    }
     vec3 rain = RainRings(p, t, material_params.rain);
     fine += rain.xy / 0.42;
     slope = broad + fine;
