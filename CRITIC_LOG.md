@@ -62,6 +62,8 @@ Every round follows the same steps (PLAN.md §5):
 | round-39 | grade v4 (panel) | 3.88 | 4.12 | 4.00 | 3.62 | 0/4 (A/B-only critic) | Panel vs round 38: **−0.48** (critics −0.36 / −0.59). Rejected. 2nd sub-0.3 round in a row → **M9 stops at round 38** |
 | round-40 | M11 baseline: the M10 final, re-captured | 4.22 | 4.13 | 4.17 | 3.75 | (not run) | **M11.0:** captured at the critics' image size with the phone's detail (1444 × 1603 inner, 691 × 1613 cover). Scored only as round 41's comparison |
 | round-41 | M11.1 camera and lantern v1 (panel) | 4.91 | 5.00 | 4.95 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 40: **+0.78** (critics +1.00 / +0.56). New best; viewpoint and lantern 5 vs 3.5 and 5 vs 4 |
+| round-42 | M11.2 water v1 (not judged) | | | | | | Glitter v1 too faint to see (sparse sub-pixel glints); not sent to critics. See round 44 |
+| round-43 | M11.1 camera and lantern v2 (panel) | 4.97 | 5.50 | 5.23 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 41: **+1.45** (critics +1.66 / +1.25). New best: sky corridor in the far water, soft tray shade, brush characters, dimmer paper |
 
 ## Round 1: water v1
 
@@ -1582,4 +1584,39 @@ Systems, in order: M11.1 camera and lantern, M11.2 water, M11.3 wetness, M11.4 m
 3. The lantern is still a rigid, evenly glowing, pinkish-white box: no visible flame hot spot, the bow and creases too slight to see, and (the A/B critic) "made-up marks that only look like CJK characters".
 4. Still water: no current lines, weak rain (M11.2).
 5. Night rather than dusk, with no mist around the light (M11.4).
+
+## Round 42: water v1 (M11.2), not judged
+
+Captured with the glitter path v1 and finer rain dimples (round 41 plus water). Compared with round 41, the frames differ only by the per-run grain: the glints (one per 8 mm cell, a sub-pixel dot dimmed by its area) were too faint and sparse to see, and diagnostics showed why (they lit where expected, in front of the lantern, but rarely a whole pixel). Not sent to critics. Glitter was rebuilt for round 44 as the lantern's mirror broken by fine drifting ripples.
+
+## Round 43: camera and lantern v2 (M11.1)
+
+**What changed** (built on round 41; PLAN.md decisions log):
+- **A sky corridor in the reflection.** The reflected treeline now drops along the stream's own direction, so the far water mirrors the dusk sky between tree silhouettes instead of foliage. From the lower camera, all of it had gone pitch black.
+- **A soft tray shade.** The candle holder no longer casts the lantern light's shadow (round 41's "hard black shapes"); the bed under the lantern darkens softly instead, wider with depth.
+- **The lantern:** real brush characters, 平和 and 心, in place of made-up glyphs; a stronger flame hot spot; a deeper bow and clearer creases; paper glow 0.6 of M10 (was 0.75), so it stops clipping to white.
+
+**Panel** (each critic compared this round with `captures/round-41` side by side, order flipped)
+
+| Critic | Round 43 (new) | Round 41 (best) | Difference | Viewpoint and lantern, new vs best |
+|---|---|---|---|---|
+| a (new = Y) | 5.25 | 3.59 | +1.66 | 4.5 vs 4 |
+| b (new = X) | 5.22 | 3.97 | +1.25 | 4.5 vs 4 |
+
+- **Gain +1.45**, critic spread 0.41: **both preferred round 43.** New best, absolute 5.23 (cover 5.50).
+- **A/B:** 0/4 fooled, 92–97 %.
+- Tokens: 189k + 189k for the panel (critic b paused at a usage limit and resumed), 74k for the A/B critic.
+
+**Why both preferred it:**
+- **The far water.** Round 41's upstream water is "a black hole in every shot"; round 43 reflects the dusk sky and canopy, brightest far away, "the way ref11's canal glows toward the distance". Top-quarter luminance 42–80 against 12–15.
+- **Around the lantern:** one continuous surface, the lit bed seen through it with reflections over it, instead of "a hard-edged, fully black hole".
+- **The colour:** a real blue-hour cast with warm lantern accents, about 1.5 times brighter.
+- **The characters** read as brush kanji, though the A/B critic and critic a read the second as 咊, a mirrored 和: the characters were flipped the wrong way. Fixed for round 44.
+
+**What both still flag:**
+1. Game-grass tufts on bare, dry ground (M11.5).
+2. **Reflection artifacts, new with the brighter sky:** stair-steps where the banks' mirror images meet the sky (the mirror renders at 0.4 of the screen), and thin white outlines round rocks. Fixed for round 44 (the mirror read with four taps; coverage from its alpha).
+3. A perfect lens: everything sharp, little noise, no halation (M8 territory; depth of field is off on the phone).
+4. The lantern: still "a flawless, sharp-edged cube ... standing dead upright", its reflection a clean copy (round 44's glitter breaks it up).
+5. The light: a hard-edged pool on the banks, yellow grass, disc fireflies, no mist (M11.4).
 
