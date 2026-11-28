@@ -64,6 +64,7 @@ Every round follows the same steps (PLAN.md §5):
 | round-41 | M11.1 camera and lantern v1 (panel) | 4.91 | 5.00 | 4.95 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 40: **+0.78** (critics +1.00 / +0.56). New best; viewpoint and lantern 5 vs 3.5 and 5 vs 4 |
 | round-42 | M11.2 water v1 (not judged) | | | | | | Glitter v1 too faint to see (sparse sub-pixel glints); not sent to critics. See round 44 |
 | round-43 | M11.1 camera and lantern v2 (panel) | 4.97 | 5.50 | 5.23 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 41: **+1.45** (critics +1.66 / +1.25). New best: sky corridor in the far water, soft tray shade, brush characters, dimmer paper |
+| round-44 | M11.2 water v1 (panel) | 4.78 | 5.31 | 5.05 | 4.25 | 0/4 (A/B-only critic) | Panel vs round 43: **+0.06** (critics −0.38 / +0.50). New best by the ratchet; 1st sub-0.3 round of M11.2 |
 
 ## Round 1: water v1
 
@@ -1619,4 +1620,37 @@ Captured with the glitter path v1 and finer rain dimples (round 41 plus water). 
 3. A perfect lens: everything sharp, little noise, no halation (M8 territory; depth of field is off on the phone).
 4. The lantern: still "a flawless, sharp-edged cube ... standing dead upright", its reflection a clean copy (round 44's glitter breaks it up).
 5. The light: a hard-edged pool on the banks, yellow grass, disc fireflies, no mist (M11.4).
+
+## Round 44: water v1 (M11.2)
+
+**What changed** (built on round 43):
+- **The glitter path:** the lantern's mirror image broken by fine drifting ripples (1–3 cm features), spreading toward the camera (ref02).
+- **Finer rain dimples** (1–2 cm rings).
+- **Splash crowns** made round on screen (they read as horizontal dashes from the lower camera).
+- **The mirror** read with four taps (against stair-steps) and covered where its alpha says an object is (against white rock outlines).
+- **The characters' mirror flip removed** (bug fix: round 43 showed 咊 for 和).
+
+**Panel** (each critic compared this round with `captures/round-43` side by side, order flipped)
+
+| Critic | Round 44 (new) | Round 43 (best) | Difference | Water, new vs best |
+|---|---|---|---|---|
+| a (new = X) | 4.66 | 5.03 | −0.38 | 4.5 vs 5.0 |
+| b (new = Y) | 5.44 | 4.94 | +0.50 | 5.5 vs 5.0 |
+
+- **Gain +0.06**, critic spread 0.88: **the critics split.** New best by the ratchet; first sub-0.3 round of M11.2.
+- **A/B:** 0/4 fooled, 95–97 %.
+- Tokens: 227k + 206k for the panel, 74k for the A/B critic.
+
+**Where they split: the lantern's reflection.**
+- Critic b: round 44 breaks it into fragments "the way real water does" (refs 02, 05, 11), where round 43 is "a smooth, bright, coherent upside-down copy ... a planar mirror with blur".
+- Critic a: round 44's is "confetti" and "shader noise", with isolated bright specks over the dark water; round 43's is "one coherent, gently wobbling warm panel" (ref11's buoy).
+- Both want the same thing in the end: "a column of thin horizontal glints stretching toward the camera, dimmer than the lantern" (refs 02, 11). Round 44's fragments are round and stay near the lantern's base.
+
+**What both agree on:**
+- The characters now read correctly (平和); round 43's were mirrored.
+- Stair-stepped reflection edges along the banks: softer in round 44 (critic a), still present in both (critic b).
+- Thin white seams trace the rocks' waterlines in both: the meniscus brightening, which the old steep camera never showed.
+- The banks (game-grass tufts, dry), the fireflies (flat glowing discs), and a water surface that doesn't flow (critic a: no current lines, wakes trailing downstream, or fine rain everywhere).
+
+**Next for the water (round 46):** glints stretched into thin horizontal streaks in a longer column (ripple crests long across the stream, more tilt along the view), fading out past 0.6 m; a wider mirror blur; no meniscus line.
 
