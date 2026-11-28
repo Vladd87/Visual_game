@@ -465,7 +465,7 @@ class GameScene {
     // The broken mirror image a little brighter than the M7 mirror: its
     // fragments are the brightest points on the water (ref02).
     _waterMat!.parameters.setFloat('glitter', _tune('glitter', 1.3));
-    _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.45));
+    _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.55));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
     // Ground and rocks bind few textures: Android guarantees only 16 fragment
     // samplers and the lit pipeline already uses about ten (surface_pack.dart).
@@ -537,6 +537,8 @@ class GameScene {
     _groundMat!.parameters.setFloat('moss_bias', _tune('mossbias', 0.1));
     // M11: soft tray shade on the bed under the lantern.
     _groundMat!.parameters.setFloat('lantern_shade', _tune('lshade', 0.5));
+    // Caustics on the bed under the lantern's light (`?caustic=`).
+    _groundMat!.parameters.setFloat('caustic_strength', _tune('caustic', 1.0));
     // Blue hour (Poly Haven aarfontein_dawn) behind a forest treeline, baked by
     // tools/bake/bake_env.py.
     await Diagnostics.checkpoint('environment');
