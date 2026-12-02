@@ -209,22 +209,9 @@ fragment {
     float wet = 1.0 - smoothstep(tide - 0.015, tide, v);
     float tideLine = exp(-(v - tide) * (v - tide) * 20000.0);
     wear *= mix(1.0, 1.18, wet) * (1.0 - 0.22 * tideLine);
-    // Raindrops beaded on the outside: each wets a small disc (brighter)
-    // with a darker rim.
-    if (side < 0.5) {
-      highp vec2 cg = vec2(u * 11.0, v * 14.0) + panel * 17.0;
-      highp vec2 ci = floor(cg);
-      vec2 cf = vec2(fract(cg));
-      float hp = Hash(ci + 0.5);
-      if (hp < 0.35) {
-        vec2 c = 0.25 + 0.5 * vec2(Hash(ci + 3.7), Hash(ci + 7.9));
-        float rr = 0.12 + 0.16 * Hash(ci + 1.3);
-        float dd = length((cf - c) * vec2(1.0, 0.8)) / rr;
-        // m11d: no dark rim: at the phone's full resolution the rims read
-        // as black specks on the paper.
-        wear *= 1.0 + 0.12 * (1.0 - smoothstep(0.6, 1.0, dd));
-      }
-    }
+    // (m11f: the raindrop beads are gone. Each was a disc a pixel or two
+    // across, and the phone's upscale and sharpen ringed every one with a
+    // dark halo: the black dots on the paper in the m11b-d screenshots.)
 
     // Deeper orange where the light is weaker or passes more paper (the
     // band); paler peach in the hot spot.

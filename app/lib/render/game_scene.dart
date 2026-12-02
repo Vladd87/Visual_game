@@ -341,6 +341,18 @@ class GameScene {
     _lanternLightNode = Node(name: 'lanternLight')..addComponent(PointLightComponent(_lanternLight));
     _lanternLightNode.position = vm.Vector3(0, LanternModel.candleY, 0);
     _lantern.add(_lanternLightNode);
+    // m11f: the water's planar mirror skips the lantern's solid parts; the
+    // water draws their reflection itself (water.fmat LanternMirror). On the
+    // phone the mirrored paper came out dim brown: a dark box under the
+    // lantern (m11a-e). The halos stay in the mirror. `?lmplanar=1`
+    // restores the planar lantern.
+    final planarLantern = Uri.base.queryParameters['lmplanar'] == '1';
+    if (!planarLantern) {
+      for (final c in _lantern.children) {
+        if (c.name == 'lanternHalo' || c.name == 'lanternHaloWide') continue;
+        c.layers = _noMirrorLayer;
+      }
+    }
     scene.add(_lantern);
 
     // Falling streaks are off: round 18 read them as an overlay and round 20
@@ -461,6 +473,7 @@ class GameScene {
     // M7: the lantern's reflection (see water.fmat LanternMirror).
     // M11: dimmed with the paper's glow (paperDim).
     _waterMat!.parameters.setFloat('lantern_mirror', _tune('lmirror', 13.0 * 0.6));
+    _waterMat!.parameters.setFloat('lantern_cover', Uri.base.queryParameters['lmplanar'] == '1' ? 0.0 : 1.0);
     // M11: glitter path (water.fmat Glitter).
     // The broken mirror image a little brighter than the M7 mirror: its
     // fragments are the brightest points on the water (ref02).

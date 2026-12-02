@@ -34,6 +34,9 @@ material {
     { type: vec3, name: lantern_light, default: [1.0, 0.52, 0.2] },
     { type: float, name: lantern_range, default: 1.0 },
     { type: float, name: lantern_mirror, default: 12.0 },
+    // m11f: how fully the lantern hides the sky in the mirror (0 = the
+    // planar capture draws the lantern itself, as before m11f).
+    { type: float, name: lantern_cover, default: 1.0 },
     { type: float, name: lantern_yaw, default: 0.0 },
     { type: float, name: lantern_soft, default: 0.0025 },
     { type: vec3, name: ambient, default: [0.02, 0.025, 0.03] },
@@ -234,8 +237,14 @@ fragment {
   // its base, the dark tray below. Ripples tilt the ray, so the reflection
   // breaks into a column of glints under the lantern (ref02). Returns its
   // radiance in units of the lantern's light colour.
-  vec3 LanternMirror(highp vec3 wp, vec3 rd) {
-    if (rd.y <= 0.0) return vec3(0.0);
+  // The lantern as the water mirrors it: rgb its light, a how much of the
+  // reflection it covers (the paper and the dark tray hide the sky behind).
+  // m11f: the planar mirror no longer draws the lantern at all. On the
+  // phone its mirrored paper came out dim brown, a dark box under the
+  // lantern that the added light did not fill (m11a-e screenshots); this
+  // box is the whole reflection now, the same on the phone and the web.
+  vec4 LanternMirror(highp vec3 wp, vec3 rd) {
+    if (rd.y <= 0.0) return vec4(0.0);
     float cy = cos(material_params.lantern_yaw), sy = sin(material_params.lantern_yaw);
     highp vec2 ow = wp.xz - material_params.lantern_pos.xz;
     // World to lantern-local: the transpose of a rotation about +Y.
@@ -246,12 +255,12 @@ fragment {
     highp vec2 t0 = (vec2(-h) - o) * inv, t1 = (vec2(h) - o) * inv;
     highp vec2 tn = min(t0, t1), tf = max(t0, t1);
     highp float tNear = max(tn.x, tn.y), tFar = min(tf.x, tf.y);
-    if (tNear <= 0.0 || tNear >= tFar) return vec3(0.0);
+    if (tNear <= 0.0 || tNear >= tFar) return vec4(0.0);
     // m11b: rays that reach the box only metres away (near-vertical rays
     // off steep glitter ripples) would overflow the 16-bit maths below to
     // inf - inf = NaN, which the phone drew as a black box under the
     // lantern (m11a screenshot). A real hit here is always under 4 m.
-    if (tNear > 4.0) return vec3(0.0);
+    if (tNear > 4.0) return vec4(0.0);
     float base = float(material_params.lantern_pos.y) - 0.0525;
     float v = (float(wp.y + rd.y * tNear) - base - 0.018) / 0.1275;
     // Soft edges: thin chords at the box's silhouette, top and bottom.
@@ -260,7 +269,9 @@ fragment {
     float span = smoothstep(0.0, 0.06, v) * (1.0 - smoothstep(0.94, 1.0, v));
     // Brightest low, where the candle sits (lantern.fmat).
     float profile = mix(1.0, 0.45, smoothstep(0.15, 1.0, v));
-    return material_params.lantern_light * (profile * edge * span);
+    // The tray (1.8 cm of dark wood under the paper) covers too.
+    float cover = edge * smoothstep(-0.16, -0.12, v) * (1.0 - smoothstep(0.96, 1.0, v));
+    return vec4(material_params.lantern_light * (profile * edge * span), cover);
   }
 
   // Planar reflection sampled at a ripple-displaced world point.
@@ -415,7 +426,10 @@ fragment {
       fM = 0.025 + 0.975 * pow(1.0 - clamp(dot(nM, v), 0.0, 1.0), 5.0);
       gain = material_params.glitter;
     }
-    reflected += LanternMirror(wp, reflect(-v, nM)) * fM * material_params.lantern_mirror * gain;
+    // The lantern hides the sky it stands in front of (along the sky's
+    // gentler tilt), then adds its own light (along the glitter tilt).
+    reflected *= 1.0 - LanternMirror(wp, r).a * material_params.lantern_cover;
+    reflected += LanternMirror(wp, reflect(-v, nM)).rgb * fM * material_params.lantern_mirror * gain;
 
     // --- foam ----------------------------------------------------------------------
     // Streaks: long along the flow, narrow across it, advected downstream.
