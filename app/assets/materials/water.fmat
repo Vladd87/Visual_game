@@ -402,8 +402,14 @@ fragment {
     float gain = 1.0;
     if (material_params.glitter > 0.0) {
       float amp = material_params.glitter_sigma * (1.0 + 0.8 * material_params.rain + 0.8 * turb);
-      vec2 gl = (SampleSlope(p * 9.0 + vec2(t * 0.09, -t * 0.06)) * 0.65 +
-                 SampleSlope(p * 17.0 + vec2(-t * 0.11, t * 0.08) + 0.37) * 0.35) * amp;
+      // m11d: the difference of two samples of the same texture, so any
+      // constant offset in how the phone decodes it cancels. A plain sample
+      // there seems to tilt every ray one way: the reflection under the
+      // lantern missed the paper and showed as a dark box (m11a-c).
+      highp vec2 ga = p * 9.0 + vec2(t * 0.09, -t * 0.06);
+      highp vec2 gb = p * 17.0 + vec2(-t * 0.11, t * 0.08) + 0.37;
+      vec2 gl = ((SampleSlope(ga) - SampleSlope(ga * 0.71 + 0.53)) * 0.46 +
+                 (SampleSlope(gb) - SampleSlope(gb * 0.71 + 0.29)) * 0.25) * amp;
       vec2 gs = slope + gl;
       nM = normalize(vec3(-gs.x, 1.0, -gs.y));
       fM = 0.025 + 0.975 * pow(1.0 - clamp(dot(nM, v), 0.0, 1.0), 5.0);
