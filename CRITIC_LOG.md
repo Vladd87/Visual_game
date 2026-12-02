@@ -67,6 +67,7 @@ Every round follows the same steps (PLAN.md §5):
 | round-44 | M11.2 water v1 (panel) | 4.78 | 5.31 | 5.05 | 4.25 | 0/4 (A/B-only critic) | Panel vs round 43: **+0.06** (critics −0.38 / +0.50). New best by the ratchet; 1st sub-0.3 round of M11.2 |
 | round-45 | M11.3 wet film v1 (panel) | 5.09 | 5.73 | 5.41 | 4.80 | 0/4 (A/B-only critic) | Panel vs round 44: **−0.08** (critics +0.23 / −0.39). Rejected; round 44 stays the best. 1st sub-0.3 round of M11.3 |
 | round-46 | M11.2 water v2 (panel) | 4.61 | 5.12 | 4.87 | 4.12 | 0/4 (A/B-only critic) | Panel vs round 44: **+0.00** (critics −0.16 / +0.16). Rejected. 2nd sub-0.3 round in a row → **M11.2 stops at round 44** |
+| round-47 | M11.3 wet film v2 (panel) | 5.16 | 5.84 | 5.50 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 44: **−0.08** (critics +0.00 / −0.16). Rejected. 2nd sub-0.3 round in a row → **M11.3 stops at round 44** (film off) |
 
 ## Round 1: water v1
 
@@ -1710,4 +1711,23 @@ M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
 | 46 | glints stretched into horizontal streaks, wider mirror blur, no meniscus line | +0.00 (rejected) |
 
 **What the critics still ask of the water:** rain that visibly breaks the surface everywhere (dense small overlapping rings and crowns, softened reflections; refs 01, 04); flow structure (V-wakes and foam lines behind rocks instead of rings radiating from them; refs 02, 09); a glitter column of thin horizontal glints; no swirly "crumpled foil" crinkle on the sky reflection; and no white seams at the rocks' waterlines.
+
+## Round 47: wet film v2 (M11.3)
+
+**What changed** (built on round 44): wet soil and moss darker and more saturated; the clear coat only where water pools or soaks the margin, rougher (0.12–0.22) so the lantern smears across it; beads only within 0.7 m of the lantern; on rocks the film only on the splash band and bare upward stone, the band rougher (0.07 → 0.22); a much thinner film on plants and leaves.
+
+**Panel** (vs `captures/round-44`, order flipped)
+
+| Critic | Round 47 (new) | Round 44 (best) | Difference | Wetness, new vs best |
+|---|---|---|---|---|
+| a (new = Y) | 5.88 | 5.88 | +0.00 | 4 vs 4 |
+| b (new = X) | 5.12 | 5.28 | −0.16 | 3.5 vs 4.0 |
+
+- **Gain −0.08.** Rejected; second sub-0.3 round in a row (45 and 47), so **M11.3 stops at round 44**: the wet film is off by default (`?wetcoat=1` turns it on).
+- **A/B:** 0/4 fooled, 93–96 %.
+- The critics were paused by the account's weekly usage limit and resumed after its reset, from their saved work.
+
+**Why:** critic a found the two builds indistinguishable at viewing size (the banks 0.2–2.5 levels apart); critic b read round 47's banks as darker and duller rather than wetter. Both still say the land looks dry: "a wet water surface set into a dry diorama". What they ask for: broad, soft sky-coloured sheen on wet stone tops and paths (ref01), glossy dark wet rock (refs 03, 07), water caught in plants (ref09). Two subtle settings lost to "none"; a convincing version needs larger, visible wet features (stone tops that mirror the sky, small puddles), not a film.
+
+**The white seams found.** They persisted through the meniscus fix (round 46) and the softer splash band (round 47). The cause: every decimated rock scan has 130–320 open edges (cracks), and the rocks were drawn one-sided, so each crack showed the bright reflected sky behind. Rocks are now drawn two-sided, with faces seen from behind shaded as dark crevices (a bug fix, in from round 48).
 

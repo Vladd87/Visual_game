@@ -650,7 +650,9 @@ class GameScene {
   }
 
   /// M11: strength of the rain's water film on every surface (1 = on).
-  static double get _wetCoat => _tune('wetcoat', 1.0);
+  /// Off by default: M11.3 stopped at round 44 (rounds 45 and 47, two
+  /// versions of the film, both lost narrowly). `?wetcoat=1` turns it on.
+  static double get _wetCoat => _tune('wetcoat', 0.0);
 
   /// Blade colour from base (dark, shaded by the clump) to tip (paler).
   /// M11: two halves: living blades (left, u < 0.5) and dead, straw-coloured
