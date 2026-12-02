@@ -1748,3 +1748,23 @@ M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
 
 **Why:** the fireflies are "tight points with a small falloff" (ref05), not "game pickups"; the rocks lost their "thin, pure-white crack-like lines" (critic b counted 54 pixels over 200 on the shot-4 rocks against 14). **The mist glow did not show:** both say the lantern "sits in perfectly clear air", no halo, no glow, and its paper "never blows out". Round 49 makes the wide glow three times brighter and lets the paper core clip a little.
 
+
+## Round 49: air v2 (M11.4)
+
+**What changed** (built on round 48): the wide glow in the wet air three times brighter; the inner halo 1.5; the paper brighter (`pdim2` 0.75), so its core nearly clips. Also in from this round, phone bug fixes (m11b–d): no alpha coverage on the water's mirror, dimmer sky-lit rain crowns, a guard against 16-bit overflow in the lantern's mirror, glitter sampled as a difference of two taps (no constant tilt), and no dark rims on the paper's beads.
+
+**Panel** (vs `captures/round-48`, order flipped)
+
+| Critic | Round 49 (new) | Round 48 (best) | Difference | Air and glow, new vs best |
+|---|---|---|---|---|
+| a (new = Y) | 5.47 | 5.17 | +0.30 | 3.5 vs 3.0 |
+| b (new = X) | 5.12 | 5.25 | −0.12 | 3.5 vs 3.0 |
+
+- **Gain +0.09** (spread 0.42). Kept: new best, absolute 5.30 on this panel's scale (inner 5.09, cover 5.50). First sub-0.3 round of M11.4.
+- **A/B: not run** (usage).
+
+**Why:** both critics score the air higher (3.5 vs 3.0): a soft warm halo now, "+13 levels at the lantern, +7 at 60–120 px". Both still call it "a smooth round bloom on top of the image": there is no lit medium (drizzle, mist) for the light to scatter in. They split on the lantern's reflection: critic a liked it broken into "a wider patch of warm glints with softer edges" (ref02); critic b preferred round 48's "one recognisable box whose edges wobble", reading round 49's as "a loose spray of orange sparkles". Both rank the instanced grass on flat, tiled ground as the worst giveaway (gain "+1.0 to +1.5"), ahead of the empty air, the lantern as a game point light with hard-edged pools, and the clean water.
+
+**Decision:** move to M11.5 (banks), the giveaway both critics rank first, rather than a third air round. Air v3 would need lit drizzle in the light (M5's rain streaks were rejected then; revisit after the banks if usage allows).
+
+**Phone (m11e–g):** the dark box under the lantern was the planar mirror drawing the lantern's paper dim brown on the phone (it did so with glitter off, m11e). From m11f the mirror skips the lantern's solid parts and the water shader draws the whole lantern reflection (sky cover plus light), identical on phone and web. The black dots on the paper were creases and the tide line drawn about half a millimetre wide, under a pixel: the phone broke them into points that its upscale and sharpen ringed in black. From m11g they are never thinner than a pixel. Both confirmed on the phone (m11f, m11g screenshots). These are in from round 50.
