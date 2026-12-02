@@ -30,6 +30,8 @@ material {
     { type: float, name: patches, default: 1.0 },
     // Light through thin fronds and blades from the lantern behind them.
     { type: float, name: transmission, default: 0.25 },
+    // Strength of the blades' specular (sky sheen); 1 = the engine default.
+    { type: float, name: specular, default: 1.0 },
   ],
 }
 
@@ -111,6 +113,7 @@ fragment {
     material.metallic = 0.0;
     material.roughness = material_params.roughness;
     material.occlusion = 1.0;
+    material.specular = material_params.specular;
     // The rain's film: glossy, following the blade.
     material.clearcoat = material_params.wet_coat;
     material.clearcoat_roughness = 0.2;

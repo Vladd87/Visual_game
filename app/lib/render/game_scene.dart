@@ -657,7 +657,10 @@ class GameScene {
       ..setFloat('wind', _tune('wind', 1.0))
       ..setFloat('wet_coat', 0.2 * _wetCoat)
       ..setFloat('patches', _tune('patches', 1.0))
-      ..setFloat('transmission', _tune('ptrans', 0.25));
+      ..setFloat('transmission', _tune('ptrans', 0.25))
+      // Round 51: less sky sheen on the blades (round 50 critics: shaded grass
+      // "takes on the blue dusk cast and turns teal").
+      ..setFloat('specular', _tune('pspec', _tune('banks2', 1) > 0 ? 0.35 : 1.0));
     _plantMats.add(m);
     return m;
   }
@@ -808,7 +811,7 @@ class GameScene {
       final sorrel = _plants.firstWhere((p) => p.kind == 1);
       final batches = <String, InstancedMesh>{};
       for (final pl in vegetationPlacements(c, rockPlacements(c, flatGroundHeight),
-          fernVariants: ferns.length, grassVariants: _grassClumps.length)) {
+          fernVariants: ferns.length, grassVariants: _grassClumps.length, banks2: _tune('banks2', 1) > 0)) {
         final ci = ((pl.d + 2.5) / chunk).floor();
         final key = '${pl.kind.name}_${pl.variant}_$ci';
         final mesh = batches.putIfAbsent(key, () {

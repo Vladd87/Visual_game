@@ -1768,3 +1768,21 @@ M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
 **Decision:** move to M11.5 (banks), the giveaway both critics rank first, rather than a third air round. Air v3 would need lit drizzle in the light (M5's rain streaks were rejected then; revisit after the banks if usage allows).
 
 **Phone (m11e–g):** the dark box under the lantern was the planar mirror drawing the lantern's paper dim brown on the phone (it did so with glitter off, m11e). From m11f the mirror skips the lantern's solid parts and the water shader draws the whole lantern reflection (sky cover plus light), identical on phone and web. The black dots on the paper were creases and the tide line drawn about half a millimetre wide, under a pixel: the phone broke them into points that its upscale and sharpen ringed in black. From m11g they are never thinner than a pixel. Both confirmed on the phone (m11f, m11g screenshots). These are in from round 50.
+
+## Round 50: banks v1 (M11.5)
+
+**What changed** (built on round 49): plants in their own material (plant.fmat), moving in the wind, with colour patches across the bank and light through thin blades; seven grass clump variants, with dead blades and dry flattened clumps grouped in patches. Also in: the phone fixes m11f (the lantern's reflection drawn by the water shader alone) and m11g (paper lines never thinner than a pixel).
+
+**Panel** (vs `captures/round-49`, order flipped)
+
+| Critic | Round 50 (new) | Round 49 (best) | Difference | Plants, new vs best |
+|---|---|---|---|---|
+| a (new = Y) | 5.50 | 5.47 | +0.03 | 4.5 vs 4.5 |
+| b (new = X) | 6.12 | 6.31 | −0.19 | 4.5 vs 5.0 |
+
+- **Gain −0.08** (spread 0.22). Rejected; round 49 stays best. First sub-0.3 round of M11.5.
+- **A/B: not run** (usage).
+
+**Why:** neither critic saw the new variety: both still describe "near-identical upright clumps at an even, almost grid-like spacing, all the same height". Critic b read the new material's shaded grass as teal ("takes on the blue dusk cast"; real dusk foliage stays dark green, refs 01, 05) and the lantern-lit tufts as more orange. The wind cannot show in stills.
+
+**Next (round 51, banks v2):** grass heights in zones about half a metre across (0.55–1.45×), every inland tuft leaning its own way (dry clumps far over), second tufts grown into the first in dense stands, sparser stands with more bare ground between, and less sky sheen on the blades (specular 0.35).

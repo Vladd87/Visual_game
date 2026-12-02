@@ -178,7 +178,8 @@ double _smooth(double e0, double e1, double x) {
 ///  - 5 cm-2 m: low sorrel patches as ground cover;
 ///  - 12 cm-2.5 m: scattered grass clumps.
 /// Nothing grows inside a rock's footprint.
-List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks, {int fernVariants = 4, int grassVariants = 4}) {
+List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
+    {int fernVariants = 4, int grassVariants = 4, bool banks2 = false}) {
   final out = <PlantPlacement>[];
   const span = 2.6;
 
@@ -192,6 +193,13 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks, {
   }
 
   double outside(V2 p) => -(c.clearance(p) + shoreNoise(p));
+
+  // M11 banks v2 (round 51): critics still saw "copies of one tuft at an
+  // even spacing, all the same height" (round 50). Grass now grows taller
+  // in some stretches and short in others (zones about half a metre
+  // across), every tuft leans its own way, and in dense stands tufts merge
+  // into clusters with more bare ground between stands.
+  double heightZone(V2 p) => banks2 ? 0.55 + 0.9 * _noise(p, 0.45, 23) : 1.0;
 
   // M11: clump shapes grow in patches, as real grass does: dry, flattened
   // clumps gather in some places, tall sparse or short dense tufts in
@@ -242,16 +250,38 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks, {
         final len = math.sqrt(gx * gx + gy * gy) + 1e-9;
         final wx = gx / len, wz = -gy / len; // world x/z toward the water
         final lean = 0.25 + 0.3 * _hash(i, j, 4);
-        place(PlantKind.edgeGrass, grassVariant(p, i, j, r), p, 1.1 + 0.7 * _hash(i, j, 5),
+        place(PlantKind.edgeGrass, grassVariant(p, i, j, r), p, (1.1 + 0.7 * _hash(i, j, 5)) * heightZone(p),
             _hash(i, j, 6) * math.pi * 2,
             tiltX: wz * lean, tiltZ: -wx * lean);
       } else if (o < 2.5) {
         // Stands of grass (up to most cells) separated by bare patches.
-        final density = 0.85 * _smooth(0.45, 0.7, patch) * (1 - 0.4 * (o / 2.5)) + 0.02;
+        final density = banks2
+            ? 0.75 * _smooth(0.5, 0.68, patch) * (1 - 0.4 * (o / 2.5)) + 0.015
+            : 0.85 * _smooth(0.45, 0.7, patch) * (1 - 0.4 * (o / 2.5)) + 0.02;
         if (r > density) continue;
         if (!clearOfRocks(p, 0.03)) continue;
-        place(PlantKind.grass, grassVariant(p, i, j, r), p, 0.8 + 0.7 * _hash(i, j, 5),
-            _hash(i, j, 6) * math.pi * 2);
+        final variant = grassVariant(p, i, j, r);
+        final size = (0.8 + 0.7 * _hash(i, j, 5)) * heightZone(p);
+        if (!banks2) {
+          place(PlantKind.grass, variant, p, size, _hash(i, j, 6) * math.pi * 2);
+          continue;
+        }
+        // Each tuft leans its own way; dry, flattened clumps lean far.
+        final a = _hash(i, j, 13) * math.pi * 2;
+        final lean = (variant == 6 ? 0.35 : 0.06) + 0.22 * _hash(i, j, 12);
+        place(PlantKind.grass, variant, p, size, _hash(i, j, 6) * math.pi * 2,
+            tiltX: math.cos(a) * lean, tiltZ: math.sin(a) * lean);
+        // Dense stands: a second, smaller tuft grown into the first.
+        if (patch > 0.6 && _hash(i, j, 14) < 0.45) {
+          final b = _hash(i, j, 15) * math.pi * 2;
+          final off = 0.015 + 0.02 * _hash(i, j, 16);
+          final q = V2(p.x + math.cos(b) * off, p.y + math.sin(b) * off);
+          final v2 = (variant + 1 + (_hash(i, j, 17) * 3).floor()) % grassClumpVariants;
+          final l2 = 0.1 + 0.25 * _hash(i, j, 18);
+          place(PlantKind.grass, grassVariants < grassClumpVariants ? v2 % grassVariants : v2, q, size * (0.55 + 0.3 * _hash(i, j, 19)),
+              _hash(i, j, 20) * math.pi * 2,
+              tiltX: math.cos(b) * l2, tiltZ: math.sin(b) * l2);
+        }
       }
     }
   }
