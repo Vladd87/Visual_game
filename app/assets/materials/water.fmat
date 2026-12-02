@@ -247,6 +247,11 @@ fragment {
     highp vec2 tn = min(t0, t1), tf = max(t0, t1);
     highp float tNear = max(tn.x, tn.y), tFar = min(tf.x, tf.y);
     if (tNear <= 0.0 || tNear >= tFar) return vec3(0.0);
+    // m11b: rays that reach the box only metres away (near-vertical rays
+    // off steep glitter ripples) would overflow the 16-bit maths below to
+    // inf - inf = NaN, which the phone drew as a black box under the
+    // lantern (m11a screenshot). A real hit here is always under 4 m.
+    if (tNear > 4.0) return vec3(0.0);
     float base = float(material_params.lantern_pos.y) - 0.0525;
     float v = (float(wp.y + rd.y * tNear) - base - 0.018) / 0.1275;
     // Soft edges: thin chords at the box's silhouette, top and bottom.
@@ -452,7 +457,9 @@ fragment {
     // Away from the lantern a crown catches only the dusk sky: at the
     // phone's full resolution ambient x4 made crisp white specks over all
     // the water, like reflected stars (device screenshot, M7).
-    material.emissive += rain.z * (LanternIrradiance(wp) * 2.0 + material_params.ambient * 1.2);
+    // m11b: 0.5 (was 1.2): with the crowns made round on screen, the sky-lit
+    // ones speckled the water white on the phone (m11a screenshot).
+    material.emissive += rain.z * (LanternIrradiance(wp) * 2.0 + material_params.ambient * 0.5);
     // Occlusion 0 removes the engine's image-based light (diffuse and
     // specular) without the custom-ambient variant; the lantern's direct
     // specular (glints) is unaffected.

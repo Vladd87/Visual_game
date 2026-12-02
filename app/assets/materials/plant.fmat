@@ -5,8 +5,8 @@
 // Wind: the bank is sheltered and the rain is light, so the motion is gentle.
 // Each plant bends from its root (the displacement grows with the square of
 // the height up the model); slow gusts roll across the bank, so neighbouring
-// plants lean together, with a little sway of their own and a quick flutter
-// at the tips. Tip travel is about 10 % of the plant's height in a full gust.
+// plants lean together, with a sway of their own and a quick flutter at the
+// tips. Tip travel is about 30 % of the plant's height in a full gust.
 //
 // Colour: the texture (sRGB, decoded here as the standard material does)
 // times the per-instance tint (the vertex colour), varied in broad patches
@@ -41,14 +41,20 @@ vertex {
     highp float t = material_params.wind_time;
     vec2 dir = material_params.wind_dir;
     // Gusts: long waves rolling across the bank along the wind.
-    highp float ph = dot(root.xz, dir) * 1.6 - t * 1.25;
-    float gust = 0.5 + 0.5 * sin(float(ph)) * (0.65 + 0.35 * sin(float(ph * 0.41 + 1.7)));
+    // Phases stay highp and are wrapped before sin(): at 16-bit precision
+    // a phase of a few thousand radians steps in whole units, which froze
+    // the motion on the phone (m11a: "can't see it really").
+    const highp float TAU = 6.2831853;
+    highp float ph = mod(dot(root.xz, dir) * 1.6 - t * 1.8, TAU * 41.0);
+    float gust = 0.5 + 0.5 * sin(ph) * (0.6 + 0.4 * sin(mod(ph * 0.41 + 1.7, TAU)));
     // Each plant's own sway, and a quick flutter that differs along it.
-    float own = sin(float(t * 2.3 + root.x * 13.1 + root.z * 7.7));
-    float flutter = sin(float(t * 8.7 + dot(vertex.world_position.xz, vec2(37.0, 29.0)))) * h;
-    float push = material_params.wind * material_params.height * 0.1;
-    float along = (0.35 + 0.65 * gust) * (0.8 + 0.2 * own) * bend + 0.06 * flutter;
-    float across = 0.25 * own * bend + 0.05 * flutter;
+    float own = sin(mod(t * 3.0 + root.x * 13.1 + root.z * 7.7, TAU));
+    float flutter = sin(mod(t * 9.5 + dot(vertex.world_position.xz, vec2(37.0, 29.0)), TAU)) * h;
+    // m11b: about three times m11a's travel (a full gust moves a tip by
+    // about 30 % of the plant's height), and mostly motion, little lean.
+    float push = material_params.wind * material_params.height * 0.3;
+    float along = (0.15 + 0.85 * gust) * (0.7 + 0.3 * own) * bend + 0.12 * flutter;
+    float across = 0.35 * own * bend + 0.08 * flutter;
     vec2 side = vec2(-dir.y, dir.x);
     vec2 d = (dir * along + side * across) * push;
     vertex.world_position.xz += d;
