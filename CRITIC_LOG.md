@@ -68,6 +68,7 @@ Every round follows the same steps (PLAN.md §5):
 | round-45 | M11.3 wet film v1 (panel) | 5.09 | 5.73 | 5.41 | 4.80 | 0/4 (A/B-only critic) | Panel vs round 44: **−0.08** (critics +0.23 / −0.39). Rejected; round 44 stays the best. 1st sub-0.3 round of M11.3 |
 | round-46 | M11.2 water v2 (panel) | 4.61 | 5.12 | 4.87 | 4.12 | 0/4 (A/B-only critic) | Panel vs round 44: **+0.00** (critics −0.16 / +0.16). Rejected. 2nd sub-0.3 round in a row → **M11.2 stops at round 44** |
 | round-47 | M11.3 wet film v2 (panel) | 5.16 | 5.84 | 5.50 | 4.50 | 0/4 (A/B-only critic) | Panel vs round 44: **−0.08** (critics +0.00 / −0.16). Rejected. 2nd sub-0.3 round in a row → **M11.3 stops at round 44** (film off) |
+| round-48 | M11.4 air v1 (panel) | 5.34 | 5.78 | 5.56 | 4.75 | (not run) | Panel vs round 44: **+0.31** (critics +0.31 / +0.31). New best: fireflies 2 cm, rock cracks closed; the mist glow invisible |
 
 ## Round 1: water v1
 
@@ -1730,4 +1731,20 @@ M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
 **Why:** critic a found the two builds indistinguishable at viewing size (the banks 0.2–2.5 levels apart); critic b read round 47's banks as darker and duller rather than wetter. Both still say the land looks dry: "a wet water surface set into a dry diorama". What they ask for: broad, soft sky-coloured sheen on wet stone tops and paths (ref01), glossy dark wet rock (refs 03, 07), water caught in plants (ref09). Two subtle settings lost to "none"; a convincing version needs larger, visible wet features (stone tops that mirror the sky, small puddles), not a film.
 
 **The white seams found.** They persisted through the meniscus fix (round 46) and the softer splash band (round 47). The cause: every decimated rock scan has 130–320 open edges (cracks), and the rocks were drawn one-sided, so each crack showed the bright reflected sky behind. Rocks are now drawn two-sided, with faces seen from behind shaded as dark crevices (a bug fix, in from round 48).
+
+## Round 48: air v1 (M11.4)
+
+**What changed** (built on round 44): a wide, faint glow in the wet air round the lantern (1.8 m sprite); fireflies at 2 cm (were 4.5 cm, 5–10 times too large for the closer camera); rocks drawn two-sided with faces seen through scan cracks shaded as dark crevices (bug fix: the "white seams").
+
+**Panel** (vs `captures/round-44`, order flipped)
+
+| Critic | Round 48 (new) | Round 44 (best) | Difference | Air and glow, new vs best |
+|---|---|---|---|---|
+| a (new = X) | 6.03 | 5.72 | +0.31 | 3 vs 2.5 |
+| b (new = Y) | 5.09 | 4.78 | +0.31 | 3 vs 2.5 |
+
+- **Gain +0.31**, spread 0.00: both preferred round 48. New best, absolute 5.56 (cover 5.78). First M11.4 round, over +0.3.
+- **A/B: not run** this round, to save usage (0/4 fooled in all 47 rounds so far; the account hit its weekly limit once).
+
+**Why:** the fireflies are "tight points with a small falloff" (ref05), not "game pickups"; the rocks lost their "thin, pure-white crack-like lines" (critic b counted 54 pixels over 200 on the shot-4 rocks against 14). **The mist glow did not show:** both say the lantern "sits in perfectly clear air", no halo, no glow, and its paper "never blows out". Round 49 makes the wide glow three times brighter and lets the paper core clip a little.
 

@@ -856,7 +856,9 @@ class GameScene {
     // paper glows a little less (the phone showed it nearly white).
     // M11 v2 (round 42): 0.6, so the paper stops clipping to white and its
     // colour, hot spot and ink read (critics: "pinkish-white box").
-    const paperDim = 0.6;
+    // M11.4 v2 (round 49): 0.75, so the hot core may clip a little as a lit
+    // lantern does in a dusk photo (round 48 critics: "never blown out").
+    final paperDim = _tune('pdim2', 0.75);
     _paper.emissiveStrength = (0.1 + 1.6 * f * flicker) * paperDim;
     _paperMat?.parameters
       ?..setVec3('cam', cameraEye)
@@ -864,9 +866,11 @@ class GameScene {
     _paperMat?.parameters.setFloat('glow', (_tune('pglow', 0.15) + _tune('pglowf', 1.25) * f * flicker) * _tune('pdim', paperDim));
     final fl = 0.2 + 1.0 * f * flicker;
     _flame.color = vm.Vector4(1.0 * fl, 0.62 * fl, 0.26 * fl, 1.0) * _tune('flame', 4.0);
-    _halo.color = vm.Vector4(1.0, 0.42, 0.13, 1.0) * ((0.03 + 0.18 * f * flicker) * _tune('halo', 1.0));
+    _halo.color = vm.Vector4(1.0, 0.42, 0.13, 1.0) * ((0.03 + 0.18 * f * flicker) * _tune('halo', 1.5));
     // M11: `?mist=0` turns the wide glow off.
-    _haloWide.color = vm.Vector4(1.0, 0.5, 0.22, 1.0) * ((0.006 + 0.045 * f * flicker) * _tune('mist', 1.0));
+    // M11.4 v2: three times round 48's (which both critics found invisible:
+    // "perfectly clear air").
+    _haloWide.color = vm.Vector4(1.0, 0.5, 0.22, 1.0) * ((0.018 + 0.135 * f * flicker) * _tune('mist', 1.0));
     final lp = vm.Vector3(pose.pos.x, LanternModel.candleY + bob, -pose.pos.y);
     // Focus on the lantern (M8).
     scene.depthOfField.focusDistance = (cameraEye - lp).length;
