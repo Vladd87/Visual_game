@@ -199,13 +199,15 @@ fragment {
       vec2 b = vec2(Hash(vec2(panel + 4.1, fk)), 0.05 + 0.9 * Hash(vec2(panel + 8.3, fk)));
       vec2 sg = Segment(vec2(u, v * 1.3), vec2(a.x, a.y * 1.3), vec2(b.x, b.y * 1.3));
       float d = sg.x;
-      wear *= 1.0 - 0.24 * exp(-d * d / 0.00002) + 0.08 * exp(-(d - 0.012) * (d - 0.012) / 0.00004);
+      // Multiplied, not divided: 0.00002 is below 16-bit floats' range, so
+      // on the phone it rounded to 0 and d*d/0 gave black dots (m11b).
+      wear *= 1.0 - 0.24 * exp(-d * d * 50000.0) + 0.08 * exp(-(d - 0.012) * (d - 0.012) * 25000.0);
     }
     // The bottom of the paper has soaked up water from the tray: more
     // translucent below a ragged tide line, with a darker dried edge.
     float tide = 0.13 + 0.06 * VNoise(vec2(u * 7.0 + panel * 3.1, panel));
     float wet = 1.0 - smoothstep(tide - 0.015, tide, v);
-    float tideLine = exp(-(v - tide) * (v - tide) / 0.00005);
+    float tideLine = exp(-(v - tide) * (v - tide) * 20000.0);
     wear *= mix(1.0, 1.18, wet) * (1.0 - 0.22 * tideLine);
     // Raindrops beaded on the outside: each wets a small disc (brighter)
     // with a darker rim.

@@ -376,7 +376,10 @@ fragment {
     // M11: also where the capture's alpha says an object is there: dark
     // stone edges fell under the brightness test, so the sky showed through
     // as thin white outlines round the rocks (round 43 critics).
-    covered = max(covered, smoothstep(0.3, 0.7, mir.a));
+    // (m11c: off. On the phone the lantern's own mirrored paper came out
+    // dark yet counted as covered, so a dark copy hid the bright reflection
+    // under the lantern; the rock outlines it was meant for were cracks in
+    // the rock meshes, fixed in rock.fmat.)
     vec3 r = reflect(-v, nSky);
     vec3 reflected = mix(Sky(r, wp), mir.rgb, covered) * f * material_params.reflection;
     // The lantern's own reflection along the full ripple tilt. The paper is
