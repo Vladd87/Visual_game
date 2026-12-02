@@ -10,7 +10,12 @@ material {
   name: "Rock",
   // M11: physical, for the clear coat (the rain's water film).
   shading_model: physical,
-  culling: back,
+  // M11: both sides. The decimated scans have 130-320 open edges each
+  // (cracks, not only the cut base): drawn one-sided, every crack showed
+  // the bright sky reflection on the water behind as a thin white seam,
+  // which the lower camera made a giveaway in every round since 41. Seen
+  // through a crack, the stone's own dark inner face reads as a crevice.
+  culling: none,
   parameters: [
     // Four samplers: the rock set's packed pair and the bank atlas (moss
     // caps). Android guarantees only 16 per fragment shader and the engine's
@@ -150,6 +155,14 @@ fragment {
           coatRough = 0.04;
         }
       }
+    }
+
+    // M11: seen from behind, through a crack in the scan: a dark crevice
+    // (by view direction; the phone's front-face flag is unreliable, M7).
+    if (dot(geo, normalize(v_viewvector)) < 0.0) {
+      col *= 0.25;
+      arh.r *= 0.3;
+      coat = 0.0;
     }
 
     material.base_color = vec4(col, 1.0);
