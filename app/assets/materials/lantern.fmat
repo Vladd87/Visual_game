@@ -191,6 +191,16 @@ fragment {
     float wear = 1.0;
     // Two or three fold creases per panel: thin darker lines, a faint
     // brighter seam beside each.
+    // m11g: never thinner than a pixel. At about half a millimetre the
+    // creases and the tide line fell between the phone's pixels and broke
+    // into isolated points, which its upscale and sharpen ringed in black
+    // (the dots on the paper, m11b-f). A line narrower than the pixel
+    // footprint is widened to it and made fainter by the same factor.
+    // The footprint is taken here, outside the loop and its early exit.
+    float fw = max(length(fwidth(vec2(u, v * 1.3))), 0.0045);
+    float thin = 0.0045 / fw;
+    float fwSeam = max(fw, 0.0063);
+    float thinSeam = 0.0063 / fwSeam;
     for (int k = 0; k < 3; k++) {
       float fk = float(k);
       float hc = Hash(vec2(panel * 5.3 + 2.0, fk));
@@ -198,16 +208,18 @@ fragment {
       vec2 a = vec2(Hash(vec2(panel, fk + 9.0)), 0.05 + 0.9 * Hash(vec2(panel + 1.7, fk)));
       vec2 b = vec2(Hash(vec2(panel + 4.1, fk)), 0.05 + 0.9 * Hash(vec2(panel + 8.3, fk)));
       vec2 sg = Segment(vec2(u, v * 1.3), vec2(a.x, a.y * 1.3), vec2(b.x, b.y * 1.3));
-      float d = sg.x;
-      // Multiplied, not divided: 0.00002 is below 16-bit floats' range, so
-      // on the phone it rounded to 0 and d*d/0 gave black dots (m11b).
-      wear *= 1.0 - 0.24 * exp(-d * d * 50000.0) + 0.08 * exp(-(d - 0.012) * (d - 0.012) * 25000.0);
+      float x = sg.x / fw;
+      float xs = (sg.x - 0.012) / fwSeam;
+      // Exponents capped: no 16-bit overflow far from the line.
+      wear *= 1.0 - 0.24 * thin * exp(-min(x * x, 16.0)) + 0.08 * thinSeam * exp(-min(xs * xs, 16.0));
     }
     // The bottom of the paper has soaked up water from the tray: more
     // translucent below a ragged tide line, with a darker dried edge.
     float tide = 0.13 + 0.06 * VNoise(vec2(u * 7.0 + panel * 3.1, panel));
     float wet = 1.0 - smoothstep(tide - 0.015, tide, v);
-    float tideLine = exp(-(v - tide) * (v - tide) * 20000.0);
+    float fwv = max(fwidth(v), 0.007);
+    float xt = (v - tide) / fwv;
+    float tideLine = (0.007 / fwv) * exp(-min(xt * xt, 16.0));
     wear *= mix(1.0, 1.18, wet) * (1.0 - 0.22 * tideLine);
     // (m11f: the raindrop beads are gone. Each was a disc a pixel or two
     // across, and the phone's upscale and sharpen ringed every one with a
