@@ -401,10 +401,12 @@ void _banks3Extras(Course c, List<PlantPlacement> out, _Place place, bool Functi
   // level ground near the water (refs 04, 09, 13).
   grid(0.14, 501, (p, o, i, j) {
     if (o < -0.005 || o > 1.2) return;
-    final pr = 0.7 * (1.0 - 0.6 * o / 1.2) * _smooth(0.42, 0.62, _noise(p, 0.55, 51));
+    // Mostly near the water and in tight groups (the first version dotted
+    // the far bank with round dark spots).
+    final pr = 0.75 * (1.0 - 0.85 * o / 1.2) * _smooth(0.5, 0.66, _noise(p, 0.55, 51));
     if (_hash(i, j, 503) > pr || !clearOfRocks(p, 0.02)) return;
     final rad = 0.03 + 0.09 * _hash(i, j, 504) * _hash(i, j, 505) + 0.02;
-    final ax = rad * (0.8 + 0.4 * _hash(i, j, 506));
+    final ax = rad * (0.6 + 0.9 * _hash(i, j, 506));
     final h = rad * (0.25 + 0.3 * _hash(i, j, 507));
     place(PlantKind.moss, (_hash(i, j, 508) * 4).floor() % 4, p, 1, _hash(i, j, 509) * math.pi * 2,
         sink: 0.004, scale3: vm.Vector3(ax, h, rad));

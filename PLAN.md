@@ -333,3 +333,14 @@ The APK target is 95 MB so it can live in git; GitHub rejects single files over 
 - **Plants give way to the lantern.** The plant shader leans a whole tuft away from the lantern when the tuft is tall enough to reach it (root within 10 cm plus 0.7 × the plant's height), bending from the root. Any part of a blade below the lantern's top and still within 10 cm of its centre is then moved out to that radius, so blades wrap round the box. The first version pushed only the upper half of blades within 10 cm, which left the lower blades crossing the paper in a clump. `?ppush=0` turns it off. This is a vertex-only effect, so it costs no extra pass. Not judged by the critics: it only shows in motion, and the user asked for it.
 - Capture harness: `?bankx=-1|1` puts the lantern against the left or right bank at the shot's moment, for checking the push.
 - **Standing instruction (user, after m11i):** "At the end do not create another apk." From now on, finishing a piece of work means commit and push only: no new test build and no rebuilt final release unless the user asks for one.
+
+### M12: the five next steps (user: "When it comes to the improvements, do all 5")
+
+The five items from FINAL_REPORT "What would raise the score next", done in order of cost, each judged by the blind paired panel against the best round so far, with the usual ratchet and stop rule. Each new feature sits behind a switch (off until its round is kept), so a lost round costs nothing.
+
+1. **Lantern paper v3** (`?paper3=`, round 54): light that falls off with distance from the flame (cos/d², softened by scattering), cream at the core and amber at the rim, washi formation, shadows of the corner sticks and the folded cuff, greyer ink soaked into the fibres, and a small halation glow over the paper (`?halation=`).
+2. **Soft candle light** (`?softlight=1`): the light 0.55 as strong near the lantern, reaching 1.1 m instead of being cut off at 0.65 m, a larger emitter and wider penumbrae.
+3. **Rain carried by the water** (`?rain2=1`): rings 2.2 times as dense plus two more mid-size layers, crowns as rings that stand for only 0.03 s (the first preview, at 0.16 s, read as glitter), and streaky rippled wakes behind rocks.
+4. **Wet features** (`?puddles=1`): still puddles in bank hollows that mirror the sky, each with a soaked rim; small pools on level stone tops.
+5. **Bank content** (`?banks3=1`): scanned Poly Haven grass clumps (two sets, eight shapes) in patches, broad-leaved rosettes and nettles near the water, moss cushions with relief (lumpy domes shaded like the stones' moss), and fallen leaves lying on the ground. The phone budget is respected: the scanned clumps replace only a share of the procedural tufts, with the lighter variants.
+- No APK at the end (user instruction).

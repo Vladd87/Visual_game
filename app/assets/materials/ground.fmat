@@ -289,8 +289,10 @@ fragment {
       // the dusk sky, each with a darker soaked rim (refs 07, 01; critics:
       // "the wet look needs visible wet features, not a film").
       if (material_params.puddles > 0.0) {
-        float field = texture(data_tex, p * 0.37 + 0.71).g * 0.7 + n3 * 0.3 + level * 0.06 - mossW * 0.25;
-        float flatG = level * (1.0 - smoothstep(0.3, 0.7, out_d));
+        // Gently sloping ground holds water too; moss soaks most of it up.
+        float lvl2 = smoothstep(0.6, 0.85, geo.y);
+        float field = texture(data_tex, p * 0.37 + 0.71).g * 0.7 + n3 * 0.3 + lvl2 * 0.06 - mossW * 0.12;
+        float flatG = lvl2 * (1.0 - smoothstep(0.3, 0.7, out_d));
         float pud = smoothstep(0.585, 0.6, field) * flatG * material_params.puddles;
         float rim = smoothstep(0.55, 0.585, field) * flatG * (1.0 - pud);
         col *= mix(1.0, 0.6, rim * material_params.puddles);
