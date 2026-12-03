@@ -1804,3 +1804,22 @@ M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
 **Why:** critic a preferred round 51's lantern-lit grass ("olive and straw with a softer falloff" against round 49's "neon yellow-green", ref02) and its denser cover; critic b preferred round 49's, though it also found round 51's bank "more grass tufts in place of the flat stamped leaves". Both still see "one tuft repeated at even spacing on a flat, bare, matte ground" with no moss cushions, litter or wet sheen: the variety in height and lean does not break the read of a single clump model. A fix needs different plant models and ground (a continuous mat, moss volume, litter), not more placement variety.
 
 **Decision (shipping):** the wind and the bank variety stay on. The user asked for both ("Do all including the wind", and confirmed "The wind is fine" on the phone); the critics judge stills and cannot see motion, and on the stills the banks round 51 ships scored the same as round 49 (−0.02). Round 52 (lit drizzle) is therefore judged against round 51, the shipping banks.
+
+## Round 52: drizzle in the lantern's light (M11.4)
+
+**What changed** (built on round 51, judged against it): falling drops lit by the lantern within about 40 cm of it (box 0.8 × 0.6 m, about 1,200 drops a second), soft streaks of several sizes, short (1/70 s), kept out of the water's mirror.
+
+**Panel** (vs `captures/round-51`, order flipped)
+
+| Critic | Round 52 (new) | Round 51 | Difference | Rain, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 4.88 | 5.47 | −0.59 | 3.5 vs 3.0 |
+| b (new = Y) | 4.78 | 5.38 | −0.59 | 4.0 vs 4.5 |
+
+- **Gain −0.59**, spread 0.00: both lost half a point or more in every shot. Rejected; the drizzle is off by default (`?rainlit=1` on).
+
+**Why:** both read the streaks as a particle effect: "the same length, thickness and brightness, perfectly parallel, sharp at both ends, evenly spaced like pins"; "rain that exists only in a bubble around the lantern", ending at a hard edge; streaks "cutting across the paper and the 心 character", on the brightest object in the frame. Both point instead to the water: "dense, overlapping rings with splash crowns" (ref05) and a rain-roughened, speckled surface (ref01). As in round 18, rain recorded by a camera at dusk reads through the water and the wet surfaces, not through streaks in the air.
+
+## Round 53: the shipping candidate
+
+All shipping defaults: round 49's water, air and lantern; round 51's banks with wind; no wet film; no drizzle; and the lantern's small standing lean (3° and 2°), which every phone build since m11a has had but no capture had judged. Judged against round 51; if it holds, these captures are the final ones.

@@ -91,8 +91,9 @@ class GameScene {
 
   // M5 rain: lantern-lit streaks (null with ?norain=1).
   RainEffect? _rain;
-  // M11: lit drizzle round the lantern (round 52); `?rainlit=0` off.
-  static final bool _rainLit = !Diagnostics.noEffects && _tune('rainlit', 1) > 0;
+  // M11: lit drizzle round the lantern; off (round 52: -0.59, "pins in a
+  // bubble"). `?rainlit=1` on.
+  static final bool _rainLit = !Diagnostics.noEffects && _tune('rainlit', 0) > 0;
   double? _lastRealTime;
 
   /// Device bring-up: switches each effect off and back on, so the effects
@@ -361,7 +362,7 @@ class GameScene {
     // split the panel (+0.34 / -0.38) even confined to the lantern's light.
     // ?rainstreaks=1 for tests.
     //
-    // M11 (round 52, `?rainlit=0` off): drizzle seen only in the lantern's
+    // M11 (round 52, off by default, `?rainlit=1` on): drizzle seen only in the lantern's
     // own light, as a phone at dusk records it (refs 01, 03): a few drops
     // within about 40 cm of the lantern, soft and of every size (the near
     // ones defocused), short (the steep view foreshortens their fall), and
