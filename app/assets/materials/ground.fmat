@@ -35,6 +35,8 @@ material {
     { type: float, name: moss_bias, default: 0.0 },
     // M11: strength of the wet film (clear coat) on the banks; 0 = off.
     { type: float, name: wet_coat, default: 1.0 },
+    // M12.4: rain puddles in hollows on the banks (1 = on).
+    { type: float, name: puddles, default: 0.0 },
     // M11: the soft shade of the lantern's tray on the bed below it (0 = none).
     { type: float, name: lantern_shade, default: 0.0 },
   ],
@@ -282,6 +284,26 @@ fragment {
       coat = clamp(soak * 0.7 + puddle, 0.0, 1.0);
       coatRough = mix(0.22, 0.12, puddle);
       coatN = normalize(mix(n, geo, 0.6));
+      // M12.4: puddles. Rain collects in hollows on level ground near the
+      // stream, never on moss: discrete pools of still water that mirror
+      // the dusk sky, each with a darker soaked rim (refs 07, 01; critics:
+      // "the wet look needs visible wet features, not a film").
+      if (material_params.puddles > 0.0) {
+        float field = texture(data_tex, p * 0.37 + 0.71).g * 0.7 + n3 * 0.3 + level * 0.06 - mossW * 0.25;
+        float flatG = level * (1.0 - smoothstep(0.3, 0.7, out_d));
+        float pud = smoothstep(0.585, 0.6, field) * flatG * material_params.puddles;
+        float rim = smoothstep(0.55, 0.585, field) * flatG * (1.0 - pud);
+        col *= mix(1.0, 0.6, rim * material_params.puddles);
+        rough = mix(rough, rough * 0.5, rim * material_params.puddles);
+        // Still water over dark silt: the colour is nearly all reflection.
+        col = mix(col, col * 0.25, pud);
+        rough = mix(rough, 0.02, pud);
+        // A faint stir from the rain; otherwise level.
+        vec3 stir = vec3(n1 - 0.5, 0.0, n2 - 0.5) * 0.04;
+        n = normalize(mix(n, normalize(vec3(0.0, 1.0, 0.0) + stir), pud));
+        ao = mix(ao, 1.0, pud);
+        coat = coat * (1.0 - pud);
+      }
       // Beads of rain, 2-3 mm, on about a quarter of 8 mm cells: each is a
       // tiny dome, so the lantern finds a spot on it to glint from.
       {

@@ -20,6 +20,7 @@ material {
     { type: float, name: inner, default: 0.6 },
     { type: vec3, name: cam, default: [0.0, 5.0, -5.0] },
     { type: float, name: yaw, default: 0.0 },
+    { type: float, name: v3, default: 1.0 },
   ],
 }
 
@@ -233,12 +234,59 @@ fragment {
     // Seen through the open top, the inner faces are paler and brighter.
     col = mix(col, tint * vec3(1.0, 1.3, 1.8), side * 0.3);
 
+    // M12 (paper v3): light that falls off with distance from the flame.
+    // A point on a panel is lit by the flame as cos/d^2 (the flame stands
+    // at about 27 % of the paper's height, a half-width behind each panel):
+    // brightest just above the base, about a third as bright at the top
+    // corners. The paper scatters some light evenly, so the falloff is
+    // softened. Bright paper is pale cream, dim paper deep amber (critics:
+    // "an evenly glowing box, no bright core near the flame"; refs 02, 14).
+    float v3 = material_params.v3;
+    if (v3 > 0.0) {
+      const float halfW = 0.05, paperH = 0.1275;
+      vec3 rel3 = vec3(dx * halfW, (v - 0.27) * paperH, halfW);
+      float d = length(rel3);
+      float lit = pow(halfW / d, 3.0);
+      // The base inside shades the bottom of the paper.
+      lit = mix(lit, 0.35, band);
+      float I = 0.15 + 0.85 * lit;
+      // Washi formation: cloudy thicker and thinner patches about a
+      // centimetre across, which backlit paper shows clearly, and the
+      // long fibres.
+      float form = VNoise(p * vec2(12.0, 16.0)) * 0.6 + VNoise(p * vec2(31.0, 37.0)) * 0.4;
+      float fib3 = (0.8 + 0.4 * form) * (0.92 + 0.08 * VNoise(p * vec2(6.0, 150.0)));
+      // The frame: thin wooden sticks inside the folded corners and a
+      // doubled paper cuff at the rim, seen as soft shadows through the
+      // paper. Never thinner than about a pixel and a half (m11g).
+      float fu = max(fwidth(u), 0.0005);
+      float post = 0.03;
+      float pw = max(post, 1.5 * fu);
+      float corner = min(u, 1.0 - u);
+      float stick = (post / pw) * (1.0 - smoothstep(pw * 0.6, pw, corner));
+      float fv = max(fwidth(v), 0.0005);
+      float cw = max(0.045, 1.5 * fv);
+      float cuff = (0.045 / cw) * smoothstep(1.0 - cw, 1.0 - cw * 0.7, v);
+      float frame = (1.0 - 0.55 * stick) * (1.0 - 0.35 * cuff);
+      vec3 dim = tint * vec3(1.0, 0.7, 0.42);
+      vec3 bright = tint * vec3(1.0, 1.55, 2.5);
+      vec3 col3 = mix(dim, bright, smoothstep(0.35, 1.0, lit) * (1.0 - band));
+      col3 = mix(col3, col3 * vec3(1.0, 0.88, 0.75), wet * 0.6);
+      // Ink soaks into the fibres: greyer and softer than a decal.
+      float ink3 = ink * (0.65 + 0.35 * form);
+      float glow3 = 1.7 * I * fib3 * frame * wear * (1.0 - 0.7 * ink3);
+      col = mix(col, col3, v3);
+      glow = mix(glow * edge * fib * wear * (1.0 - 0.88 * ink), glow3, v3);
+      ink = mix(ink, ink3, v3);
+      edge = 1.0; fib = 1.0; wear = 1.0;
+    }
+    float inkDark = v3 > 0.0 ? 0.0 : 0.88;
+
     material.base_color = vec4(vec3(0.62, 0.5, 0.36) * (1.0 - 0.8 * ink), 1.0);
     material.metallic = 0.0;
     material.roughness = 0.9;
-    // Wet paper is a little more saturated.
-    col = mix(col, col * vec3(1.0, 0.88, 0.75), wet * 0.6);
-    material.emissive = col * glow * edge * fib * wear * (1.0 - 0.88 * ink) * material_params.glow *
+    // Wet paper is a little more saturated (v3 does this above).
+    if (v3 <= 0.0) col = mix(col, col * vec3(1.0, 0.88, 0.75), wet * 0.6);
+    material.emissive = col * glow * edge * fib * wear * (1.0 - inkDark * ink) * material_params.glow *
                         (1.0 + material_params.inner * side);
   }
 }

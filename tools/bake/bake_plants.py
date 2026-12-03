@@ -21,7 +21,8 @@ Textures: <name>_col.png = base colour (RGB) with the alpha mask in A, at
 the requested size.
 
 Usage: python3 -I tools/bake/bake_plants.py <out.bin> <tex_dir> <size> \
-         variants:<dir> clump:<dir> ...
+         variants:<dir>[:<name part>,...] clump:<dir> ...
+  (M12: an optional list of node-name parts keeps only matching meshes.)
   each dir holds one Poly Haven glTF (1k) with its .bin and textures/ incl.
   the <name>_alpha_1k.png mask.
 """
@@ -107,8 +108,10 @@ def finish(pos, nrm, uv, idx):
     return p, nrm, uv, idx, radius, hi[1] - lo[1]
 
 
-def bake(kind, mode, src_dir):
+def bake(kind, mode, src_dir, keep=None):
     name, parts = read_nodes(src_dir)
+    if keep:
+        parts = [pt for pt in parts if any(k in pt[0] for k in keep)]
     out = []
     if mode == 'variants':
         for pname, pos, _t, nrm, uv, idx in parts:
@@ -157,8 +160,12 @@ def main(out_path, tex_dir, size, specs):
     plants = []
     for kind, spec in enumerate(specs):
         mode, d = spec.split(':', 1)
-        print(d)
-        name, out = bake(kind, mode, d)
+        keep = None
+        if ':' in d:
+            d, k = d.split(':', 1)
+            keep = k.split(',')
+        print(d, keep or '')
+        name, out = bake(kind, mode, d, keep)
         plants += out
         pack_texture(d, name, tex_dir, size)
     with open(out_path, 'wb') as f:

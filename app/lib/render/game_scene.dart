@@ -49,6 +49,7 @@ class GameScene {
   late final Sprite _halo;
   // M11: light scattered by the drizzle, far wider than the flame's glow.
   late final Sprite _haloWide;
+  late final Sprite _haloCore;
   bool _staticBuilt = false;
   PreprocessedMaterial? _waterMat;
   PreprocessedMaterial? _groundMat;
@@ -63,6 +64,10 @@ class GameScene {
   List<PlantModel> _plants = const [];
   List<MeshGeometry> _grassClumps = const [];
   Material? _fernMat, _sorrelMat, _grassMat;
+  // M12.5 banks v3 (`?banks3=1`): materials by plants.bin source index.
+  final Map<int, Material> _bankMats = {};
+  Material? _mossMat, _litterMat;
+  static final bool _banks3 = _tune('banks3', 0.0) > 0;
   // M11: the plant materials with wind (plant.fmat), for the per-frame time.
   final List<PreprocessedMaterial> _plantMats = [];
   final List<Node> _plantNodes = [];
@@ -313,6 +318,15 @@ class GameScene {
     _lantern.add(Node(name: 'lanternHaloWide', mesh: _haloWide.mesh)
       ..position = vm.Vector3(0, LanternModel.candleY + 0.03, 0)
       ..shadowCastingMode = ShadowCastingMode.off);
+    // M12: halation. In a damp dusk photo a lit paper lantern bleeds into
+    // the air right round it, so its edges are not knife-sharp (critics:
+    // "a clean emissive box with sharp edges"). A small, brighter glow
+    // centred on the paper, drawn over it. `?halation=0` off.
+    _haloCore = Sprite(texture: _haloTexture(), width: 0.34, height: 0.34, blendMode: SpriteBlendMode.additive);
+    _haloCore.material.softDepthFade = 0.02;
+    _lantern.add(Node(name: 'lanternHaloCore', mesh: _haloCore.mesh)
+      ..position = vm.Vector3(0, LanternModel.height * 0.45 + LanternModel.trayTop, 0)
+      ..shadowCastingMode = ShadowCastingMode.off);
     _lanternLight = PointLight(
       color: lanternColor,
       intensity: 1.4,
@@ -330,10 +344,10 @@ class GameScene {
       // whitens them.
       // M11: the emitter is now 9.9 x 12.75 cm: a larger sphere, softer
       // shadow edges.
-      radius: _tune('lrad', 0.06 * ls),
+      radius: _tune('lrad', (_softLight ? 0.075 : 0.06) * ls),
       // Wide penumbra: the bank lip and rocks cast soft-edged shade, not the
       // hard bright stripes critics flagged (round 12).
-      shadowSoftness: 11.0,
+      shadowSoftness: _softLight ? 16.0 : 11.0,
       shadowNear: 0.02,
       shadowMapResolution: 512,
       // Not the lantern's own paper and wood: a few centimetres from the
@@ -500,6 +514,8 @@ class GameScene {
     _waterMat!.parameters.setFloat('glitter', _tune('glitter', 1.3));
     _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.55));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
+    // M12.3: rain carried by the water (`?rain2=1`).
+    _waterMat!.parameters.setFloat('rain2', _tune('rain2', 0.0));
     // Ground and rocks bind few textures: Android guarantees only 16 fragment
     // samplers and the lit pipeline already uses about ten (surface_pack.dart).
     await Diagnostics.checkpoint('textures');
@@ -561,12 +577,48 @@ class GameScene {
       _sorrelMat = await _windPlant(sorrelTex, height: avgHeight(1), roughness: 0.5);
       _grassMat = await _windPlant(grassTex, height: 0.14, roughness: 0.5);
     }
+    if (_banks3) {
+      // Scanned grass (2, 3), rosettes (4) and nettles (5): Poly Haven, CC0.
+      const names = {2: 'grass_medium_02', 3: 'grass_medium_01', 4: 'weed_plant_02', 5: 'nettle_plant'};
+      for (final e in names.entries) {
+        final tex = await _loadTexture('assets/textures/plants/${e.value}_col.png', content: TextureContent.color);
+        final hs = [for (final p in _plants) if (p.kind == e.key) p.height];
+        final h = hs.isEmpty ? 0.2 : hs.reduce((a, b) => a + b) / hs.length;
+        _bankMats[e.key] = !Diagnostics.safeRender && _tune('plantfmat', 1) > 0
+            ? await _windPlant(tex, height: h, roughness: 0.55)
+            : _plantMaterial(tex);
+      }
+      // Moss cushions: the rock shader with moss over the whole surface, so
+      // they match the moss on the stones and the bank.
+      final mm = await loadFmatMaterial('assets/materials/rock.fmat');
+      final (t1, t2) = await packRockSet('rock_moss_set_01');
+      _bind(mm, 'r_t1', t1);
+      _bind(mm, 'r_t2', t2);
+      _bind(mm, 's_t1', atlas.t1);
+      _bind(mm, 's_t2', atlas.t2);
+      mm.parameters.setFloat('moss_all', 1.0);
+      _rockMats.add(mm);
+      _mossMat = mm;
+      // Fallen leaves on the ground: the floating leaves' blade, matte.
+      _litterMat = PhysicallyBasedMaterial()
+        ..baseColorTexture = leafTexture()
+        ..alphaMode = AlphaMode.mask
+        ..alphaCutoff = 0.5
+        ..metallicFactor = 0
+        ..roughnessFactor = 0.6
+        ..doubleSided = true;
+    }
     // M5: rain wets the banks and rocks (0.35 was the light drizzle of M3/M4).
     final damp = _tune('damp', 0.7);
     for (final m in [_groundMat!, ..._rockMats]) {
       m.parameters.setFloat('damp', damp);
       // M11: the rain's water film (clear coat); `?wetcoat=0` turns it off.
       m.parameters.setFloat('wet_coat', _wetCoat);
+    }
+    // M12.4: puddles on the banks and pools on stone tops (`?puddles=1`).
+    _groundMat!.parameters.setFloat('puddles', _tune('puddles', 0.0));
+    for (final m in _rockMats) {
+      m.parameters.setFloat('pools', _tune('puddles', 0.0));
     }
     _groundMat!.parameters.setFloat('moss_bias', _tune('mossbias', 0.1));
     // M11: soft tray shade on the bed under the lantern.
@@ -599,7 +651,15 @@ class GameScene {
   /// Reach of the lantern's light (m). M4 v7: 1.0 -> 0.65, so the banks show
   /// a hot spot near the lantern that dies quickly (refs 02, 10) instead of
   /// long, evenly lit strips.
-  static final double lanternRange = _tune('lrange', 0.65);
+  static final double lanternRange = _tune('lrange', _softLight ? 1.1 : 0.65);
+
+  /// M12.2: a softer candle (`?softlight=1`). The paper box, not a bare
+  /// flame, lights the banks: a dimmer near field (0.55 of the old), a
+  /// longer, gentler fade instead of a pool cut off at 0.65 m, and wider
+  /// penumbrae (critics since M4: "the candle lights the banks like a
+  /// spotlight: hard-edged pools, saturated yellow grass"; lit grass 30-40
+  /// times the unlit in linear light).
+  static final bool _softLight = _tune('softlight', 0.0) > 0;
 
   /// Browser tuning only: a query parameter overrides a look constant, so
   /// variants can be captured from one web build. Android has no query.
@@ -830,8 +890,19 @@ class GameScene {
       final ferns = [for (final p in _plants) if (p.kind == 0) p];
       final sorrel = _plants.firstWhere((p) => p.kind == 1);
       final batches = <String, InstancedMesh>{};
+      final scanGrass = [for (final p in _plants) if (p.kind == 2 || p.kind == 3) p];
+      final weeds = [for (final p in _plants) if (p.kind == 4) p];
+      final nettles = [for (final p in _plants) if (p.kind == 5) p];
+      final mossGeo = _banks3 ? [for (var k = 0; k < 4; k++) mossCushionGeometry(k)] : const <MeshGeometry>[];
+      final litterGeo = leafGeometry();
       for (final pl in vegetationPlacements(c, rockPlacements(c, flatGroundHeight),
-          fernVariants: ferns.length, grassVariants: _grassClumps.length, banks2: _tune('banks2', 1) > 0)) {
+          fernVariants: ferns.length,
+          grassVariants: _grassClumps.length,
+          banks2: _tune('banks2', 1) > 0,
+          banks3: _banks3,
+          scanGrassVariants: _banks3 ? scanGrass.length : 0,
+          weedVariants: _banks3 ? weeds.length : 0,
+          nettleVariants: _banks3 ? nettles.length : 0)) {
         final ci = ((pl.d + 2.5) / chunk).floor();
         final key = '${pl.kind.name}_${pl.variant}_$ci';
         final mesh = batches.putIfAbsent(key, () {
@@ -839,6 +910,11 @@ class GameScene {
             PlantKind.fern => (ferns[pl.variant].geometry, _fernMat!),
             PlantKind.sorrel => (sorrel.geometry, _sorrelMat!),
             PlantKind.grass || PlantKind.edgeGrass => (_grassClumps[pl.variant], _grassMat!),
+            PlantKind.scanGrass => (scanGrass[pl.variant].geometry, _bankMats[scanGrass[pl.variant].kind]!),
+            PlantKind.weed => (weeds[pl.variant].geometry, _bankMats[4]!),
+            PlantKind.nettle => (nettles[pl.variant].geometry, _bankMats[5]!),
+            PlantKind.moss => (mossGeo[pl.variant], _mossMat!),
+            PlantKind.litter => (litterGeo, _litterMat!),
           };
           return InstancedMesh(geometry: geo, material: mat, cullInstances: true);
         });
@@ -852,7 +928,12 @@ class GameScene {
         // Only ferns are big enough to cast the lantern's shadow; ground
         // cover away from the water stays out of the mirror (cost).
         if (kind != PlantKind.fern.name) node.shadowCastingMode = ShadowCastingMode.off;
-        if (kind == PlantKind.sorrel.name || kind == PlantKind.grass.name) node.layers = _noMirrorLayer;
+        if (kind == PlantKind.sorrel.name ||
+            kind == PlantKind.grass.name ||
+            kind == PlantKind.litter.name ||
+            kind == PlantKind.weed.name) {
+          node.layers = _noMirrorLayer;
+        }
         _plantNodes.add(node);
         scene.add(node);
       }
@@ -887,7 +968,7 @@ class GameScene {
     // The paper far brighter than the scene (as a candle dominates ref02), so
     // its mirror image and glints read on the water at this steep view
     // (Fresnel ~3 %); the light it casts slightly lower again (bank stripes).
-    _lanternLight.intensity = 0.15 + 0.66 * f * flicker;
+    _lanternLight.intensity = (0.15 + 0.66 * f * flicker) * (_softLight ? _tune('lint', 0.55) : 1.0);
     // M11: the same candle behind 2.25 times the paper: each patch of
     // paper glows a little less (the phone showed it nearly white).
     // M11 v2 (round 42): 0.6, so the paper stops clipping to white and its
@@ -898,7 +979,9 @@ class GameScene {
     _paper.emissiveStrength = (0.1 + 1.6 * f * flicker) * paperDim;
     _paperMat?.parameters
       ?..setVec3('cam', cameraEye)
-      ..setFloat('yaw', pose.angle);
+      ..setFloat('yaw', pose.angle)
+      // M12 paper v3 (`?paper3=0` restores round 53's paper).
+      ..setFloat('v3', _tune('paper3', 1.0));
     _paperMat?.parameters.setFloat('glow', (_tune('pglow', 0.15) + _tune('pglowf', 1.25) * f * flicker) * _tune('pdim', paperDim));
     final fl = 0.2 + 1.0 * f * flicker;
     _flame.color = vm.Vector4(1.0 * fl, 0.62 * fl, 0.26 * fl, 1.0) * _tune('flame', 4.0);
@@ -907,6 +990,7 @@ class GameScene {
     // M11.4 v2: three times round 48's (which both critics found invisible:
     // "perfectly clear air").
     _haloWide.color = vm.Vector4(1.0, 0.5, 0.22, 1.0) * ((0.018 + 0.135 * f * flicker) * _tune('mist', 1.0));
+    _haloCore.color = vm.Vector4(1.0, 0.55, 0.25, 1.0) * ((0.02 + 0.2 * f * flicker) * _tune('halation', 1.0));
     final lp = vm.Vector3(pose.pos.x, LanternModel.candleY + bob, -pose.pos.y);
     // Focus on the lantern (M8).
     scene.depthOfField.focusDistance = (cameraEye - lp).length;

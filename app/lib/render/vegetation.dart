@@ -127,7 +127,10 @@ MeshGeometry buildGrassClump(int seed,
 }
 
 /// What a placement draws.
-enum PlantKind { fern, sorrel, grass, edgeGrass }
+/// M12.5 banks v3: scanned grass clumps (Poly Haven grass_medium_01/02),
+/// dock-like rosettes (weed_plant_02), nettles, moss cushions with relief and
+/// fallen leaves on the ground.
+enum PlantKind { fern, sorrel, grass, edgeGrass, scanGrass, weed, nettle, moss, litter }
 
 class PlantPlacement {
   PlantPlacement(this.kind, this.variant, this.d, this.transform, this.tint);
@@ -179,7 +182,13 @@ double _smooth(double e0, double e1, double x) {
 ///  - 12 cm-2.5 m: scattered grass clumps.
 /// Nothing grows inside a rock's footprint.
 List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
-    {int fernVariants = 4, int grassVariants = 4, bool banks2 = false}) {
+    {int fernVariants = 4,
+    int grassVariants = 4,
+    bool banks2 = false,
+    bool banks3 = false,
+    int scanGrassVariants = 0,
+    int weedVariants = 0,
+    int nettleVariants = 0}) {
   final out = <PlantPlacement>[];
   const span = 2.6;
 
@@ -213,7 +222,8 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
     return (r * 97).floor() % 4;
   }
 
-  void place(PlantKind kind, int variant, V2 p, double scale, double yaw, {double tiltX = 0, double tiltZ = 0, double sink = 0.004}) {
+  void place(PlantKind kind, int variant, V2 p, double scale, double yaw,
+      {double tiltX = 0, double tiltZ = 0, double sink = 0.004, vm.Vector3? scale3, vm.Vector4? tintOverride}) {
     final y = groundHeight(c, p) - sink;
     final q = vm.Quaternion.axisAngle(vm.Vector3(0, 1, 0), yaw);
     if (tiltX != 0 || tiltZ != 0) {
@@ -223,8 +233,13 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
     final lum = 0.78 + 0.4 * _hash((p.x * 1000).round(), (p.y * 1000).round(), 11);
     final tint = vm.Vector4(lum * (0.96 + 0.1 * hue), lum, lum * (1.04 - 0.1 * hue), 1);
     out.add(PlantPlacement(kind, variant, p.y,
-        vm.Matrix4.compose(vm.Vector3(p.x, y, -p.y), q, vm.Vector3.all(scale)), tint));
+        vm.Matrix4.compose(vm.Vector3(p.x, y, -p.y), q, scale3 ?? vm.Vector3.all(scale)), tintOverride ?? tint));
   }
+
+  // M12.5: a share of the procedural tufts become scanned clumps.
+  final useScan = banks3 && scanGrassVariants > 0;
+  bool scanHere(int i, int j, double share) => useScan && _hash(i, j, 21) < share;
+  int scanVariant(int i, int j) => (_hash(i, j, 22) * scanGrassVariants).floor() % scanGrassVariants;
 
   final dEnd = c.endD + 2.0;
   // Fine grid: grass.
@@ -250,6 +265,12 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
         final len = math.sqrt(gx * gx + gy * gy) + 1e-9;
         final wx = gx / len, wz = -gy / len; // world x/z toward the water
         final lean = 0.25 + 0.3 * _hash(i, j, 4);
+        if (scanHere(i, j, 0.25)) {
+          place(PlantKind.scanGrass, scanVariant(i, j), p, (0.9 + 0.5 * _hash(i, j, 5)) * heightZone(p),
+              _hash(i, j, 6) * math.pi * 2,
+              tiltX: wz * lean, tiltZ: -wx * lean);
+          continue;
+        }
         place(PlantKind.edgeGrass, grassVariant(p, i, j, r), p, (1.1 + 0.7 * _hash(i, j, 5)) * heightZone(p),
             _hash(i, j, 6) * math.pi * 2,
             tiltX: wz * lean, tiltZ: -wx * lean);
@@ -264,6 +285,15 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
         final size = (0.8 + 0.7 * _hash(i, j, 5)) * heightZone(p);
         if (!banks2) {
           place(PlantKind.grass, variant, p, size, _hash(i, j, 6) * math.pi * 2);
+          continue;
+        }
+        // M12.5: scanned clumps grow in their own patches, not sprinkled.
+        if (scanHere(i, j, 0.5 * _smooth(0.35, 0.6, _noise(p, 0.7, 29)))) {
+          final a = _hash(i, j, 13) * math.pi * 2;
+          final lean = 0.05 + 0.15 * _hash(i, j, 12);
+          place(PlantKind.scanGrass, scanVariant(i, j), p, (0.8 + 0.6 * _hash(i, j, 5)) * heightZone(p),
+              _hash(i, j, 6) * math.pi * 2,
+              tiltX: math.cos(a) * lean, tiltZ: math.sin(a) * lean);
           continue;
         }
         // Each tuft leans its own way; dry, flattened clumps lean far.
@@ -315,5 +345,145 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
       }
     }
   }
+  if (banks3) _banks3Extras(c, out, place, clearOfRocks, outside, dEnd, span, weedVariants, nettleVariants);
   return out;
+}
+
+typedef _Place = void Function(PlantKind kind, int variant, V2 p, double scale, double yaw,
+    {double tiltX, double tiltZ, double sink, vm.Vector3? scale3, vm.Vector4? tintOverride});
+
+/// M12.5: what the banks lacked (critics, rounds 48-53: "one tuft repeated
+/// on a flat, bare, matte ground, no moss cushions, no leaf litter"):
+/// dock-like rosettes and nettles near the water, moss cushions with real
+/// relief, and fallen leaves lying on the ground.
+void _banks3Extras(Course c, List<PlantPlacement> out, _Place place, bool Function(V2, double) clearOfRocks,
+    double Function(V2) outside, double dEnd, double span, int weedVariants, int nettleVariants) {
+  void grid(double cell, int salt, void Function(V2 p, double o, int i, int j) f) {
+    for (var i = (-2.5 / cell).floor(); i * cell < dEnd; i++) {
+      final d0 = i * cell;
+      final cx = c.centerX(d0.clamp(0.0, c.length));
+      for (var j = (-span / cell).floor(); j * cell <= span; j++) {
+        final p = V2(cx + (j + _hash(i, j, salt + 1)) * cell, d0 + _hash(i, j, salt + 2) * cell);
+        f(p, outside(p), i, j);
+      }
+    }
+  }
+
+  // Rosettes: low, broad leaves in damp ground near the water, in groups.
+  if (weedVariants > 0) {
+    grid(0.26, 401, (p, o, i, j) {
+      if (o < 0.04 || o > 1.3) return;
+      final pr = 0.45 * (1.1 - 0.6 * o / 1.3) * _smooth(0.45, 0.7, _noise(p, 0.8, 41));
+      if (_hash(i, j, 403) > pr || !clearOfRocks(p, 0.08)) return;
+      place(PlantKind.weed, (_hash(i, j, 404) * weedVariants).floor() % weedVariants, p,
+          1.1 + 0.8 * _hash(i, j, 405), _hash(i, j, 406) * math.pi * 2, sink: 0.003);
+    });
+  }
+  // Nettles: small upright stands a little back from the water.
+  if (nettleVariants > 0) {
+    grid(0.34, 431, (p, o, i, j) {
+      if (o < 0.12 || o > 1.8) return;
+      final pr = 0.5 * _smooth(0.55, 0.75, _noise(p, 1.3, 43));
+      if (_hash(i, j, 433) > pr || !clearOfRocks(p, 0.06)) return;
+      // Two or three stems together.
+      final n = 2 + (_hash(i, j, 434) * 2).floor();
+      for (var k = 0; k < n; k++) {
+        final a = _hash(i, j, 440 + k) * math.pi * 2;
+        final r = 0.03 + 0.05 * _hash(i, j, 450 + k);
+        final q = V2(p.x + math.cos(a) * r, p.y + math.sin(a) * r);
+        place(PlantKind.nettle, (_hash(i, j, 460 + k) * nettleVariants).floor() % nettleVariants, q,
+            1.4 + 1.0 * _hash(i, j, 470 + k), _hash(i, j, 480 + k) * math.pi * 2,
+            tiltX: 0.12 * (_hash(i, j, 490 + k) - 0.5), tiltZ: 0.12 * (_hash(i, j, 495 + k) - 0.5), sink: 0.005);
+      }
+    });
+  }
+  // Moss cushions: low lumpy domes 6-24 cm across, clustered, most on the
+  // level ground near the water (refs 04, 09, 13).
+  grid(0.14, 501, (p, o, i, j) {
+    if (o < -0.005 || o > 1.2) return;
+    final pr = 0.7 * (1.0 - 0.6 * o / 1.2) * _smooth(0.42, 0.62, _noise(p, 0.55, 51));
+    if (_hash(i, j, 503) > pr || !clearOfRocks(p, 0.02)) return;
+    final rad = 0.03 + 0.09 * _hash(i, j, 504) * _hash(i, j, 505) + 0.02;
+    final ax = rad * (0.8 + 0.4 * _hash(i, j, 506));
+    final h = rad * (0.25 + 0.3 * _hash(i, j, 507));
+    place(PlantKind.moss, (_hash(i, j, 508) * 4).floor() % 4, p, 1, _hash(i, j, 509) * math.pi * 2,
+        sink: 0.004, scale3: vm.Vector3(ax, h, rad));
+  });
+  // Leaf litter: fallen leaves lying flat, soaked dark, gathered in drifts
+  // between the plants (refs 01, 08).
+  const litter = [
+    [0.30, 0.16, 0.07],
+    [0.38, 0.22, 0.09],
+    [0.24, 0.13, 0.06],
+    [0.42, 0.30, 0.10],
+    [0.20, 0.12, 0.06],
+  ];
+  grid(0.075, 531, (p, o, i, j) {
+    if (o < 0.0 || o > 2.4) return;
+    final pr = 0.55 * _smooth(0.5, 0.72, _noise(p, 0.6, 53));
+    if (_hash(i, j, 533) > pr || !clearOfRocks(p, 0.01)) return;
+    final c0 = litter[(_hash(i, j, 534) * litter.length).floor() % litter.length];
+    final k = 0.75 + 0.5 * _hash(i, j, 535);
+    place(PlantKind.litter, 0, p, 0.7 + 0.6 * _hash(i, j, 536), _hash(i, j, 537) * math.pi * 2,
+        tiltX: 0.25 * (_hash(i, j, 538) - 0.5), tiltZ: 0.25 * (_hash(i, j, 539) - 0.5), sink: 0.0,
+        tintOverride: vm.Vector4(c0[0] * k, c0[1] * k, c0[2] * k, 1));
+  });
+}
+
+/// M12.5: a moss cushion: a lumpy dome of unit radius and height, its rim
+/// tucked just below the ground. Four shapes ([seed] 0-3).
+MeshGeometry mossCushionGeometry(int seed) {
+  const rings = 5, segs = 14;
+  final pos = <double>[], nrm = <double>[], uv = <double>[];
+  final idx = <int>[];
+  double height(double r, double a) {
+    final lump = 1.0 +
+        0.16 * math.sin(a * 3 + seed * 1.7) * r +
+        0.1 * math.sin(a * 5 + seed * 2.9 + r * 4) +
+        0.08 * math.sin(r * 9 + a * 2 + seed);
+    final dome = math.pow(math.max(0.0, 1 - r * r), 0.55).toDouble();
+    return dome * lump - 0.12 * r * r;
+  }
+
+  double rimR(double a) => 1.0 + 0.12 * math.sin(a * 2 + seed * 3.1) + 0.07 * math.sin(a * 5 + seed);
+  vm.Vector3 at(double r, double a) {
+    final rr = r * rimR(a);
+    return vm.Vector3(rr * math.cos(a), height(r, a), rr * math.sin(a));
+  }
+
+  // Centre vertex, then rings.
+  pos.addAll([0, height(0, 0), 0]);
+  nrm.addAll([0, 1, 0]);
+  uv.addAll([0.5, 0.5]);
+  for (var i = 1; i <= rings; i++) {
+    final r = i / rings;
+    for (var k = 0; k < segs; k++) {
+      final a = k / segs * math.pi * 2;
+      final v = at(r, a);
+      const e = 0.01;
+      final dr = at(math.min(r + e, 1.0), a) - at(math.max(r - e, 0.0), a);
+      final da = at(r, a + e) - at(r, a - e);
+      final n = da.cross(dr)..normalize();
+      if (n.y < 0) n.negate();
+      pos.addAll([v.x, v.y, v.z]);
+      nrm.addAll([n.x, n.y, n.z]);
+      uv.addAll([0.5 + 0.5 * v.x, 0.5 + 0.5 * v.z]);
+    }
+  }
+  for (var k = 0; k < segs; k++) {
+    idx.addAll([0, 1 + (k + 1) % segs, 1 + k]);
+  }
+  for (var i = 1; i < rings; i++) {
+    final a0 = 1 + (i - 1) * segs, b0 = 1 + i * segs;
+    for (var k = 0; k < segs; k++) {
+      final k1 = (k + 1) % segs;
+      idx.addAll([a0 + k, a0 + k1, b0 + k, a0 + k1, b0 + k1, b0 + k]);
+    }
+  }
+  return MeshGeometry.fromArrays(
+    positions: Float32List.fromList(pos),
+    normals: Float32List.fromList(nrm),
+    texCoords: Float32List.fromList(uv),
+    indices: idx,
+  );
 }

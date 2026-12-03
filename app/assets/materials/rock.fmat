@@ -27,6 +27,10 @@ material {
     { type: float, name: damp, default: 0.35 },
     // M11: strength of the wet film (clear coat); 0 = off.
     { type: float, name: wet_coat, default: 1.0 },
+    // M12.4: rain pooled in dips on top of the stones (1 = on).
+    { type: float, name: pools, default: 0.0 },
+    // M12.5: moss over the whole surface (moss cushions on the banks).
+    { type: float, name: moss_all, default: 0.0 },
   ],
 }
 
@@ -94,6 +98,7 @@ fragment {
     float up = smoothstep(0.35, 0.8, geo.y);
     float dry = smoothstep(0.03, 0.07, y);
     float cap = up * dry * clamp((patchField - 0.42 + ma.b * 0.4 + up * 0.15) * 5.0, 0.0, 1.0);
+    cap = max(cap, material_params.moss_all);
     if (cap > 0.0) {
       vec3 mc = SRGBToLinear(m1.rgb);
       vec3 mn = DecodeNormalXY(m2.rg);
@@ -155,6 +160,19 @@ fragment {
           coatRough = 0.04;
         }
       }
+    }
+
+    // M12.4: on a nearly level top, rain stands in the stone's shallow
+    // dips as small still pools that mirror the sky (refs 01, 04). Only on
+    // bare stone above the splash band, a few centimetres across.
+    if (material_params.pools > 0.0) {
+      float lvl = smoothstep(0.86, 0.96, geo.y) * smoothstep(0.02, 0.05, y) * (1.0 - moss);
+      float dip = smoothstep(0.62, 0.68, patchField + (0.5 - ma.b) * 0.5);
+      float pool = lvl * dip * material_params.pools;
+      col = mix(col, col * 0.3, pool);
+      rough = mix(rough, 0.03, pool);
+      n = normalize(mix(n, geo, pool));
+      coat *= 1.0 - pool;
     }
 
     // M11: seen from behind, through a crack in the scan: a dark crevice
