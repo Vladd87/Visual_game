@@ -1852,3 +1852,21 @@ All shipping defaults: round 49's water, air and lantern; round 51's banks with 
 | 53 | shipping candidate (lean) | +0.00 | final |
 
 Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture settings.
+
+# M12: the five next steps
+
+## Round 54: lantern paper v3 (M12.1)
+
+**What changed** (built on round 53): the paper's light falls off with distance from the flame (a hot core just above the base, a third as bright at the top corners), cream at the core and amber where dim; washi formation and fibres; soft shadows of corner sticks and a folded top cuff; ink greyer and soaked into the fibres; a small halation glow over the paper.
+
+**Panel** (vs `captures/round-53`, order flipped)
+
+| Critic | Round 54 (new) | Round 53 | Difference | Lantern and fireflies, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 4.41 | 4.66 | −0.25 | 4 vs 4.5 |
+| b (new = Y) | 5.84 | 6.06 | −0.22 | 4.5 vs 5 |
+
+- **Gain −0.23**, spread 0.03: **rejected** (`?paper3=1` keeps it for tests).
+- **Why:** both read the new paper as "peach or salmon", a pastel tint, where real candle-lit washi exposed for dusk washes to near-white with the warmth at the base (ref02). Both found the greyer ink "faint, orange-brown ... a glowing decal"; ink on a backlit lantern is the darkest thing on it. Critic b liked the darker corner seams and the gradient ("the one place where it beats" round 53). Neither noticed the halation.
+- **Note:** both critics flagged the `device/` screenshots (test build 17, M1-era greybox) as not matching either build; critic a scored every inner shot 3 from them, so its inner difference is zero. The same screenshots are in both sets, so the paired difference still holds.
+- **Next (round 56, paper v3b):** round 53's near-white paper and dark ink, keeping the seams, the frame shadows and a gentler gradient from a hot, clipping core.

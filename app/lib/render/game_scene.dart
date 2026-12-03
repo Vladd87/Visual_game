@@ -981,7 +981,7 @@ class GameScene {
       ?..setVec3('cam', cameraEye)
       ..setFloat('yaw', pose.angle)
       // M12 paper v3 (`?paper3=0` restores round 53's paper).
-      ..setFloat('v3', _tune('paper3', 1.0));
+      ..setFloat('v3', _tune('paper3', 0.0));
     _paperMat?.parameters.setFloat('glow', (_tune('pglow', 0.15) + _tune('pglowf', 1.25) * f * flicker) * _tune('pdim', paperDim));
     final fl = 0.2 + 1.0 * f * flicker;
     _flame.color = vm.Vector4(1.0 * fl, 0.62 * fl, 0.26 * fl, 1.0) * _tune('flame', 4.0);
@@ -990,7 +990,7 @@ class GameScene {
     // M11.4 v2: three times round 48's (which both critics found invisible:
     // "perfectly clear air").
     _haloWide.color = vm.Vector4(1.0, 0.5, 0.22, 1.0) * ((0.018 + 0.135 * f * flicker) * _tune('mist', 1.0));
-    _haloCore.color = vm.Vector4(1.0, 0.55, 0.25, 1.0) * ((0.02 + 0.2 * f * flicker) * _tune('halation', 1.0));
+    _haloCore.color = vm.Vector4(1.0, 0.55, 0.25, 1.0) * ((0.02 + 0.2 * f * flicker) * _tune('halation', 0.0));
     final lp = vm.Vector3(pose.pos.x, LanternModel.candleY + bob, -pose.pos.y);
     // Focus on the lantern (M8).
     scene.depthOfField.focusDistance = (cameraEye - lp).length;

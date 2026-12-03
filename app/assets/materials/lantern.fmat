@@ -249,7 +249,9 @@ fragment {
       float lit = pow(halfW / d, 3.0);
       // The base inside shades the bottom of the paper.
       lit = mix(lit, 0.35, band);
-      float I = 0.15 + 0.85 * lit;
+      // v3b (round 54 critics: v3's falloff read as a pastel "peach or
+      // salmon" box): a gentler gradient from a core that clips.
+      float I = 0.32 + 0.68 * lit;
       // Washi formation: cloudy thicker and thinner patches about a
       // centimetre across, which backlit paper shows clearly, and the
       // long fibres.
@@ -267,13 +269,18 @@ fragment {
       float cw = max(0.045, 1.5 * fv);
       float cuff = (0.045 / cw) * smoothstep(1.0 - cw, 1.0 - cw * 0.7, v);
       float frame = (1.0 - 0.55 * stick) * (1.0 - 0.35 * cuff);
-      vec3 dim = tint * vec3(1.0, 0.7, 0.42);
-      vec3 bright = tint * vec3(1.0, 1.55, 2.5);
+      // v3b: near-white paper with the warmth at the base (ref02), not a
+      // tint over the whole box.
+      vec3 dim = tint * vec3(1.0, 1.2, 1.55);
+      vec3 bright = tint * vec3(1.0, 1.75, 3.0);
       vec3 col3 = mix(dim, bright, smoothstep(0.35, 1.0, lit) * (1.0 - band));
+      // The deeper orange band where the base inside blocks the flame.
+      col3 = mix(col3, tint * vec3(1.0, 0.75, 0.5), band * 0.85);
       col3 = mix(col3, col3 * vec3(1.0, 0.88, 0.75), wet * 0.6);
-      // Ink soaks into the fibres: greyer and softer than a decal.
-      float ink3 = ink * (0.65 + 0.35 * form);
-      float glow3 = 1.7 * I * fib3 * frame * wear * (1.0 - 0.7 * ink3);
+      // v3b: ink blocks the light: the darkest thing on the paper (v3's
+      // greyer ink read as "a glowing decal").
+      float ink3 = ink;
+      float glow3 = 2.3 * I * fib3 * frame * wear * (1.0 - 0.9 * ink3);
       col = mix(col, col3, v3);
       glow = mix(glow * edge * fib * wear * (1.0 - 0.88 * ink), glow3, v3);
       ink = mix(ink, ink3, v3);
