@@ -2,7 +2,7 @@
 
 A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lantern down a stream at dusk; the ambition is that it looks like a photograph.
 
-> **Status: Milestone 10, shipped.** Every system of the plan (`PLAN.md` §4) is built and went through the blind critic loop (`CRITIC_LOG.md`, 39 rounds):
+> **Status: Milestone 11, shipped.** Every system of the plan (`PLAN.md` §4) is built and went through the blind critic loop (`CRITIC_LOG.md`, 53 rounds):
 > - M1: gameplay, fold/unfold, Flex mode and the platform layer
 > - M2: the water
 > - M3: scanned rocks and textured banks
@@ -13,14 +13,15 @@ A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lan
 > - M8: a camera's signature (a vignette, phone-like sensor noise with shadow noise reduction, firefly motion streaks). Its depth of field is now off: on the phone it smeared whole stretches of bank, and in the browser it never changed the image measurably.
 > - M9: the grade (a steep AgX curve with true neutral blacks, a deep amber pool, and water carrying the dusk sky)
 > - M10: sound, the final settings and the release build
+> - M11: a realism pass: a lower camera with a phone-like lens, the lantern half as large again with brushed characters (平和, 心) and folds, a glitter path in its reflection, a soft glow in the wet air, and bank plants that move in the wind
 >
-> **The realism target was not met:** critics score it about 4.5 out of 10 against a target of 7.5. `FINAL_REPORT.md` explains what was built, what still gives it away and what would raise it next.
+> **The realism target was not met:** critics score it about 5.5 out of 10 against a target of 7.5 (about 4.5 at M10). `FINAL_REPORT.md` explains what was built, what still gives it away and what would raise it next.
 
 ## Install
 
 **Final release (recommended).** `releases/lantern-final-release.apk`, about 40 MB ([direct download](https://github.com/Vladd87/Visual_game/raw/ccr-32d0ba79-c0iehd/releases/lantern-final-release.apk)). Copy it to the phone and open it (allow installs from your file manager if asked), or run `adb install -r releases/lantern-final-release.apk`. It installs as plain **"Lantern"** (package `dev.lantern.lantern`) and opens straight into the game.
 
-**Milestone builds.** Every earlier build stays in `releases/` for comparison. From m7.2 on, each installs as its own app ("Lantern m7.2", package `dev.lantern.lantern.m7_2`), so several can sit side by side on the phone. They open on a small test menu (device bring-up): **Play** starts the game; **Auto test** runs the on-device diagnostics and **Copy** puts their report on the clipboard. Builds before m7.2 install as plain "Lantern", the same app as the final release, so installing one replaces the other. `lantern-m10a` is the test build of the sound; `lantern-m10b` is the same with depth of field off, against the bank smear in m8–m10a.
+**Milestone builds.** Every earlier build stays in `releases/` for comparison. From m7.2 on, each installs as its own app ("Lantern m7.2", package `dev.lantern.lantern.m7_2`), so several can sit side by side on the phone. They open on a small test menu (device bring-up): **Play** starts the game; **Auto test** runs the on-device diagnostics and **Copy** puts their report on the clipboard. Builds before m7.2 install as plain "Lantern", the same app as the final release, so installing one replaces the other. `lantern-m10a` is the test build of the sound; `lantern-m10b` is the same with depth of field off, against the bank smear in m8–m10a. `lantern-m11a`–`m11h` are the M11 test builds (m11e is a diagnostic with the glitter off).
 
 **Debug build.** It's 110 MB, over GitHub's 100 MB file limit, so it's split in two. It's slower (JIT plus Vulkan validation) and useful for logs, not for judging smoothness. Reassemble it first:
 
@@ -113,16 +114,19 @@ Clear `build/app` before a debug APK build. With Flutter 3.50 on Gradle 9.5, Gra
 
 ## Known weaknesses
 
-Blind critics still score every shot as clearly CG: about 4.4–4.6 out of 10 on the final panels, against a target of 7.5. In the separate A/B test they picked the real photo in every pair of all 39 rounds. In their order:
-- **The banks** show identical grass tufts at even spacing over a flat, tiled ground, dry and matte (M6).
-- **The water** does not read as rained on: few rings, no glitter path from the lantern, soft reflections and a milky sky sheen (M2, M5, M7).
-- **The lantern's light** ends in hard-edged crescents on the bank crests, and banks a metre away are lit too brightly for a candle (M4, M7).
-- **Dry materials:** no glints on wet stone, leaves or grass, so the brightest part of the range stays empty. A grade can't fill it without lifting the whole frame (M9).
-- **The lantern** still reads as a clean glowing box at this camera distance (M7).
+Blind critics still score every shot as CG: about 5.5 out of 10 on the final panel (cover screen about 5.8, inner about 5.3), against a target of 7.5. In the A/B test (run through round 47) they picked the real photo in every pair. In their order:
+- **The banks:** one grass model repeats over a flat, matte ground, with no moss cushions, litter or wet sheen (M6, M11). Placement variety did not fix it; it needs new plant models.
+- **The lantern** reads as a clean emissive box: an even glow, sharp edges, no hot core near the flame (M7, M11).
+- **The air:** no mist; the glow round the lantern reads as a bloom, not light in a wet medium (M11).
+- **The water:** sparse, identical rain rings without splash crowns, reflections too clean for a flowing stream (M2, M5).
+- **The lantern's light** ends in hard-edged pools on the banks (M4).
+- **The image is too clean** for a dusk phone photo.
+
+Tried and turned off, because the critics scored them lower: a wet film on banks, rocks and plants (`?wetcoat=1` in the web build), and drizzle lit by the lantern (`?rainlit=1`).
 
 `FINAL_REPORT.md` estimates what each fix would gain and cost.
 
-**Not yet confirmed on the phone:** the sound, and that m10b and the final build no longer smear the banks. The lantern's brush characters (m7.2) are confirmed in the m9 screenshots.
+**Not yet confirmed on the phone:** the sound, and the round 51 banks (m11h and the final build). Confirmed from your screenshots: the lantern's brush characters, the wind (m11b), the reflection under the lantern (m11f) and the clean paper (m11g). None of the M11 screenshots shows the old bank smear.
 
 **Not measured,** as agreed: frame pacing over a 20-minute run, thermal stepping, 120 Hz behaviour, and tilt on each screen. Those need your playtest; the triple-tap perf overlay records them.
 

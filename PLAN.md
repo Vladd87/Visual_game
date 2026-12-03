@@ -324,3 +324,5 @@ The APK target is 95 MB so it can live in git; GitHub rejects single files over 
 - Phone: m11f draws the lantern's whole water reflection in the water shader (the planar mirror skips the lantern's solid parts), since the phone drew the mirrored paper dim brown (the "dark box"). m11g keeps the paper's creases and tide line at least one pixel wide (the "black dots"). Both confirmed on the phone.
 - M11.5 stopped after rounds 50 (−0.08) and 51 (−0.02). The wind and the round 51 bank variety ship anyway: the user asked for them and confirmed the wind on the phone; on stills they tie with round 49.
 - Round 52: drizzle lit by the lantern, within about 40 cm of it (`?rainlit=0` off), judged against round 51 (the shipping banks). The drops are kept out of the water's mirror (in it, each drop hid the sky and showed as a dark bar).
+- Round 52 (lit drizzle) −0.59: off by default (`?rainlit=1`).
+- Round 53, the shipping candidate (round 51 banks, no drizzle, no wet film, the lantern's standing lean), tied round 51 (+0.00): final captures and final release. M11 shipped; awaiting the user's sign-off.

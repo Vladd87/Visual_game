@@ -1823,3 +1823,32 @@ M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
 ## Round 53: the shipping candidate
 
 All shipping defaults: round 49's water, air and lantern; round 51's banks with wind; no wet film; no drizzle; and the lantern's small standing lean (3° and 2°), which every phone build since m11a has had but no capture had judged. Judged against round 51; if it holds, these captures are the final ones.
+
+**Panel** (vs `captures/round-51`, order flipped)
+
+| Critic | Round 53 (new) | Round 51 | Difference | Lantern and fireflies, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.75 | 5.75 | +0.00 | 4.5 vs 4.5 |
+| b (new = Y) | 5.34 | 5.34 | +0.00 | 5 vs 5 |
+
+- **Gain +0.00**, spread 0.00: both critics found no systematic difference ("a tie; any preference would be noise"). The 3° lean is invisible at this distance. **These are the final captures** (`captures/final`), absolute 5.55 (inner 5.25, cover 5.84), lowest shot 4.75.
+- Both name the lantern as the biggest remaining tell: "an evenly glowing, perfectly clean box with no bright core near the flame and no glow in the wet air".
+
+## M11 summary
+
+| Round | Change | Gain | Kept |
+|---|---|---|---|
+| 40 | baseline (M10 final, phone-resolution captures) | – | about 4.2 |
+| 41 | lower camera, phone lens, lantern ×1.5 | +0.78 | yes |
+| 43 | corridor, tray shade, real characters, dimmer paper | +1.45 | yes |
+| 44 | glitter path | +0.06 | yes |
+| 45, 47 | wet film v1, v2 | −0.08, −0.08 | no (off) |
+| 46 | water v2 | +0.00 | no |
+| 48 | air v1, fireflies 2 cm, rock cracks | +0.31 | yes |
+| 49 | air v2 | +0.09 | yes |
+| 50 | banks v1 (wind, seven clumps) | −0.08 | shipped (user request) |
+| 51 | banks v2 | −0.02 | shipped (user request) |
+| 52 | drizzle in the lantern's light | −0.59 | no (off) |
+| 53 | shipping candidate (lean) | +0.00 | final |
+
+Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture settings.
