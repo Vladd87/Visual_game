@@ -1870,3 +1870,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Why:** both read the new paper as "peach or salmon", a pastel tint, where real candle-lit washi exposed for dusk washes to near-white with the warmth at the base (ref02). Both found the greyer ink "faint, orange-brown ... a glowing decal"; ink on a backlit lantern is the darkest thing on it. Critic b liked the darker corner seams and the gradient ("the one place where it beats" round 53). Neither noticed the halation.
 - **Note:** both critics flagged the `device/` screenshots (test build 17, M1-era greybox) as not matching either build; critic a scored every inner shot 3 from them, so its inner difference is zero. The same screenshots are in both sets, so the paired difference still holds.
 - **Next (round 56, paper v3b):** round 53's near-white paper and dark ink, keeping the seams, the frame shadows and a gentler gradient from a hot, clipping core.
+
+## Round 55: soft candle light (M12.2)
+
+**What changed** (built on round 53, `?softlight=1`): the lantern's light 0.55 times as strong, reaching 1.1 m instead of 0.65 m, from a larger emitter (7.5 cm) with wider penumbrae.
+
+**Panel** (vs `captures/round-53`, order flipped)
+
+| Critic | Round 55 (new) | Round 53 | Difference | Lighting and atmosphere, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.38 | 5.69 | −0.31 | 5 vs 5.5 |
+| b (new = Y) | 6.12 | 6.00 | +0.12 | 5 vs 4.5 |
+
+- **Gain −0.09**, spread 0.44: **rejected** (`?softlight=1` keeps it for tests).
+- **Why, and the split:** critic a found the longer reach lit the far bank in "a long warm stripe" 400 px from the lantern, like an extra fill light, and the reflection under the lantern a "dull orange smear" next to round 53's brighter glints. Critic b preferred the same reach: light "fades smoothly" across the bank where round 53's pool "ends in a visible curved edge on the grass", and the near bank is no longer black beside the lantern. Both still want a halo in wet air and shadows from the grass.
+- **Protocol slip, corrected:** the round 54 and 55 packets wrongly included `captures/device/`. Its README says the device shots are left out of paired panels: they show test build 17 from M1, not either build. Critic b scored every inner shot 3 from them, but also gave capture-only inner scores in brackets, which are the ones used above (with the raw JSON the gain is −0.16). Critic a in round 54 gave no capture-only scores; round 54 lost on both critics' cover screens anyway, so its verdict stands. From round 56 the paired packets leave `device/` out again.
+- **Next:** round 56 is paper v3b; round 57 is soft light v2, splitting the difference: reach 0.85 m, so the pool still fades without an edge but stops short of the far bank.
