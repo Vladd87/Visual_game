@@ -926,6 +926,9 @@ class GameScene {
     // M11: wind time for the plants (plant.fmat).
     for (final m in _plantMats) {
       m.parameters.setFloat('wind_time', realTime % 3600.0);
+      // The lantern parts the plants it drifts into (`?ppush=0` off).
+      m.parameters.setVec3('lantern_pos', lp);
+      m.parameters.setFloat('push_radius', _tune('ppush', 0.1));
     }
     for (final m in [_waterMat, _groundMat]) {
       if (m == null) continue;

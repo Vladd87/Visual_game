@@ -104,6 +104,7 @@ I could not run the phone myself, so everything there depended on your screensho
 - sound (m10a and the final build)
 - that turning depth of field off removes the bank smear (m10b and the final build); none of your M11 screenshots shows the smear
 - the round 51 banks (in m11h and the final build)
+- the lantern's spin off the banks and the grass giving way to it (m11i and the final build, from your report after M11)
 
 **Not measured at all, as you asked:**
 - frame pacing over a 20-minute run
@@ -123,4 +124,4 @@ Reference photos are used only as the critics' bar, with sources in `references/
 
 ## Builds
 
-Every milestone build is in `releases/`, with checksums in `SHA256SUMS`. The M11 test builds are m11a–m11h. From m7.2 on, each build installs as its own app ("Lantern m8", "Lantern m9" and so on), so builds can be compared side by side. The final release installs as plain **"Lantern"** and opens straight into the game, without the bring-up test menu. It is signed with the debug keystore, as planned. A store release needs a real signing key.
+Every milestone build is in `releases/`, with checksums in `SHA256SUMS`. The M11 test builds are m11a–m11i. From m7.2 on, each build installs as its own app ("Lantern m8", "Lantern m9" and so on), so builds can be compared side by side. The final release installs as plain **"Lantern"** and opens straight into the game, without the bring-up test menu. It is signed with the debug keystore, as planned. A store release needs a real signing key.

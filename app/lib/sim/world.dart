@@ -169,7 +169,12 @@ class World {
     // Reflect the normal part, keep some tangential slide.
     final vt = l.vel - n * vn;
     l.vel = vt * 0.85 - n * (vn * Tuning.restitution);
-    l.angVel += (vt.cross(n)) * 18;
+    // A glancing hit turns the lantern away from what it struck: off the
+    // left bank (screen left) it turns clockwise on screen, off the right
+    // bank anticlockwise. Sim y runs down the screen, so a positive angle is
+    // clockwise there; the kick was written for y up and turned it the wrong
+    // way (user report, M11).
+    l.angVel -= (vt.cross(n)) * 18;
     if (impact > 0.03 && time - _lastHitTime > 0.6 && phase == RunPhase.running) {
       _lastHitTime = time;
       final strength = clamp01((impact - 0.03) / 0.22);

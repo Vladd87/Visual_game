@@ -1,5 +1,6 @@
 import '../sim/autopilot.dart';
 import '../sim/course.dart';
+import '../sim/entities.dart';
 import '../sim/vec2.dart';
 import '../sim/world.dart';
 import 'capture_signal_stub.dart' if (dart.library.js_interop) 'capture_signal_web.dart' as signal;
@@ -81,6 +82,12 @@ class CaptureConfig {
           if (w.phase == RunPhase.won && w.time > w.endedAt + 4.5) break;
           if (w.phase == RunPhase.lost) break;
         }
+    }
+    final bx = double.tryParse(Uri.base.queryParameters['bankx'] ?? '');
+    if (bx != null) {
+      final y = w.lantern.pos.y;
+      w.lantern.pos = V2(w.course.centerX(y) + bx * (w.course.halfWidth(y) - LanternBody.radius), y);
+      w.previous = w.lantern.copy();
     }
     w.drainEvents();
   }

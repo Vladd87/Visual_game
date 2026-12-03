@@ -21,7 +21,7 @@ A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lan
 
 **Final release (recommended).** `releases/lantern-final-release.apk`, about 40 MB ([direct download](https://github.com/Vladd87/Visual_game/raw/ccr-32d0ba79-c0iehd/releases/lantern-final-release.apk)). Copy it to the phone and open it (allow installs from your file manager if asked), or run `adb install -r releases/lantern-final-release.apk`. It installs as plain **"Lantern"** (package `dev.lantern.lantern`) and opens straight into the game.
 
-**Milestone builds.** Every earlier build stays in `releases/` for comparison. From m7.2 on, each installs as its own app ("Lantern m7.2", package `dev.lantern.lantern.m7_2`), so several can sit side by side on the phone. They open on a small test menu (device bring-up): **Play** starts the game; **Auto test** runs the on-device diagnostics and **Copy** puts their report on the clipboard. Builds before m7.2 install as plain "Lantern", the same app as the final release, so installing one replaces the other. `lantern-m10a` is the test build of the sound; `lantern-m10b` is the same with depth of field off, against the bank smear in m8–m10a. `lantern-m11a`–`m11h` are the M11 test builds (m11e is a diagnostic with the glitter off).
+**Milestone builds.** Every earlier build stays in `releases/` for comparison. From m7.2 on, each installs as its own app ("Lantern m7.2", package `dev.lantern.lantern.m7_2`), so several can sit side by side on the phone. They open on a small test menu (device bring-up): **Play** starts the game; **Auto test** runs the on-device diagnostics and **Copy** puts their report on the clipboard. Builds before m7.2 install as plain "Lantern", the same app as the final release, so installing one replaces the other. `lantern-m10a` is the test build of the sound; `lantern-m10b` is the same with depth of field off, against the bank smear in m8–m10a. `lantern-m11a`–`m11i` are the M11 test builds (m11e is a diagnostic with the glitter off; m11i turns the lantern the right way off the banks and lets the grass give way to it).
 
 **Debug build.** It's 110 MB, over GitHub's 100 MB file limit, so it's split in two. It's slower (JIT plus Vulkan validation) and useful for logs, not for judging smoothness. Reassemble it first:
 
@@ -126,7 +126,7 @@ Tried and turned off, because the critics scored them lower: a wet film on banks
 
 `FINAL_REPORT.md` estimates what each fix would gain and cost.
 
-**Not yet confirmed on the phone:** the sound, and the round 51 banks (m11h and the final build). Confirmed from your screenshots: the lantern's brush characters, the wind (m11b), the reflection under the lantern (m11f) and the clean paper (m11g). None of the M11 screenshots shows the old bank smear.
+**Not yet confirmed on the phone:** the sound, the round 51 banks (m11h and the final build), and the spin and grass fixes (m11i and the final build). Confirmed from your screenshots: the lantern's brush characters, the wind (m11b), the reflection under the lantern (m11f) and the clean paper (m11g). None of the M11 screenshots shows the old bank smear.
 
 **Not measured,** as agreed: frame pacing over a 20-minute run, thermal stepping, 120 Hz behaviour, and tilt on each screen. Those need your playtest; the triple-tap perf overlay records them.
 

@@ -32,10 +32,19 @@ material {
     { type: float, name: transmission, default: 0.25 },
     // Strength of the blades' specular (sky sheen); 1 = the engine default.
     { type: float, name: specular, default: 1.0 },
+    // The lantern (world position, set per frame) parts the plants it
+    // drifts into, out to this distance from its centre (m); 0 = off.
+    { type: vec3, name: lantern_pos, default: [0, -100, 0] },
+    { type: float, name: push_radius, default: 0.1 },
   ],
 }
 
 vertex {
+  vec2 awayFrom(highp vec2 r) {
+    highp float l = length(r);
+    return l > 0.001 ? vec2(r / l) : vec2(1.0, 0.0);
+  }
+
   void Vertex(inout VertexInputs vertex) {
     float h = clamp(vertex.position.y / material_params.height, 0.0, 1.4);
     float bend = h * h;
@@ -62,6 +71,39 @@ vertex {
     vertex.world_position.xz += d;
     // Bending lowers the tip a little, so blades do not stretch.
     vertex.world_position.y -= 0.5 * dot(d, d) / max(vertex.position.y, 0.02);
+
+    // The lantern pushes through (user report: it passed through the
+    // grass). A tuft that could reach the lantern leans away from it as a
+    // whole, bending from the root; then any part of a blade below the
+    // lantern's top and within push_radius of its centre is moved out to
+    // that radius, so blades wrap round the box instead of crossing it.
+    // Distances stay highp: the lantern can be metres away.
+    float radius = material_params.push_radius;
+    if (radius > 0.0) {
+      highp vec2 rootRel = root.xz - material_params.lantern_pos.xz;
+      highp float rootDist = length(rootRel);
+      float worldH = material_params.height * length(vertex.model_transform[1].xyz);
+      float reach = radius + 0.7 * worldH;
+      if (rootDist < reach) {
+        vec2 awayR = awayFrom(rootRel);
+        float lean = clamp((reach - float(rootDist)) / (reach - radius), 0.0, 1.0);
+        lean = lean * (2.0 - lean) * 0.6; // eases out at the edge of reach
+        float bendH = vertex.position.y * min(h, 1.0);
+        vertex.world_position.xz += awayR * (lean * bendH);
+        vertex.world_position.y -= lean * 0.5 * bendH;
+      }
+      highp vec2 rel = vertex.world_position.xz - material_params.lantern_pos.xz;
+      highp float dist = length(rel);
+      // lantern_pos is at the candle; the paper's top is about 9 cm above.
+      float top = material_params.lantern_pos.y + 0.09;
+      float below = 1.0 - smoothstep(top, top + 0.05, vertex.world_position.y);
+      if (dist < radius && below > 0.0) {
+        vec2 away = dist > 0.001 ? vec2(rel / dist) : awayFrom(rootRel);
+        float pen = (radius - float(dist)) * below * smoothstep(0.0, 0.12, h);
+        vertex.world_position.xz += away * pen;
+        vertex.world_position.y -= 0.3 * pen;
+      }
+    }
   }
 }
 

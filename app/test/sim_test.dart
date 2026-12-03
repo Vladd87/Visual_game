@@ -112,4 +112,24 @@ void main() {
       expect(w.collected, greaterThan(8));
     }
   });
+  // User report (M11): off the left bank the lantern must turn clockwise on
+  // screen (positive sim angle: rotating +X toward -Z about +Y, which is
+  // screen right toward screen down), off the right bank anticlockwise.
+  test('bank hits turn the lantern away from the bank', () {
+    for (final side in [-1.0, 1.0]) {
+      final w = World(7);
+      const d = 2.0;
+      final edge = w.course.centerX(d) + side * (w.course.halfWidth(d) - LanternBody.radius + 0.01);
+      w.lantern
+        ..pos = V2(edge, d)
+        ..vel = V2(side * 0.15, 0.25)
+        ..angVel = 0;
+      w.step(V2.zero);
+      if (side < 0) {
+        expect(w.lantern.angVel, greaterThan(0.5), reason: 'left bank: clockwise');
+      } else {
+        expect(w.lantern.angVel, lessThan(-0.5), reason: 'right bank: anticlockwise');
+      }
+    }
+  });
 }
