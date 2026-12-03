@@ -317,3 +317,10 @@ The APK target is 95 MB so it can live in git; GitHub rejects single files over 
 - **Point-light cube shadows** on many casters. Mitigated with static-cached casters and caster channel masks.
 - **flutter_scene web/native differences** in custom `.fmat` shaders. Both backends are built and checked every milestone.
 - **Thermal behaviour** of a 4.1 mm phone can't be simulated here. The governor's thresholds will be tuned from your perf CSVs.
+
+### M11 decisions (rounds 49–52)
+
+- Round 49 (air v2, +0.09) kept. M11.4 then moved to the banks, the giveaway both critics ranked first, without a third air round.
+- Phone: m11f draws the lantern's whole water reflection in the water shader (the planar mirror skips the lantern's solid parts), since the phone drew the mirrored paper dim brown (the "dark box"). m11g keeps the paper's creases and tide line at least one pixel wide (the "black dots"). Both confirmed on the phone.
+- M11.5 stopped after rounds 50 (−0.08) and 51 (−0.02). The wind and the round 51 bank variety ship anyway: the user asked for them and confirmed the wind on the phone; on stills they tie with round 49.
+- Round 52: drizzle lit by the lantern, within about 40 cm of it (`?rainlit=0` off), judged against round 51 (the shipping banks). The drops are kept out of the water's mirror (in it, each drop hid the sky and showed as a dark bar).

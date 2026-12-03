@@ -1786,3 +1786,21 @@ M11.2 stops at round 44 under the stop rule (rounds 44 and 46 under +0.3).
 **Why:** neither critic saw the new variety: both still describe "near-identical upright clumps at an even, almost grid-like spacing, all the same height". Critic b read the new material's shaded grass as teal ("takes on the blue dusk cast"; real dusk foliage stays dark green, refs 01, 05) and the lantern-lit tufts as more orange. The wind cannot show in stills.
 
 **Next (round 51, banks v2):** grass heights in zones about half a metre across (0.55–1.45×), every inland tuft leaning its own way (dry clumps far over), second tufts grown into the first in dense stands, sparser stands with more bare ground between, and less sky sheen on the blades (specular 0.35).
+
+## Round 51: banks v2 (M11.5)
+
+**What changed** (built on round 50): grass heights in zones about half a metre across (0.55–1.45×); every inland tuft leans its own way (dry clumps far over); in dense stands a second, smaller tuft grows into the first; sparser stands with more bare ground between; blades' specular 0.35 (less blue sky sheen).
+
+**Panel** (vs `captures/round-49`, order flipped)
+
+| Critic | Round 51 (new) | Round 49 (best) | Difference | Plants, new vs best |
+|---|---|---|---|---|
+| a (new = Y) | 5.19 | 5.03 | +0.16 | 4.5 vs 4.0 |
+| b (new = X) | 5.66 | 5.84 | −0.19 | 4.5 vs 5.0 |
+
+- **Gain −0.02** (spread 0.34): a tie within the critics' noise. Not a new best. Second sub-0.3 round of M11.5 (50 and 51), so **M11.5 stops**.
+- Both critics were stopped by the account's 5-hour limit and resumed after its reset.
+
+**Why:** critic a preferred round 51's lantern-lit grass ("olive and straw with a softer falloff" against round 49's "neon yellow-green", ref02) and its denser cover; critic b preferred round 49's, though it also found round 51's bank "more grass tufts in place of the flat stamped leaves". Both still see "one tuft repeated at even spacing on a flat, bare, matte ground" with no moss cushions, litter or wet sheen: the variety in height and lean does not break the read of a single clump model. A fix needs different plant models and ground (a continuous mat, moss volume, litter), not more placement variety.
+
+**Decision (shipping):** the wind and the bank variety stay on. The user asked for both ("Do all including the wind", and confirmed "The wind is fine" on the phone); the critics judge stills and cannot see motion, and on the stills the banks round 51 ships scored the same as round 49 (−0.02). Round 52 (lit drizzle) is therefore judged against round 51, the shipping banks.

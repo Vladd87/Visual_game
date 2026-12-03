@@ -12,8 +12,10 @@ import 'package:vector_math/vector_math.dart' as vm;
 /// nothing in the dark. The emitter box follows the view along the stream;
 /// particles live in its local space.
 class RainEffect {
-  RainEffect({this.rate = 3000, double size = 1.0, double glow = 1.0, double stretch = 0.024})
-      : _module = _LanternLitRain(glow) {
+  RainEffect({this.rate = 3000, double size = 1.0, double glow = 1.0, double stretch = 0.024,
+      double halfWidth = 0.75, double halfHeight = 0.55})
+      : _baseY = halfHeight + 0.02,
+        _module = _LanternLitRain(glow, halfHeight + 0.02) {
     final system = ParticleSystem(
       maxParticles: 1024,
       // Air over the water around the lantern. Only drops the lantern lights
@@ -21,7 +23,7 @@ class RainEffect {
       // (about 230 per cubic metre, light rain) instead of spread thinly over
       // the whole view.
       shape: BoxEmitterShape(
-        halfExtents: vm.Vector3(0.75, 0.55, 0.75),
+        halfExtents: vm.Vector3(halfWidth, halfHeight, halfWidth),
         // A light breeze leans the rain a little across and down the stream.
         direction: vm.Vector3(0.06, -1.0, -0.04),
       ),
@@ -105,7 +107,7 @@ class RainEffect {
   }
 
   /// Height of the slab's centre: its base sits just above the water.
-  static const double _baseY = 0.57;
+  final double _baseY;
 
   static final bool _debug = Uri.base.queryParameters['raindebug'] != null;
   static final bool _force = Uri.base.queryParameters['raindebug'] == '2';
@@ -136,8 +138,9 @@ Texture2D _streakTexture() {
 }
 
 class _LanternLitRain extends ParticleModule {
-  _LanternLitRain(this.glow);
+  _LanternLitRain(this.glow, this.baseY);
   final double glow;
+  final double baseY;
   final vm.Vector3 lanternLocal = vm.Vector3.zero();
   final vm.Vector3 light = vm.Vector3.zero();
   final vm.Vector3 sky = vm.Vector3.zero();
@@ -148,7 +151,7 @@ class _LanternLitRain extends ParticleModule {
     for (var i = 0; i < s.aliveCount; i++) {
       // Below the water surface: invisible (the system retires it at the end
       // of its life).
-      if (s.posY[i] < -RainEffect._baseY) {
+      if (s.posY[i] < -baseY) {
         s.colorR[i] = 0;
         s.colorG[i] = 0;
         s.colorB[i] = 0;

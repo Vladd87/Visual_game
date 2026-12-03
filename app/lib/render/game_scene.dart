@@ -91,6 +91,8 @@ class GameScene {
 
   // M5 rain: lantern-lit streaks (null with ?norain=1).
   RainEffect? _rain;
+  // M11: lit drizzle round the lantern (round 52); `?rainlit=0` off.
+  static final bool _rainLit = !Diagnostics.noEffects && _tune('rainlit', 1) > 0;
   double? _lastRealTime;
 
   /// Device bring-up: switches each effect off and back on, so the effects
@@ -358,7 +360,24 @@ class GameScene {
     // Falling streaks are off: round 18 read them as an overlay and round 20
     // split the panel (+0.34 / -0.38) even confined to the lantern's light.
     // ?rainstreaks=1 for tests.
-    if (Uri.base.queryParameters['rainstreaks'] == '1') {
+    //
+    // M11 (round 52, `?rainlit=0` off): drizzle seen only in the lantern's
+    // own light, as a phone at dusk records it (refs 01, 03): a few drops
+    // within about 40 cm of the lantern, soft and of every size (the near
+    // ones defocused), short (the steep view foreshortens their fall), and
+    // fading out with distance from the light. The critics of rounds 48-51
+    // all asked for "lit drizzle" round the lantern; round 18's streaks
+    // filled a third of the frame.
+    if (_rainLit) {
+      _rain = RainEffect(rate: _tune('rainrate', 1200), size: _tune('rainsize', 1.6), glow: _tune('rainglow', 3.0),
+          stretch: _tune('rainstretch', 0.014), halfWidth: 0.4, halfHeight: 0.3);
+      scene.add(_rain!.node
+        ..shadowCastingMode = ShadowCastingMode.off
+        // Not in the water's mirror: there each drop counted as an object
+        // hiding the sky, and showed on the water as a dark bar.
+        ..layers = _noMirrorLayer
+        ..frustumCulled = false);
+    } else if (Uri.base.queryParameters['rainstreaks'] == '1') {
       _rain = RainEffect(rate: _tune('rainrate', 3000), size: _tune('rainsize', 1.0), glow: _tune('rainglow', 3.0),
           stretch: _tune('rainstretch', 0.024));
       scene.add(_rain!.node
@@ -898,7 +917,7 @@ class GameScene {
       focus: vm.Vector3(lp.x, 0, lp.z),
       lanternPos: lp,
       lanternLight: ll,
-      range: lanternRange,
+      range: _rainLit ? _tune('rainrange', 0.45) : lanternRange,
       // Dusk sky light caught by the drops: next to nothing (round 18: dim
       // streaks everywhere read as an overlay).
       sky: vm.Vector3(0.002, 0.0025, 0.004),
