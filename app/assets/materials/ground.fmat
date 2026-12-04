@@ -167,6 +167,19 @@ fragment {
     arh = mix(vec3(b1.b, a1.a, b1.a), vec3(b2.b, a2.a, b2.a), t);
   }
 
+  // M12.4 v2: the lantern's glint in a rain bead (emissive; see below).
+  vec3 gGlint = vec3(0.0);
+  // A bead with normal nb mirrors the lantern's paper (about 0.17 rad
+  // across at 30 cm) toward the camera: a small warm point. The engine's
+  // own highlight is spread wide by the lantern's 11 cm emitter radius,
+  // so beads never showed one (wet v2 preview).
+  vec3 BeadGlint(vec3 nb, highp vec3 wp) {
+    vec3 V = normalize(v_viewvector);
+    vec3 L = normalize(material_params.lantern_pos + vec3(0.0, 0.07, 0.0) - wp);
+    float c = dot(reflect(-V, nb), L);
+    return material_params.lantern_light * smoothstep(0.975, 0.993, c) * 25.0 * material_params.wet2;
+  }
+
   void Surface(inout MaterialInputs material) {
     vec4 vc = GetVertexColor();
     highp vec3 wp = GetWorldPosition();
@@ -359,6 +372,7 @@ fragment {
               n = coatN;
               rough = 0.06;
               col *= 0.6;
+              gGlint = BeadGlint(coatN, wp);
             }
           }
         }
@@ -468,5 +482,6 @@ fragment {
       vec3 gain = max(c * 1.6 - vec3(0.55), vec3(0.0)) * focus * under * material_params.caustic_strength;
       material.emissive = albedo * light * gain;
     }
+    material.emissive += gGlint;
   }
 }

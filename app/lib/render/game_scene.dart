@@ -68,6 +68,9 @@ class GameScene {
   final Map<int, Material> _bankMats = {};
   Material? _mossMat, _litterMat;
   static final bool _banks3 = _tune('banks3', 1.0) > 0;
+  // M12.5 v2 (`?banks4=1`): nettles in dense stands, merged moss lobes in
+  // finer moss, leaves of mixed sizes in drifts.
+  static final bool _banks4 = _banks3 && _tune('banks4', 0.0) > 0;
   // M11: the plant materials with wind (plant.fmat), for the per-frame time.
   final List<PreprocessedMaterial> _plantMats = [];
   final List<Node> _plantNodes = [];
@@ -599,7 +602,7 @@ class GameScene {
       _bind(mm, 'r_t2', t2);
       _bind(mm, 's_t1', atlas.t1);
       _bind(mm, 's_t2', atlas.t2);
-      mm.parameters.setFloat('moss_all', 1.0);
+      mm.parameters.setFloat('moss_all', _banks4 ? 2.0 : 1.0);
       _rockMats.add(mm);
       _mossMat = mm;
       // Fallen leaves on the ground: the floating leaves' blade, matte.
@@ -916,6 +919,7 @@ class GameScene {
           grassVariants: _grassClumps.length,
           banks2: _tune('banks2', 1) > 0,
           banks3: _banks3,
+          banks4: _banks4,
           scanGrassVariants: _banks3 ? scanGrass.length : 0,
           weedVariants: _banks3 ? weeds.length : 0,
           nettleVariants: _banks3 ? nettles.length : 0)) {
@@ -1032,6 +1036,7 @@ class GameScene {
     }
     for (final m in _rockMats) {
       m.parameters.setVec3('lantern_pos', lp);
+      m.parameters.setVec3('lantern_light', ll);
     }
     for (final m in [_waterMat, _groundMat]) {
       if (m == null) continue;

@@ -186,6 +186,7 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
     int grassVariants = 4,
     bool banks2 = false,
     bool banks3 = false,
+    bool banks4 = false,
     int scanGrassVariants = 0,
     int weedVariants = 0,
     int nettleVariants = 0}) {
@@ -345,7 +346,7 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
       }
     }
   }
-  if (banks3) _banks3Extras(c, out, place, clearOfRocks, outside, dEnd, span, weedVariants, nettleVariants);
+  if (banks3) _banks3Extras(c, out, place, clearOfRocks, outside, dEnd, span, weedVariants, nettleVariants, v2: banks4);
   return out;
 }
 
@@ -357,7 +358,11 @@ typedef _Place = void Function(PlantKind kind, int variant, V2 p, double scale, 
 /// dock-like rosettes and nettles near the water, moss cushions with real
 /// relief, and fallen leaves lying on the ground.
 void _banks3Extras(Course c, List<PlantPlacement> out, _Place place, bool Function(V2, double) clearOfRocks,
-    double Function(V2) outside, double dEnd, double span, int weedVariants, int nettleVariants) {
+    double Function(V2) outside, double dEnd, double span, int weedVariants, int nettleVariants,
+    {bool v2 = false}) {
+  // v2 (round 61 critics): lone tall nettles read as "cut-out flags"
+  // against the water; moss cushions as "flat round pads ... stamps";
+  // leaves "all one size ... evenly spread".
   void grid(double cell, int salt, void Function(V2 p, double o, int i, int j) f) {
     for (var i = (-2.5 / cell).floor(); i * cell < dEnd; i++) {
       final d0 = i * cell;
@@ -381,18 +386,20 @@ void _banks3Extras(Course c, List<PlantPlacement> out, _Place place, bool Functi
   }
   // Nettles: small upright stands a little back from the water.
   if (nettleVariants > 0) {
-    grid(0.34, 431, (p, o, i, j) {
-      if (o < 0.12 || o > 1.8) return;
-      final pr = 0.5 * _smooth(0.55, 0.75, _noise(p, 1.3, 43));
+    grid(v2 ? 0.42 : 0.34, 431, (p, o, i, j) {
+      // v2: set back from the water, in dense stands of 5-8 shorter stems
+      // whose leaves overlap, never one stalk on its own.
+      if (o < (v2 ? 0.3 : 0.12) || o > 1.8) return;
+      final pr = (v2 ? 0.4 : 0.5) * _smooth(0.55, 0.75, _noise(p, 1.3, 43));
       if (_hash(i, j, 433) > pr || !clearOfRocks(p, 0.06)) return;
       // Two or three stems together.
-      final n = 2 + (_hash(i, j, 434) * 2).floor();
+      final n = v2 ? 5 + (_hash(i, j, 434) * 4).floor() : 2 + (_hash(i, j, 434) * 2).floor();
       for (var k = 0; k < n; k++) {
         final a = _hash(i, j, 440 + k) * math.pi * 2;
-        final r = 0.03 + 0.05 * _hash(i, j, 450 + k);
+        final r = v2 ? 0.015 + 0.06 * math.sqrt(_hash(i, j, 450 + k)) : 0.03 + 0.05 * _hash(i, j, 450 + k);
         final q = V2(p.x + math.cos(a) * r, p.y + math.sin(a) * r);
         place(PlantKind.nettle, (_hash(i, j, 460 + k) * nettleVariants).floor() % nettleVariants, q,
-            1.4 + 1.0 * _hash(i, j, 470 + k), _hash(i, j, 480 + k) * math.pi * 2,
+            v2 ? 0.8 + 0.5 * _hash(i, j, 470 + k) : 1.4 + 1.0 * _hash(i, j, 470 + k), _hash(i, j, 480 + k) * math.pi * 2,
             tiltX: 0.12 * (_hash(i, j, 490 + k) - 0.5), tiltZ: 0.12 * (_hash(i, j, 495 + k) - 0.5), sink: 0.005);
       }
     });
@@ -410,6 +417,20 @@ void _banks3Extras(Course c, List<PlantPlacement> out, _Place place, bool Functi
     final h = rad * (0.25 + 0.3 * _hash(i, j, 507));
     place(PlantKind.moss, (_hash(i, j, 508) * 4).floor() % 4, p, 1, _hash(i, j, 509) * math.pi * 2,
         sink: 0.004, scale3: vm.Vector3(ax, h, rad));
+    // v2: each cushion merges with 2-3 smaller, taller lobes, so a group
+    // has an irregular outline instead of reading as one round pad.
+    if (v2) {
+      final m = 2 + (_hash(i, j, 510) * 2).floor();
+      for (var k = 0; k < m; k++) {
+        final a = _hash(i, j, 511 + k) * math.pi * 2;
+        final d = rad * (0.55 + 0.4 * _hash(i, j, 515 + k));
+        final q = V2(p.x + math.cos(a) * d, p.y + math.sin(a) * d);
+        if (!clearOfRocks(q, 0.02)) continue;
+        final r2 = rad * (0.4 + 0.35 * _hash(i, j, 519 + k));
+        place(PlantKind.moss, (_hash(i, j, 523 + k) * 4).floor() % 4, q, 1, _hash(i, j, 527 + k) * math.pi * 2,
+            sink: 0.004, scale3: vm.Vector3(r2 * (0.7 + 0.6 * _hash(i, j, 531 + k)), r2 * (0.4 + 0.3 * _hash(i, j, 535 + k)), r2));
+      }
+    }
   });
   // Leaf litter: fallen leaves lying flat, soaked dark, gathered in drifts
   // between the plants (refs 01, 08).
@@ -422,11 +443,13 @@ void _banks3Extras(Course c, List<PlantPlacement> out, _Place place, bool Functi
   ];
   grid(0.075, 531, (p, o, i, j) {
     if (o < 0.0 || o > 2.4) return;
-    final pr = 0.55 * _smooth(0.5, 0.72, _noise(p, 0.6, 53));
+    // v2: tighter drifts (sharper edges to the noise), denser inside.
+    final pr = v2 ? 0.8 * _smooth(0.6, 0.72, _noise(p, 0.6, 53)) : 0.55 * _smooth(0.5, 0.72, _noise(p, 0.6, 53));
     if (_hash(i, j, 533) > pr || !clearOfRocks(p, 0.01)) return;
     final c0 = litter[(_hash(i, j, 534) * litter.length).floor() % litter.length];
     final k = 0.75 + 0.5 * _hash(i, j, 535);
-    place(PlantKind.litter, 0, p, 0.7 + 0.6 * _hash(i, j, 536), _hash(i, j, 537) * math.pi * 2,
+    final sz = v2 ? 0.45 + 1.3 * _hash(i, j, 536) * _hash(i, j, 540) + 0.3 * _hash(i, j, 541) : 0.7 + 0.6 * _hash(i, j, 536);
+    place(PlantKind.litter, 0, p, sz, _hash(i, j, 537) * math.pi * 2,
         tiltX: 0.25 * (_hash(i, j, 538) - 0.5), tiltZ: 0.25 * (_hash(i, j, 539) - 0.5), sink: 0.0,
         tintOverride: vm.Vector4(c0[0] * k, c0[1] * k, c0[2] * k, 1));
   });

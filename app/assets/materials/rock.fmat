@@ -34,6 +34,7 @@ material {
     // M12.4 v2: rain beads glint in the base layer near the lantern.
     { type: float, name: wet2, default: 0.0 },
     { type: vec3, name: lantern_pos, default: [0, 0.03, 0] },
+    { type: vec3, name: lantern_light, default: [0, 0, 0] },
   ],
 }
 
@@ -64,6 +65,9 @@ fragment {
     return fract((p3.x + p3.y) * p3.z);
   }
 
+  // M12.4 v2: the lantern's glint in a rain bead (emissive).
+  vec3 gGlint = vec3(0.0);
+
   void Surface(inout MaterialInputs material) {
     vec2 uv = GetUV0();
     vec4 t1 = texture(r_t1, uv);
@@ -91,7 +95,10 @@ fragment {
     float damp = material_params.damp;
 
     // Moss caps: upward faces clear of the splash zone, in patches.
-    highp vec2 mp = wp.xz / 0.3;
+    // M12.5 v2: moss cushions (moss_all 2) take the moss at a finer scale:
+    // round 61 critics saw "the same dark little-clover texture as the
+    // ground rather than fine, bright moss".
+    highp vec2 mp = wp.xz / (material_params.moss_all > 1.5 ? 0.1 : 0.3);
     vec2 mdx = dFdx(mp), mdy = dFdy(mp);
     vec4 m1 = MossTap(s_t1, mp, mdx, mdy);
     vec4 m2 = MossTap(s_t2, mp, mdx, mdy);
@@ -101,11 +108,17 @@ fragment {
     float up = smoothstep(0.35, 0.8, geo.y);
     float dry = smoothstep(0.03, 0.07, y);
     float cap = up * dry * clamp((patchField - 0.42 + ma.b * 0.4 + up * 0.15) * 5.0, 0.0, 1.0);
-    cap = max(cap, material_params.moss_all);
+    cap = max(cap, min(material_params.moss_all, 1.0));
     if (cap > 0.0) {
       vec3 mc = SRGBToLinear(m1.rgb);
       vec3 mn = DecodeNormalXY(m2.rg);
       col = mix(col, mc * 0.8, cap);
+      if (material_params.moss_all > 1.5) {
+        // Living moss tops: yellow-green and a little brighter where they
+        // face up, darker in the folds (refs 09, 03).
+        float l = dot(col, vec3(0.3, 0.55, 0.15));
+        col = mix(vec3(l), col, 1.35) * vec3(0.95, 1.12, 0.7) * mix(0.75, 1.25, smoothstep(0.5, 0.95, geo.y));
+      }
       n = normalize(mix(n, normalize(geo + vec3(mn.x, 0.0, -mn.y) * 0.8), cap));
       rough = mix(rough, 0.85, cap);
       arh.r = mix(arh.r, ma.r, cap);
@@ -171,6 +184,10 @@ fragment {
           if (material_params.wet2 > 0.0) {
             n = coatN;
             rough = 0.06;
+            vec3 V = normalize(v_viewvector);
+            vec3 L = normalize(material_params.lantern_pos + vec3(0.0, 0.07, 0.0) - wp);
+            float c = dot(reflect(-V, coatN), L);
+            gGlint = material_params.lantern_light * smoothstep(0.975, 0.993, c) * 25.0 * material_params.wet2;
           }
         }
       }
@@ -207,5 +224,6 @@ fragment {
     material.clearcoat_normal = coatN;
     // Submerged stone loses its sheen; the water surface takes the highlight.
     material.specular = mix(1.0, 0.08, under);
+    material.emissive = gGlint * (1.0 - under);
   }
 }
