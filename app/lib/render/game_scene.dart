@@ -678,6 +678,7 @@ class GameScene {
   /// 0.65 m). Matching at 22 cm (strength 0.218) barely changed the bank
   /// band 0.3 m out in the preview. v1 is
   /// `&lrange=1.1&lint=0.55&lexp=2`.
+  static final double _pushMode = _tune('pmode', 2.0);
   static final bool _softLight = _tune('softlight', 1.0) > 0; // on since round 57
 
   /// Browser tuning only: a query parameter overrides a look constant, so
@@ -1031,8 +1032,11 @@ class GameScene {
     for (final m in _plantMats) {
       m.parameters.setFloat('wind_time', realTime % 3600.0);
       // The lantern parts the plants it drifts into (`?ppush=0` off).
+      // `?pmode=1`: m11i's per-vertex snap (10 cm) in place of the smooth
+      // push, whose circle (8.5 cm) just clears the paper's corners.
       m.parameters.setVec3('lantern_pos', lp);
-      m.parameters.setFloat('push_radius', _tune('ppush', 0.1));
+      m.parameters.setFloat('push_mode', _pushMode);
+      m.parameters.setFloat('push_radius', _tune('ppush', _pushMode > 1.5 ? 0.085 : 0.1));
     }
     for (final m in _rockMats) {
       m.parameters.setVec3('lantern_pos', lp);

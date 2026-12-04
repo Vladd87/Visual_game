@@ -36,6 +36,9 @@ material {
     // drifts into, out to this distance from its centre (m); 0 = off.
     { type: vec3, name: lantern_pos, default: [0, -100, 0] },
     { type: float, name: push_radius, default: 0.1 },
+    // 2 = the smooth push (after M12, user: torn grass and blades through
+    // the walls); 1 = m11i's per-vertex snap, for comparison.
+    { type: float, name: push_mode, default: 2.0 },
   ],
 }
 
@@ -72,36 +75,78 @@ vertex {
     // Bending lowers the tip a little, so blades do not stretch.
     vertex.world_position.y -= 0.5 * dot(d, d) / max(vertex.position.y, 0.02);
 
-    // The lantern pushes through (user report: it passed through the
-    // grass). A tuft that could reach the lantern leans away from it as a
-    // whole, bending from the root; then any part of a blade below the
-    // lantern's top and within push_radius of its centre is moved out to
-    // that radius, so blades wrap round the box instead of crossing it.
-    // Distances stay highp: the lantern can be metres away.
+    // The lantern parts the plants it drifts into (m11i, user report: it
+    // passed through the grass). Distances stay highp: the lantern can be
+    // metres away.
     float radius = material_params.push_radius;
     if (radius > 0.0) {
       highp vec2 rootRel = root.xz - material_params.lantern_pos.xz;
       highp float rootDist = length(rootRel);
       float worldH = material_params.height * length(vertex.model_transform[1].xyz);
       float reach = radius + 0.7 * worldH;
-      if (rootDist < reach) {
-        vec2 awayR = awayFrom(rootRel);
-        float lean = clamp((reach - float(rootDist)) / (reach - radius), 0.0, 1.0);
-        lean = lean * (2.0 - lean) * 0.6; // eases out at the edge of reach
-        float bendH = vertex.position.y * min(h, 1.0);
-        vertex.world_position.xz += awayR * (lean * bendH);
-        vertex.world_position.y -= lean * 0.5 * bendH;
-      }
-      highp vec2 rel = vertex.world_position.xz - material_params.lantern_pos.xz;
-      highp float dist = length(rel);
-      // lantern_pos is at the candle; the paper's top is about 9 cm above.
+      // lantern_pos is at the candle; the paper's top is about 8 cm above.
       float top = material_params.lantern_pos.y + 0.09;
       float below = 1.0 - smoothstep(top, top + 0.05, vertex.world_position.y);
-      if (dist < radius && below > 0.0) {
-        vec2 away = dist > 0.001 ? vec2(rel / dist) : awayFrom(rootRel);
-        float pen = (radius - float(dist)) * below * smoothstep(0.0, 0.12, h);
-        vertex.world_position.xz += away * pen;
-        vertex.world_position.y -= 0.3 * pen;
+      vec2 awayR = awayFrom(rootRel);
+      if (material_params.push_mode > 1.5) {
+        // Smooth push: every vertex of a tuft moves along the same line
+        // (away from the lantern), by an amount that varies smoothly with
+        // its position, so a tuft bends and compresses as one piece. The
+        // old snap moved each vertex out to the circle in its own
+        // direction, which folded the scanned grass cards into torn
+        // streaks (after M12, user screenshots).
+        if (rootDist < reach + 0.05) {
+          // A tuft rooted under the lantern slides out from under it.
+          float slide = max(radius + 0.01 - float(rootDist), 0.0);
+          vertex.world_position.xz += awayR * slide;
+          float rd = max(float(rootDist), radius + 0.01);
+          // The whole tuft leans away, bending from the root.
+          float lean = clamp((reach - rd) / (reach - radius), 0.0, 1.0);
+          lean = lean * (2.0 - lean) * 0.6;
+          float bendH = vertex.position.y * min(h, 1.0);
+          vertex.world_position.xz += awayR * (lean * bendH);
+          vertex.world_position.y -= lean * 0.5 * bendH;
+          // Then the part of the tuft on the lantern's side is compressed
+          // toward the root so it stops at the paper: along the line from
+          // the root to the lantern (toward), a vertex at distance u from
+          // the root ends at g * tanh(u / g), where g is how far that line
+          // runs (at the vertex's sideways offset b from the lantern's
+          // centre) before it meets the lantern's circle. Monotone and
+          // smooth, so blades squash instead of tearing; vertices that pass
+          // beside the lantern, or above it, are left alone.
+          vec2 toward = -awayR;
+          highp vec2 fromRoot = vertex.world_position.xz - (root.xz + awayR * slide);
+          float u = dot(vec2(fromRoot), toward);
+          highp vec2 rel = vertex.world_position.xz - material_params.lantern_pos.xz;
+          float b = abs(dot(vec2(rel), vec2(-toward.y, toward.x)));
+          float w = (1.0 - smoothstep(radius, radius + 0.04, b)) * below;
+          if (u > 0.0 && w > 0.0) {
+            float g = max(rd - sqrt(max(radius * radius - b * b, 0.0)), 0.01);
+            float uc = g * tanh(u / g);
+            float du = (u - uc) * w;
+            vertex.world_position.xz -= toward * du;
+            // The squashed part bends down rather than standing taller.
+            vertex.world_position.y -= 0.5 * du;
+          }
+        }
+      } else {
+        // m11i: lean, then snap each vertex out to the circle.
+        if (rootDist < reach) {
+          float lean = clamp((reach - float(rootDist)) / (reach - radius), 0.0, 1.0);
+          lean = lean * (2.0 - lean) * 0.6;
+          float bendH = vertex.position.y * min(h, 1.0);
+          vertex.world_position.xz += awayR * (lean * bendH);
+          vertex.world_position.y -= lean * 0.5 * bendH;
+        }
+        highp vec2 rel = vertex.world_position.xz - material_params.lantern_pos.xz;
+        highp float dist = length(rel);
+        float below2 = 1.0 - smoothstep(top, top + 0.05, vertex.world_position.y);
+        if (dist < radius && below2 > 0.0) {
+          vec2 away = dist > 0.001 ? vec2(rel / dist) : awayR;
+          float pen = (radius - float(dist)) * below2 * smoothstep(0.0, 0.12, h);
+          vertex.world_position.xz += away * pen;
+          vertex.world_position.y -= 0.3 * pen;
+        }
       }
     }
   }
