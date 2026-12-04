@@ -33,6 +33,8 @@ material {
     { type: float, name: moss_all, default: 0.0 },
     // M12.4 v2: rain beads glint in the base layer near the lantern.
     { type: float, name: wet2, default: 0.0 },
+    // M13: glints fade with distance and sit on the stones' rims. 0 = v2.
+    { type: float, name: glint3, default: 1.0 },
     { type: vec3, name: lantern_pos, default: [0, 0.03, 0] },
     { type: vec3, name: lantern_light, default: [0, 0, 0] },
   ],
@@ -156,7 +158,7 @@ fragment {
     float coatRough = mix(0.2, 0.1, band);
     vec3 coatN = normalize(mix(n, geo, 0.65));
     if (geo.y > 0.35 && y > 0.03) {
-      highp vec2 dq = wp.xz / 0.008 + 0.61;
+      highp vec2 dq = wp.xz / mix(0.008, 0.012, material_params.glint3) + 0.61;
       highp vec2 did = floor(dq);
       vec2 df = vec2(fract(dq));
       float nearL = 0.0;
@@ -170,6 +172,10 @@ fragment {
         if (material_params.wet2 > 0.0) {
           float dl = length(wp.xz - material_params.lantern_pos.xz);
           nearL = max(nearL, (1.0 - smoothstep(0.3, 0.55, dl)) * (1.0 - moss));
+          // M13: on the rims, where a stone's top rolls over into its side
+          // (ref04's white edge highlights), not across the flat tops.
+          float rim = smoothstep(0.35, 0.5, geo.y) * (1.0 - smoothstep(0.72, 0.9, geo.y));
+          nearL *= mix(1.0, rim, material_params.glint3);
         }
       }
       if (RockHash(did + 2.3) < 0.3 * nearL) {
@@ -187,7 +193,11 @@ fragment {
             vec3 V = normalize(v_viewvector);
             vec3 L = normalize(material_params.lantern_pos + vec3(0.0, 0.07, 0.0) - wp);
             float c = dot(reflect(-V, coatN), L);
-            gGlint = material_params.lantern_light * smoothstep(0.975, 0.993, c) * 25.0 * material_params.wet2;
+            // M13: dims with distance like the lantern's light (see ground.fmat).
+            float d = length(material_params.lantern_pos + vec3(0.0, 0.07, 0.0) - wp);
+            float k = 0.12 / max(d, 0.12);
+            float fall = mix(1.0, k * k * k, material_params.glint3);
+            gGlint = material_params.lantern_light * smoothstep(0.975, 0.993, c) * 25.0 * fall * material_params.wet2;
           }
         }
       }

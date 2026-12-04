@@ -519,6 +519,10 @@ class GameScene {
     // fragments are the brightest points on the water (ref02).
     _waterMat!.parameters.setFloat('glitter', _tune('glitter', 1.3));
     _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.55));
+    // M13: the lantern's reflection as discrete glints (`?glints=1`).
+    _waterMat!.parameters.setFloat('glints', _tune('glints', 0.0) > 0 ? _tune('gbright', 2.0) : 0.0);
+    _waterMat!.parameters.setFloat('glint_sigma', _tune('gsig2', 0.13));
+    _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.35));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
     // M12.3: rain carried by the water (`?rain2=1`).
     _waterMat!.parameters.setFloat('rain2', _tune('rain2', 0.0));
@@ -629,8 +633,13 @@ class GameScene {
     // M12.4 v2: sharp rain beads near the lantern, rings in the puddles.
     for (final m in [_groundMat!, ..._rockMats]) {
       m.parameters.setFloat('wet2', _tune('wet2', 1.0));
+      // M13: glints that dim with distance, fewer and larger (`?glint3=0`: v2).
+      m.parameters.setFloat('glint3', _tune('glint3', 1.0));
     }
     _groundMat!.parameters.setFloat('moss_bias', _tune('mossbias', 0.1));
+    // M13: puddles mirror the lantern, as strongly as the water does
+    // (`?pmirror=0`: the engine's broad highlight, as in M12).
+    _groundMat!.parameters.setFloat('puddle_mirror', _tune('pmirror', 13.0 * 0.6));
     // M11: soft tray shade on the bed under the lantern.
     _groundMat!.parameters.setFloat('lantern_shade', _tune('lshade', 0.5));
     // Caustics on the bed under the lantern's light (`?caustic=`).
@@ -1050,7 +1059,7 @@ class GameScene {
       // The same extended-source near field for the custom lantern terms.
       // M11: the bigger emitter softens the near field (source radius x1.5).
       m.parameters.setFloat('lantern_soft', _tune('lsoft', 0.0055 * LanternModel.scale * LanternModel.scale));
-      if (m == _waterMat) m.parameters.setFloat('lantern_yaw', pose.angle);
+      m.parameters.setFloat('lantern_yaw', pose.angle);
     }
 
     // Fireflies: hover, blink; collected ones spiral up into the lantern and
