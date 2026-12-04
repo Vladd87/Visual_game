@@ -99,7 +99,7 @@ You asked for the four items I proposed after M12. Items 1–3 fix what you saw 
 - **The plant push** (your screenshots after M12): bent plants no longer tear near the lantern, and the grass no longer pokes through its walls. Each tuft slides clear of the lantern and squeezes smoothly on the side facing it.
 - **The reflection:** round 65's facets read as "a particle system" and "sparks" fanned over dark water. Round 66 keeps the reflection in one column the width of the lantern, hanging from its base and broken into bands with wavy edges by the ripples. One critic called it "a brighter warm column ... running straight down from its base", against round 64's "dim, murky blob". The other found the two builds the same. Both still want it longer and broken into glints running toward the camera, as in ref02 and ref11.
 - **The phone cost (not measured, as agreed):** item 1 takes about 40 % of the plant triangles off the denser M12 banks. The new reflection adds four texture samples and one box test per water pixel, about as much as the glitter path already does. `?glints=0` is the switch if it shows in the frame time.
-- **Not yet on the phone:** none of M13 is in the final APK. It still holds M12 plus the plant-push fix, the build you have.
+- **On the phone:** at your request the final release was rebuilt with all of M13 (`releases/lantern-final-release.apk`). Nothing in M13 has been seen on the phone yet.
 
 ## What still gives it away
 
