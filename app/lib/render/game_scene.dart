@@ -640,7 +640,7 @@ class GameScene {
       m.parameters.setFloat('pools', _tune('puddles', 1.0));
       // M14.3: wet stone (`?wet3=1`).
       m.parameters.setFloat('wet3', _tune('wet3', 0.0));
-      m.parameters.setVec3('sheen_sky', vm.Vector3(0.05, 0.056, 0.085) * _tune('sheen', 1.0));
+      m.parameters.setVec3('sheen_sky', vm.Vector3(0.05, 0.056, 0.085) * _tune('sheen', 3.5));
     }
     // M12.4 v2: sharp rain beads near the lantern, rings in the puddles.
     for (final m in [_groundMat!, ..._rockMats]) {
@@ -996,9 +996,11 @@ class GameScene {
     final c = _world!.course;
     _wakeRocks ??= [
       for (final pl in rockPlacements(c, flatGroundHeight))
-        if (pl.topY > 0.005 && pl.baseY < 0)
+        // Stream rocks only: the shore stones along the banks took every
+        // slot (first wake preview showed none).
+        if (!pl.shore && pl.topY > 0.005 && pl.baseY < 0)
           if ((pl.surfaceGap(pl.rock.pos, 0.0) ?? 0) < -0.01)
-            vm.Vector4(pl.rock.pos.x, -pl.rock.pos.y, -(pl.surfaceGap(pl.rock.pos, 0.0)!), pl.shore ? 0.5 : 1.0),
+            vm.Vector4(pl.rock.pos.x, -pl.rock.pos.y, -(pl.surfaceGap(pl.rock.pos, 0.0)!), 1.0),
     ];
     final near = [..._wakeRocks!]
       ..sort((a, b) => ((a.x - lp.x) * (a.x - lp.x) + (a.y - lp.z) * (a.y - lp.z))
