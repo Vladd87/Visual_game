@@ -355,4 +355,5 @@ The five items from FINAL_REPORT "What would raise the score next", done in orde
 - Round 60 (wet features, M12.4): `?puddles=1` on round 57's base (soft light on, rain2 off).
 - Round 60 (puddles) +0.30 (+0.297), kept: on by default. One more wet round allowed by the stop rule. The banks go first (round 61, `?banks3=1` on round 60's base) as the largest expected gain, then wet v2 (round 62): small sharp glints on stone edges and leaves that catch the lantern, rain rings in the puddles.
 - Round 61 (banks) +0.06, kept: on by default. One more bank round (63) allowed. Round 62 is wet v2 (`?wet2=1`) on round 61's base.
+- Round 62 (wet v2) +0.05, kept: on by default; M12.4 stops (rounds 60 and 62 under +0.3). Round 63 (banks v2, `?banks4=1`) on round 62's base; its first launch, before round 62 was scored, lacked wet v2 and was restarted.
 

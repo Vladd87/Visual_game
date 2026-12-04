@@ -1982,3 +1982,20 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **What they liked:** raised moss mounds that "break up the flat, even bank"; dead leaves and dry seed heads ("the lit seed heads beside the lantern in shot 7 are the best plant detail in either build"); a mix of broad-leaved weeds and thin dry stems in place of one species.
 - **What cost it:** both singled out "tall stalks with dark paddle-shaped heads" (the nettles): "thin, single stems with one flat, twisted leaf card on top", "cut-out flags" standing alone against the bright water beside the lantern, about −0.5 on four covers. In shot 5 the moss cushions became "flat round pads, like stepping stones or stamps", in the bank's own clover texture rather than fine bright moss. The fallen leaves are all one size and evenly spread.
 - **Stop rule:** one slow round; M12.5 gets one more attempt (round 63): no lone nettles (only in dense groups, shorter), irregular moss cushions in the moss colour, leaves of mixed size in drifts.
+
+## Round 62: wet v2 (M12.4, second attempt)
+
+**What changed** (built on round 61, `?wet2=1`): rain beads (2–3 mm, on the ground within 0.75 m of the lantern and on bare stone tops within 0.55 m) now sit in the base layer, not in the clear-coat film, which has been off since round 47 so the beads never showed. Each bead also carries the lantern's own glint as an emissive point where its mirror direction meets the paper: the engine's highlight is spread wide by the lantern's 11 cm emitter radius, so no surface could show a sharp one. Rain rings in the puddles.
+
+**Panel** (vs `captures/round-61`, order flipped; packets without `device/`)
+
+| Critic | Round 62 (new) | Round 61 | Difference | Wetness, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.56 | 5.56 | +0.00 | 4.5 vs 4.5 |
+| b (new = Y) | 5.75 | 5.66 | +0.09 | 5.0 vs 4.5 |
+
+- **Gain +0.05**, spread 0.09: **kept** (gain > 0), on by default.
+- **Why so small:** critic a measured glint density on the banks equal to within ±0.5 per thousand pixels: "whatever changed between the two builds does not show up at this resolution". Critic b found them: "about 35% more strong point highlights in the lit bank region of shots 2 and 6", "small specular points on the moss and rock faces in the lantern's light", but "evenly scattered, single-pixel and random, so up close they look a little like dust rather than droplets".
+- **M12.4 stops here** (rounds 60 and 62 both under +0.3).
+- **What both still ask for:** wet rock and moss "near-black and slick", with a grey-blue sky sheen on every upward face and small white edge highlights (ref04, ref01), in place of the broad milky sheen.
+- **Process note:** the container restarted during this capture. 8 of the 16 shots had been saved; the other 8 were captured again from the same build and merged, so `report.txt` has only those 8 lines.

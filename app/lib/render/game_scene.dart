@@ -628,7 +628,7 @@ class GameScene {
     }
     // M12.4 v2: sharp rain beads near the lantern, rings in the puddles.
     for (final m in [_groundMat!, ..._rockMats]) {
-      m.parameters.setFloat('wet2', _tune('wet2', 0.0));
+      m.parameters.setFloat('wet2', _tune('wet2', 1.0));
     }
     _groundMat!.parameters.setFloat('moss_bias', _tune('mossbias', 0.1));
     // M11: soft tray shade on the bed under the lantern.
