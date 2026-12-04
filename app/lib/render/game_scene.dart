@@ -581,7 +581,7 @@ class GameScene {
     // `?grassm11=0`: the four M6 clumps, all living blades.
     final grassM11 = _tune('grassm11', 1) > 0;
     _grassClumps = grassM11
-        ? [for (var s = 0; s < grassClumpVariants; s++) buildGrassClumpVariant(s)]
+        ? [for (var s = 0; s < grassClumpVariants + (_thatch ? 1 : 0); s++) buildGrassClumpVariant(s)]
         : [for (var s = 0; s < 4; s++) buildGrassClump(101 + s, blades: 16 + 4 * s, height: 0.09 + 0.02 * s)];
     // M11: the same plants, moving in the wind and wet (plant.fmat).
     // `?plantfmat=0` keeps the M6 materials.
@@ -703,6 +703,8 @@ class GameScene {
   static final bool _lwOn = _tune('lwake', 0.0) > 0;
   // M14.2: moving water: rock wakes and current seams (`?flow2=1`).
   static final bool _flow2 = _tune('flow2', 0.0) > 0;
+  // M14.6: a thatch mat between the grass stands (`?thatch=1`).
+  static final bool _thatch = _tune('thatch', 0.0) > 0;
   static final bool _softLight = _tune('softlight', 1.0) > 0; // on since round 57
 
   /// Browser tuning only: a query parameter overrides a look constant, so
@@ -941,7 +943,8 @@ class GameScene {
       final litterGeo = leafGeometry();
       for (final pl in vegetationPlacements(c, rockPlacements(c, flatGroundHeight),
           fernVariants: ferns.length,
-          grassVariants: _grassClumps.length,
+          grassVariants: _thatch && _grassClumps.length > grassClumpVariants ? grassClumpVariants : _grassClumps.length,
+          thatch: _thatch && _grassClumps.length > grassClumpVariants,
           banks2: _tune('banks2', 1) > 0,
           banks3: _banks3,
           banks4: _banks4,

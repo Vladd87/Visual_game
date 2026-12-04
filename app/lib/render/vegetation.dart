@@ -76,7 +76,10 @@ MeshGeometry buildGrassClumpVariant(int s) => switch (s) {
       0 || 1 || 2 || 3 => buildGrassClump(101 + s, blades: 16 + 4 * s, height: 0.09 + 0.02 * s, dead: 0.12),
       4 => buildGrassClump(211, blades: 10, height: 0.2, dead: 0.2, leanMin: 0.35),
       5 => buildGrassClump(223, blades: 28, height: 0.07, dead: 0.05, spread: 0.012),
-      _ => buildGrassClump(237, blades: 14, height: 0.08, dead: 0.7, leanMin: 0.6),
+      6 => buildGrassClump(237, blades: 14, height: 0.08, dead: 0.7, leanMin: 0.6),
+      // M14.6: thatch, the low mat of short, mostly dead and flattened
+      // blades that fills the ground between stands (refs 03, 04).
+      _ => buildGrassClump(311, blades: 16, height: 0.04, dead: 0.6, leanMin: 0.8, spread: 0.035),
     };
 
 MeshGeometry buildGrassClump(int seed,
@@ -189,7 +192,8 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
     bool banks4 = false,
     int scanGrassVariants = 0,
     int weedVariants = 0,
-    int nettleVariants = 0}) {
+    int nettleVariants = 0,
+    bool thatch = false}) {
   final out = <PlantPlacement>[];
   const span = 2.6;
 
@@ -347,6 +351,29 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
     }
   }
   if (banks3) _banks3Extras(c, out, place, clearOfRocks, outside, dEnd, span, weedVariants, nettleVariants, v2: banks4);
+  // M14.6: the thatch mat between the grass stands (variant
+  // grassClumpVariants), so no bare ground shows between clumps (critics:
+  // "evenly spaced clumps over a clover-like ground"). Mostly in the gaps
+  // the stands leave; out to 1.3 m from the water, where the camera sees.
+  if (thatch) {
+    const g = 0.085;
+    for (var i = (-2.5 / g).floor(); i * g < dEnd; i++) {
+      final d0 = i * g;
+      final cx = c.centerX(d0.clamp(0.0, c.length));
+      for (var j = (-span / g).floor(); j * g <= span; j++) {
+        final p = V2(cx + (j + _hash(i, j, 601)) * g, d0 + _hash(i, j, 602) * g);
+        final o = outside(p);
+        if (o < 0.02 || o > 1.3) continue;
+        final gap = 1 - _smooth(0.5, 0.68, _patch(p, 5));
+        final pr = 0.25 + 0.55 * gap;
+        if (_hash(i, j, 603) > pr || !clearOfRocks(p, 0.02)) continue;
+        final a = _hash(i, j, 604) * math.pi * 2;
+        final lean = 0.1 + 0.2 * _hash(i, j, 605);
+        place(PlantKind.grass, grassClumpVariants, p, 0.8 + 0.7 * _hash(i, j, 606), _hash(i, j, 607) * math.pi * 2,
+            tiltX: math.cos(a) * lean, tiltZ: math.sin(a) * lean, sink: 0.006);
+      }
+    }
+  }
   return out;
 }
 
