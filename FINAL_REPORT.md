@@ -8,7 +8,7 @@ This report covers what was built, how close it got to looking like a photograph
 
 **The realism target was not met.** The target was 7.5 out of 10 on every shot. After M11, blind critic panels score the final look at about **5.5** out of 10 (inner screen about 5.3, cover screen about 5.8), which their rubric places between "clearly CG but with photographic elements" (4) and "plausible at a glance, fails on inspection" (6). At the end of M10 the same kind of panel gave about 4.5, and about 4.2 at M11's stricter, phone-resolution capture settings. In the separate blind A/B test (run through round 47), critics picked the real photograph in **every pair of every round**.
 
-M12 worked through all five recommended improvements. Three of them were kept (soft light, wet features, new bank content), each with a small gain, and two were rejected (lantern paper, rain on the water). The absolute panel score is still **about 5.6** (5.45–5.78 across the last four panels, against 5.55 at round 53). The M12 changes exist in source and in the web captures only: as you asked, no APK was built, so none of them is on the phone yet.
+M12 worked through all five recommended improvements. Three of them were kept (soft light, wet features, new bank content), each with a small gain, and two were rejected (lantern paper, rain on the water). The absolute panel score is still **about 5.6** (5.45–5.78 across the last four panels, against 5.55 at round 53). After M12 you asked for the APK: the final release in `releases/` was rebuilt with every M12 change, and none of them has been seen on the phone yet.
 
 The game itself is complete:
 - gameplay, fold and Flex handling, the performance governor, settings, sound, and a signed release APK
@@ -81,7 +81,7 @@ You asked for all five improvements from the list below ("What would raise the s
 - **What did not:** anything that added a visible layer over an existing surface. The paper's halation read as a bloom filter, the denser rings as stamped bubbles and the wakes as frosted glass. That is the same lesson M11 taught with the wet film and the drizzle.
 - **Why the absolute score barely moved:** each gain is small and measured against the previous round by a new pair of critics on their own calibration. The kept gains add up to +0.51 over round 53, but the four panels since put the build at 5.45–5.78, against 5.55 for round 53. That is within the critics' spread, so I would not claim more than "about 5.6".
 - **The phone cost (not measured, as agreed):** the new banks raise the plant count on the 40 m course from 13,354 (M11) to 22,926: 20,144 in round 61, plus 2,782 in round 63, mostly moss lobes and leaves. All are instanced, but this is the change most likely to cost frame time on the phone, and it is untested there. The puddles, beads and glints add shader work on the ground and rocks, but no draws or textures. If the phone struggles, `banks4` (round 63) is the first thing to turn off, then `banks3`.
-- **Not on the phone:** no APK was built for M12, as you asked. Every M12 result here comes from the web build captures in `captures/round-54` to `round-63`.
+- **Not yet seen on the phone:** every M12 result here comes from the web build captures in `captures/round-54` to `round-63`. The M12 rounds built no test APKs, as you asked; afterwards you asked for the APK, and the final release was rebuilt with all of M12.
 
 ## What still gives it away
 
@@ -130,7 +130,7 @@ I could not run the phone myself, so everything there depended on your screensho
 - that turning depth of field off removes the bank smear (m10b and the final build); none of your M11 screenshots shows the smear
 - the round 51 banks (in m11h and the final build)
 - the lantern's spin off the banks and the grass giving way to it (m11i and the final build, from your report after M11)
-- everything from M12 (rounds 54–63): no APK was built for it, as you asked
+- everything from M12 (rounds 54–63), in the rebuilt final release
 
 **Not measured at all, as you asked:**
 - frame pacing over a 20-minute run
@@ -150,4 +150,4 @@ Reference photos are used only as the critics' bar, with sources in `references/
 
 ## Builds
 
-Every milestone build is in `releases/`, with checksums in `SHA256SUMS`. The M11 test builds are m11a–m11i. From m7.2 on, each build installs as its own app ("Lantern m8", "Lantern m9" and so on), so builds can be compared side by side. M12 has no build: its changes are in source only, as you asked. The next APK built from this branch will include them. The final release installs as plain **"Lantern"** and opens straight into the game, without the bring-up test menu. It is signed with the debug keystore, as planned. A store release needs a real signing key.
+Every milestone build is in `releases/`, with checksums in `SHA256SUMS`. The M11 test builds are m11a–m11i. From m7.2 on, each build installs as its own app ("Lantern m8", "Lantern m9" and so on), so builds can be compared side by side. M12 has no test builds; the final release was rebuilt with all of it when you asked for the APK. The final release installs as plain **"Lantern"** and opens straight into the game, without the bring-up test menu. It is signed with the debug keystore, as planned. A store release needs a real signing key.

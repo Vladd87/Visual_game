@@ -2,7 +2,7 @@
 
 A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lantern down a stream at dusk; the ambition is that it looks like a photograph.
 
-> **Status: Milestone 12 done in source; the latest APK is still M11's.** Every system of the plan (`PLAN.md` §4) is built and went through the blind critic loop (`CRITIC_LOG.md`, 63 rounds):
+> **Status: Milestone 12, shipped in the final release.** Every system of the plan (`PLAN.md` §4) is built and went through the blind critic loop (`CRITIC_LOG.md`, 63 rounds):
 > - M1: gameplay, fold/unfold, Flex mode and the platform layer
 > - M2: the water
 > - M3: scanned rocks and textured banks
@@ -14,13 +14,13 @@ A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lan
 > - M9: the grade (a steep AgX curve with true neutral blacks, a deep amber pool, and water carrying the dusk sky)
 > - M10: sound, the final settings and the release build
 > - M11: a realism pass: a lower camera with a phone-like lens, the lantern half as large again with brushed characters (平和, 心) and folds, a glitter path in its reflection, a soft glow in the wet air, and bank plants that move in the wind
-> - M12: the five next steps from the M11 report. Kept: a softer lantern light with no hard edge, puddles and pools that mirror the sky, rain beads that catch the lantern, and new bank content (scanned grass clumps, weeds, nettle stands, moss cushions, drifts of fallen leaves). Rejected by the critics: a new lantern paper and denser rain on the water. No APK was built for M12, as asked.
+> - M12: the five next steps from the M11 report. Kept: a softer lantern light with no hard edge, puddles and pools that mirror the sky, rain beads that catch the lantern, and new bank content (scanned grass clumps, weeds, nettle stands, moss cushions, drifts of fallen leaves). Rejected by the critics: a new lantern paper and denser rain on the water. The final release was rebuilt with M12 on request.
 >
 > **The realism target was not met:** critics score it about 5.6 out of 10 against a target of 7.5 (about 5.5 at M11, about 4.5 at M10). `FINAL_REPORT.md` explains what was built, what still gives it away and what would raise it next.
 
 ## Install
 
-**Final release (recommended).** `releases/lantern-final-release.apk`, about 40 MB ([direct download](https://github.com/Vladd87/Visual_game/raw/ccr-32d0ba79-c0iehd/releases/lantern-final-release.apk)). Copy it to the phone and open it (allow installs from your file manager if asked), or run `adb install -r releases/lantern-final-release.apk`. It installs as plain **"Lantern"** (package `dev.lantern.lantern`) and opens straight into the game.
+**Final release (recommended).** `releases/lantern-final-release.apk`, about 43 MB, with everything through M12 ([direct download](https://github.com/Vladd87/Visual_game/raw/ccr-32d0ba79-c0iehd/releases/lantern-final-release.apk)). Copy it to the phone and open it (allow installs from your file manager if asked), or run `adb install -r releases/lantern-final-release.apk`. It installs as plain **"Lantern"** (package `dev.lantern.lantern`) and opens straight into the game.
 
 **Milestone builds.** Every earlier build stays in `releases/` for comparison. From m7.2 on, each installs as its own app ("Lantern m7.2", package `dev.lantern.lantern.m7_2`), so several can sit side by side on the phone. They open on a small test menu (device bring-up): **Play** starts the game; **Auto test** runs the on-device diagnostics and **Copy** puts their report on the clipboard. Builds before m7.2 install as plain "Lantern", the same app as the final release, so installing one replaces the other. `lantern-m10a` is the test build of the sound; `lantern-m10b` is the same with depth of field off, against the bank smear in m8–m10a. `lantern-m11a`–`m11i` are the M11 test builds (m11e is a diagnostic with the glitter off; m11i turns the lantern the right way off the banks and lets the grass give way to it).
 
@@ -126,7 +126,7 @@ Tried and turned off, because the critics scored them lower: a wet film on banks
 
 `FINAL_REPORT.md` estimates what each fix would gain and cost.
 
-**Not yet confirmed on the phone:** everything from M12 (no APK was built for it; its denser banks, 22,926 plants against 13,354, are the likeliest to cost frame time), the sound, the round 51 banks (m11h and the final build), and the spin and grass fixes (m11i and the final build). Confirmed from your screenshots: the lantern's brush characters, the wind (m11b), the reflection under the lantern (m11f) and the clean paper (m11g). None of the M11 screenshots shows the old bank smear.
+**Not yet confirmed on the phone:** everything from M12 (in the final release since 4 December; its denser banks, 22,926 plants against 13,354, are the likeliest to cost frame time), the sound, the round 51 banks (m11h and the final build), and the spin and grass fixes (m11i and the final build). Confirmed from your screenshots: the lantern's brush characters, the wind (m11b), the reflection under the lantern (m11f) and the clean paper (m11g). None of the M11 screenshots shows the old bank smear.
 
 **Not measured,** as agreed: frame pacing over a 20-minute run, thermal stepping, 120 Hz behaviour, and tilt on each screen. Those need your playtest; the triple-tap perf overlay records them.
 
