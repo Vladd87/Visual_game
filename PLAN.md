@@ -371,3 +371,16 @@ The five items from FINAL_REPORT "What would raise the score next", done in orde
 - Round 65 (v4, cells) −0.27: rejected. The critics read the facets as "a particle system", "a regular lattice" and "sparks" fanned over dark water; they asked for a short streak joined to the lantern's base, broken by sideways squiggles along the ripples.
 - Round 66 (v5c) +0.08, spread 0.16: **kept**, on by default (`?glints=0`: round 64). No cells: a continuous ripple field (3.6 × 11 and 6.2 × 19 per metre, stretched across the view, as differences of two samples so the phone's decoding cancels) tilts each point, four times more along the view than across it, and the lantern's box is mirrored wherever the tilted ray meets it. That breaks the column into horizontal bands with wavy edges and fragments trailing below it, while it stays the lantern's width. The smooth image is kept at 25 % beneath it. Two previews on the way showed what does not work: higher frequencies (47–76 per metre) sampled the texture below its mip detail, which averaged the tilt away and left a solid mirrored box. Critic b: "a brighter warm column the width of the lantern, running straight down from its base ... closer to [ref11], but still too soft and too short". Critic a saw no difference.
 - M13.4 stopped by rule (rounds 65 and 66 both under +0.3). M13 done.
+
+### M14: more lifelike (user: "Go and do all", plus "make the lantern disrupt the water as well")
+
+Six steps, each a URL switch judged by the blind panel against the best round, kept only if it gains; each stops after two rounds in a row under +0.3. Order: the user's own ask first, then by the critics' expected gain.
+
+1. **The lantern in the water** (`?lwake=1`): an 8 mm draft (the tray sat exactly at the surface, so every bob lifted it clear: the "hovering" the user saw); capillary rings shed as it bobs and as it moves through the water, a bow swell and stern dip, a meniscus round the tray. Decisions: the rings are computed in the shader from the lantern's current velocity *through the water* (velocity minus the current), not from a stored history, so the trail is the same on the phone and in captures and costs no state; a ring born a seconds ago is centred at -rel * a. Faster than the rings spread (~17 cm/s, a full nudge gives ~23 cm/s) their envelope is the V of a wake, as on real water. A lantern simply carried by the current makes no wake (as in reality); bobbing still sheds faint rings.
+2. **Moving water**: current lines, V wakes behind rocks, foam where water piles against stone.
+3. **Wet rocks**: sky sheen on upward faces, a dark waterline band, small edge highlights, nothing on the vertical faces (the M11 wet film lost as a uniform layer).
+4. **Candle**: a hotter glow low in the box fading upward, a faint flicker; the paper itself unchanged.
+5. **Rain rings**: varied size and age, overlapping; not denser (M12.3 lost twice on density).
+6. **Grass mat**: mixed blades and dead stems, watching the phone's triangle count (M13.1).
+
+The final APK is rebuilt at the end, as the user is testing on the phone.
