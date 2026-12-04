@@ -525,6 +525,7 @@ class GameScene {
     _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.25));
     // M14: the lantern's rings, bow swell and meniscus (water.fmat LanternWaves).
     _waterMat!.parameters.setFloat('lw_speed', _tune('lwspeed', 0.0025));
+    _waterMat!.parameters.setFloat('lw_v2', _tune('lwv2', 0.0));
     _waterMat!.parameters.setFloat('lw_bow', _tune('lwbow', 0.01));
     _waterMat!.parameters.setFloat('lw_meniscus', _tune('lwmen', 0.0015));
     _waterMat!.parameters.setFloat('flow2', _flow2 ? 1.0 : 0.0);
@@ -699,8 +700,8 @@ class GameScene {
   /// band 0.3 m out in the preview. v1 is
   /// `&lrange=1.1&lint=0.55&lexp=2`.
   static final double _pushMode = _tune('pmode', 2.0);
-  // M14: the lantern disturbs the water and floats in it (`?lwake=0`: round 66).
-  static final bool _lwOn = _tune('lwake', 0.0) > 0;
+  // M14: the lantern disturbs the water and floats in it (on since round 67; `?lwake=0`: round 66).
+  static final bool _lwOn = _tune('lwake', 1.0) > 0;
   // M14.2: moving water: rock wakes and current seams (`?flow2=1`).
   static final bool _flow2 = _tune('flow2', 0.0) > 0;
   // M14.6: a thatch mat between the grass stands (`?thatch=1`).

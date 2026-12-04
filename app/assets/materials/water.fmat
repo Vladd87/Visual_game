@@ -101,6 +101,8 @@ material {
     { type: float, name: seam_amount, default: 1.0 },
     { type: vec4, name: lw_motion, default: [0.0, 0.0, 0.0, 0.0] },
     { type: float, name: lw_speed, default: 0.0012 },
+    // v2: rings broken into uneven arcs with a wobbling radius (1 = on).
+    { type: float, name: lw_v2, default: 0.0 },
     { type: float, name: lw_bow, default: 0.006 },
     { type: float, name: lw_meniscus, default: 0.0015 },
   ],
@@ -329,13 +331,29 @@ fragment {
     // Rings, 8 alive at a time, one born every 0.16 s.
     const float period = 0.16;
     float ph = float(fract(t / period));
+    highp float born = floor(t / period);
+    float v2 = material_params.lw_v2;
     float tb = float(mod(t, 6.2831853 / 2.1 * 50.0));
     float spd = material_params.lw_speed * min(s, 0.4);
     for (int i = 0; i < 8; i++) {
       float a = (float(i) + ph) * period;
       vec2 d = d0 + rv * a;
       float dist = length(d);
-      float x = dist - (0.052 + 0.17 * a);
+      vec2 u = d / max(dist, 1e-4);
+      // v2 (round 67 critics: "perfect circles centred on the lantern", "a
+      // centred target"): each ring breaks into arcs of uneven strength
+      // and its radius wobbles, set at its birth so a ring keeps its shape
+      // as it spreads.
+      float arcs = 1.0, wob = 0.0;
+      if (v2 > 0.0) {
+        vec2 h = vec2(RainHash2(vec2(born - float(i), 7.3)));
+        vec2 h2 = vec2(RainHash2(vec2(born - float(i), 2.9)));
+        float k1 = 2.0 + 3.0 * h.x, k2 = 2.0 + 3.0 * h.y;
+        arcs = mix(1.0, clamp(0.5 + 0.9 * sin(u.x * k1 + u.y * k2 + 6.28 * h2.x)
+                                    * cos(u.y * 3.0 - u.x * 2.0 + 6.28 * h2.y), 0.0, 1.0), v2);
+        wob = v2 * 0.006 * sin(u.x * (3.0 + 2.0 * h2.y) + u.y * 4.0 + 6.28 * h.x);
+      }
+      float x = dist - (0.052 + 0.17 * a) - wob;
       float w = 0.008 + 0.022 * a;
       if (abs(x) > 2.5 * w) continue;
       float env = exp(-x * x / (w * w));
@@ -343,8 +361,8 @@ fragment {
       // Bobbing sheds strongest rings on each plunge.
       float bobA = m.z * (0.35 + 0.65 * abs(sin(2.1 * (tb - a))));
       float life = smoothstep(0.0, 0.04, a) * (1.0 - smoothstep(0.85, 1.25, a));
-      float A = (bobA + spd) * exp(-1.6 * a) * sqrt(0.06 / max(dist, 0.06)) * life;
-      acc += d / max(dist, 1e-4) * (-A * k * env * sin(k * x + 1.2));
+      float A = (bobA + spd) * exp(-1.6 * a) * sqrt(0.06 / max(dist, 0.06)) * life * arcs;
+      acc += u * (-A * k * env * sin(k * x + 1.2));
     }
     return acc;
   }

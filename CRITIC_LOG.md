@@ -2064,3 +2064,18 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **What they saw:** critic b found the one consistent difference in all 16 pairs: round 64's "dim, murky blob ... darker than the water beside it" against round 66's "brighter warm column the width of the lantern, running straight down from its base", "closer to [ref11], but still too soft and too short". Critic a measured the builds as the same within noise and gave a marginal tiebreak to round 64's slightly warmer patch under the lantern.
 - **What both still want from the water:** flow (current lines, wakes behind rocks), denser rain dimpling instead of stamped rings, crisp crest highlights, and a longer reflection with glints running toward the camera (ref02, ref11).
 - **Stop rule:** rounds 65 (−0.27) and 66 (+0.08) are both under +0.3, so M13.4 stops. M13 is done.
+
+## Round 67: the lantern in the water (M14.1)
+
+**What changed** (on round 66, `?lwake=1`): the lantern rides 8 mm deep (its tray sat exactly at the surface, so each bob lifted it clear: the "hovering" the user saw on the phone); capillary rings shed as it bobs and as it moves through the water (computed from its velocity relative to the current), a bow swell and stern dip, and a meniscus round the tray.
+
+**Panel** (vs `captures/round-66`, order flipped; packets without `device/`)
+
+| Critic | Round 67 (new) | Round 66 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.22 | 5.47 | −0.25 | 4.5 vs 5.0 |
+| b (new = Y) | 5.31 | 5.00 | +0.31 | 5.0 vs 4.5 |
+
+- **Gain +0.03**, spread 0.56: **kept**; on by default (`?lwake=0`: round 66). It is also the user's own ask.
+- **What they saw:** critic b: "a floating object always disturbs the surface" (ref02, ref11); round 66's lantern "sits on undisturbed mirror water, which makes it look pasted in", and round 67's sits lower, "less like a stand under a box sitting on a mirror". Critic a read the same rings as "a centred target", "a game effect". Both: the rings are "perfect circles centred on the lantern".
+- **Stop rule:** one slow round; one more attempt (round 68): broken, uneven rings (arcs of varying strength, a wobbling radius), fainter bobbing rings.
