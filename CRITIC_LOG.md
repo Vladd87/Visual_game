@@ -1886,3 +1886,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Why, and the split:** critic a found the longer reach lit the far bank in "a long warm stripe" 400 px from the lantern, like an extra fill light, and the reflection under the lantern a "dull orange smear" next to round 53's brighter glints. Critic b preferred the same reach: light "fades smoothly" across the bank where round 53's pool "ends in a visible curved edge on the grass", and the near bank is no longer black beside the lantern. Both still want a halo in wet air and shadows from the grass.
 - **Protocol slip, corrected:** the round 54 and 55 packets wrongly included `captures/device/`. Its README says the device shots are left out of paired panels: they show test build 17 from M1, not either build. Critic b scored every inner shot 3 from them, but also gave capture-only inner scores in brackets, which are the ones used above (with the raw JSON the gain is −0.16). Critic a in round 54 gave no capture-only scores; round 54 lost on both critics' cover screens anyway, so its verdict stands. From round 56 the paired packets leave `device/` out again.
 - **Next:** round 56 is paper v3b; round 57 is soft light v2, splitting the difference: reach 0.85 m, so the pool still fades without an edge but stops short of the far bank.
+
+## Round 56: lantern paper v3b (M12.1, second attempt)
+
+**What changed** (built on round 53, `?paper3=1&halation=1`): cream paper that turns near-white only in the hot zone low in the box, the warm tone kept to the base band, ink as dark as before v3, the corner-stick and cuff shadows, and the small halation glow.
+
+**Panel** (vs `captures/round-53`, order flipped; packets without `device/`)
+
+| Critic | Round 56 (new) | Round 53 | Difference | Lantern and fireflies, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.19 | 5.69 | −0.50 | 5 vs 5.5 |
+| b (new = Y) | 4.84 | 5.09 | −0.25 | 4.5 vs 5 |
+
+- **Gain −0.38**, spread 0.25: **rejected**.
+- **Why:** both critics named the halation first: "a soft orange-pink haze ... a bloom filter laid over the image", lifting the blacks over the dark water. Real paper lanterns in their photos (ref10, ref02) keep a crisp outline with the dark right up to the edge. Both found the whiter paper flatter, with the ink "washed out by the glow"; critic b preferred round 53's deeper amber with its visible light-to-dark variation. Both said the warmth leaked over the whole frame.
+- **M12.1 stops here** (two rounds in a row under +0.3): the paper stays as in round 53. Paper v3 and the halation remain switchable (`?paper3=1`, `?halation=1`) but off.
+- **For the light (M12.2):** critic b put the candle's reach second among the giveaways: "a strong, hard-edged warm pool onto banks a metre away ... a real candle would do the opposite: a bright streak on the water and almost nothing on the far bank." Critic a: "the golden patch on the right bank stops at a fairly defined edge instead of fading out."

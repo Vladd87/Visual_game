@@ -335,6 +335,9 @@ class GameScene {
       // range, so the range is what bounds the pool. 1.0 m (M4 v3): at 1.3 m
       // the bank slopes facing the lantern still caught a bright rim.
       range: lanternRange,
+      // M12.2 v2: a steeper falloff (d^-3) under a looser window, so the
+      // light fades out instead of ending at the window's edge.
+      falloffExponent: _tune('lexp', _softLight ? 3.0 : 2.0),
       castsShadow: Uri.base.queryParameters['noshadow'] != '1' && !Diagnostics.noEffects,
       // The glowing paper box (6.8 × 8.5 cm) is the emitter, not the flame:
       // the radius floors the inverse-square falloff, so the bed right under
@@ -651,7 +654,7 @@ class GameScene {
   /// Reach of the lantern's light (m). M4 v7: 1.0 -> 0.65, so the banks show
   /// a hot spot near the lantern that dies quickly (refs 02, 10) instead of
   /// long, evenly lit strips.
-  static final double lanternRange = _tune('lrange', _softLight ? 1.1 : 0.65);
+  static final double lanternRange = _tune('lrange', _softLight ? 0.75 : 0.65);
 
   /// M12.2: a softer candle (`?softlight=1`). The paper box, not a bare
   /// flame, lights the banks: a dimmer near field (0.55 of the old), a
@@ -659,6 +662,13 @@ class GameScene {
   /// penumbrae (critics since M4: "the candle lights the banks like a
   /// spotlight: hard-edged pools, saturated yellow grass"; lit grass 30-40
   /// times the unlit in linear light).
+  ///
+  /// v2 (after round 55, v1: 0.55 strength, 1.1 m reach, d^-2): the
+  /// critics split on v1's reach, and round 56's both said the candle
+  /// should barely touch the far bank. v2 keeps d^-3 under a 0.75 m window,
+  /// matched to the old light at 22 cm: 0.76x at 30 cm, 0.67x at 50 cm,
+  /// a soft tail to 0.7 m (old: cut off at 0.65 m). v1 is
+  /// `&lrange=1.1&lint=0.55&lexp=2`.
   static final bool _softLight = _tune('softlight', 0.0) > 0;
 
   /// Browser tuning only: a query parameter overrides a look constant, so
@@ -968,7 +978,7 @@ class GameScene {
     // The paper far brighter than the scene (as a candle dominates ref02), so
     // its mirror image and glints read on the water at this steep view
     // (Fresnel ~3 %); the light it casts slightly lower again (bank stripes).
-    _lanternLight.intensity = (0.15 + 0.66 * f * flicker) * (_softLight ? _tune('lint', 0.55) : 1.0);
+    _lanternLight.intensity = (0.15 + 0.66 * f * flicker) * (_softLight ? _tune('lint', 0.218) : 1.0);
     // M11: the same candle behind 2.25 times the paper: each patch of
     // paper glows a little less (the phone showed it nearly white).
     // M11 v2 (round 42): 0.6, so the paper stops clipping to white and its
