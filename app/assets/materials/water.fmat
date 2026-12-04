@@ -327,8 +327,8 @@ fragment {
     vec2 across = vec2(-vh.y, vh.x);
     float sigma = material_params.glint_sigma;
     for (int L = 0; L < 2; L++) {
-      float cell = L == 0 ? 0.008 : 0.005;
-      highp vec2 q = vec2(dot(p, across) / (cell * 2.4), dot(p, vh) / cell) + float(L) * 0.37;
+      float cell = L == 0 ? 0.011 : 0.0065;
+      highp vec2 q = vec2(dot(p, across) / (cell * 4.5), dot(p, vh) / cell) + float(L) * 0.37;
       highp vec2 id = floor(q);
       vec2 fq = vec2(fract(q)) - 0.5;
       highp vec2 h0 = RainHash2(id + 13.1 * float(L) + 3.1);
@@ -344,9 +344,16 @@ fragment {
       vec3 nf = normalize(vec3(-sl.x, 1.0, -sl.y));
       vec3 lm = LanternMirror(wp, reflect(-v, nf)).rgb;
       if (dot(lm, vec3(1.0)) <= 0.0) continue;
-      vec2 c = (h2 - 0.5) * 0.4;
-      float e = length(fq - c) / 0.3;
-      float shape = 1.0 - smoothstep(0.5, 1.0, e);
+      // v2 (preview: a grid of dots under the lantern): wider footprints
+      // that reach into the next cell, so near the lantern, where most
+      // facets catch it, they merge into a broken bright patch.
+      // v3 (preview: round sequins): thin sideways dashes of mixed length
+      // and brightness, broken along their length like a ripple crest.
+      vec2 c = (h2 - 0.5) * vec2(0.4, 0.5);
+      vec2 rr = vec2(0.25 + 0.45 * h2.x, 0.2 + 0.12 * h2.y);
+      float e = length((fq - c) / rr);
+      float shape = (1.0 - smoothstep(0.4, 1.0, e)) * (0.55 + 0.45 * sin(fq.x * 19.0 + h1.x * 6.28));
+      shape *= 0.45 + 0.55 * h0.x;
       float ph = float(fract(cyc));
       float fade = smoothstep(0.0, 0.12, ph) * (1.0 - smoothstep(0.65, 1.0, ph));
       float ff = 0.025 + 0.975 * pow(1.0 - clamp(dot(nf, v), 0.0, 1.0), 5.0);
