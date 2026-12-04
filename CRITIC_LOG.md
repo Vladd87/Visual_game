@@ -2032,3 +2032,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **The simplified plants are invisible:** critic b found the builds identical outside the water ("after blurring out fine detail, the difference is about 0.2 out of 255"), and critic a saw no plant difference either.
 - **What cost the 0.05:** critic a counted 1.5–2 times as many pinpoint glints on dark ground in round 63 ("the right kind of cue ... but sparse, evenly scattered and barely above noise, so they help only a little"). That is the far glints this round dims on purpose: on the phone they read as orange dust round the lantern.
 - **What both still name first:** the lantern's reflection, "a dim brown-orange smear" with "no bright reflection column ... broken by ripples" (ref01, ref02); stones and banks that look dry.
+
+## Round 65: the lantern's reflection as glints (M13.4)
+
+**What changed** (on round 64, `?glints=1`): short-lived water facets tilted at random about the ripple slope (spread 0.17), each drawing the lantern's box when its reflected ray meets it, as staggered dashes 1–3 cm wide; the smooth mirror image kept at 30 % beneath.
+
+**Panel** (vs `captures/round-64`, order flipped; packets without `device/`)
+
+| Critic | Round 65 (new) | Round 64 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 4.56 | 5.12 | −0.56 | 4.5 vs 5.5 |
+| b (new = Y) | 4.97 | 4.94 | +0.03 | 5.0 vs 4.5 |
+
+- **Gain −0.27**, spread 0.59: **rejected**; glints stay off.
+- **What both saw:** the right idea in the wrong form. Critic b: under the lantern "a broken column" is "more photographic" than round 64's "dim amber smear ... which reads as a light decal". But the glints are "round, all the same size and evenly spaced" ("a particle system"), a "regular lattice" under the lantern in shot 3, and they "spray in a wide fan ... over dark water and onto the rocks, like sparks". Critic a counted 2–20 times as many isolated bright points below the lantern and called them "a particle effect, or fireflies sitting on the water"; a light at water level seen from above "should reflect only in a short, compressed, broken streak directly below it" (ref02, ref11).
+- **What they ask for:** "horizontal, squiggly dashes that follow ripple crests and stay inside the light's reflection path", "joined to the lantern base", "a short, ripple-broken streak right under the box with a few elongated glints".
+- **Stop rule:** one slow round; one more attempt (round 66): streaks from a continuous, stretched high-frequency ripple field instead of cells, a narrower spread, and the coherent image kept stronger.
