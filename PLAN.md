@@ -357,3 +357,4 @@ The five items from FINAL_REPORT "What would raise the score next", done in orde
 - Round 61 (banks) +0.06, kept: on by default. One more bank round (63) allowed. Round 62 is wet v2 (`?wet2=1`) on round 61's base.
 - Round 62 (wet v2) +0.05, kept: on by default; M12.4 stops (rounds 60 and 62 under +0.3). Round 63 (banks v2, `?banks4=1`) on round 62's base; its first launch, before round 62 was scored, lacked wet v2 and was restarted.
 
+- Round 63 (banks v2) +0.08, kept: on by default (`banks4`). M12.5 stops (rounds 61 and 63 under +0.3), so all five M12 steps are done. Kept in M12: soft light v2 (57), puddles and pools (60), the new bank content (61, 63) and wet v2 (62). Not kept: paper v3 and v3b, soft light v1, rain v1 and v2; their switches stay in the code, off. No APK, as asked: the M12 changes are in source and the web captures only.

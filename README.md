@@ -2,7 +2,7 @@
 
 A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lantern down a stream at dusk; the ambition is that it looks like a photograph.
 
-> **Status: Milestone 11, shipped.** Every system of the plan (`PLAN.md` §4) is built and went through the blind critic loop (`CRITIC_LOG.md`, 53 rounds):
+> **Status: Milestone 12 done in source; the latest APK is still M11's.** Every system of the plan (`PLAN.md` §4) is built and went through the blind critic loop (`CRITIC_LOG.md`, 63 rounds):
 > - M1: gameplay, fold/unfold, Flex mode and the platform layer
 > - M2: the water
 > - M3: scanned rocks and textured banks
@@ -14,8 +14,9 @@ A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lan
 > - M9: the grade (a steep AgX curve with true neutral blacks, a deep amber pool, and water carrying the dusk sky)
 > - M10: sound, the final settings and the release build
 > - M11: a realism pass: a lower camera with a phone-like lens, the lantern half as large again with brushed characters (平和, 心) and folds, a glitter path in its reflection, a soft glow in the wet air, and bank plants that move in the wind
+> - M12: the five next steps from the M11 report. Kept: a softer lantern light with no hard edge, puddles and pools that mirror the sky, rain beads that catch the lantern, and new bank content (scanned grass clumps, weeds, nettle stands, moss cushions, drifts of fallen leaves). Rejected by the critics: a new lantern paper and denser rain on the water. No APK was built for M12, as asked.
 >
-> **The realism target was not met:** critics score it about 5.5 out of 10 against a target of 7.5 (about 4.5 at M10). `FINAL_REPORT.md` explains what was built, what still gives it away and what would raise it next.
+> **The realism target was not met:** critics score it about 5.6 out of 10 against a target of 7.5 (about 5.5 at M11, about 4.5 at M10). `FINAL_REPORT.md` explains what was built, what still gives it away and what would raise it next.
 
 ## Install
 
@@ -114,19 +115,18 @@ Clear `build/app` before a debug APK build. With Flutter 3.50 on Gradle 9.5, Gra
 
 ## Known weaknesses
 
-Blind critics still score every shot as CG: about 5.5 out of 10 on the final panel (cover screen about 5.8, inner about 5.3), against a target of 7.5. In the A/B test (run through round 47) they picked the real photo in every pair. In their order:
-- **The banks:** one grass model repeats over a flat, matte ground, with no moss cushions, litter or wet sheen (M6, M11). Placement variety did not fix it; it needs new plant models.
-- **The lantern** reads as a clean emissive box: an even glow, sharp edges, no hot core near the flame (M7, M11).
-- **The air:** no mist; the glow round the lantern reads as a bloom, not light in a wet medium (M11).
-- **The water:** sparse, identical rain rings without splash crowns, reflections too clean for a flowing stream (M2, M5).
-- **The lantern's light** ends in hard-edged pools on the banks (M4).
-- **The image is too clean** for a dusk phone photo.
+Blind critics still score every shot as CG: about 5.6 out of 10 on the M12 panels (cover screen about 5.8, inner about 5.4), against a target of 7.5. In the A/B test (run through round 47) they picked the real photo in every pair. In their order (M12 panels):
+- **The water** reads as a painted mirror: the lantern's reflection is a soft smudge rather than a broken column of glints, the rain rings are soft and identical, and there are no wakes behind rocks.
+- **The grass:** identical procedural clumps spaced evenly over a clover-like ground. The new moss, weeds and leaves (M12) raised the plants' own score, but the grass is still most of the bank.
+- **The lantern** reads as a clean emissive box with no halo in the damp air. Two new paper designs lost (M12).
+- **Wet stone:** the puddles helped, but rock tops still lack a sky sheen, a dark waterline and edge highlights.
+- **The image is too clean** for a dusk phone photo: no mist, sprite-like fireflies, no shadow noise.
 
-Tried and turned off, because the critics scored them lower: a wet film on banks, rocks and plants (`?wetcoat=1` in the web build), and drizzle lit by the lantern (`?rainlit=1`).
+Tried and turned off, because the critics scored them lower: a wet film on banks, rocks and plants (`?wetcoat=1` in the web build), drizzle lit by the lantern (`?rainlit=1`), the M12 lantern paper (`?paper3=1`, `?halation=1`) and denser rain on the water (`?rain2=1`).
 
 `FINAL_REPORT.md` estimates what each fix would gain and cost.
 
-**Not yet confirmed on the phone:** the sound, the round 51 banks (m11h and the final build), and the spin and grass fixes (m11i and the final build). Confirmed from your screenshots: the lantern's brush characters, the wind (m11b), the reflection under the lantern (m11f) and the clean paper (m11g). None of the M11 screenshots shows the old bank smear.
+**Not yet confirmed on the phone:** everything from M12 (no APK was built for it; its denser banks, 22,926 plants against 13,354, are the likeliest to cost frame time), the sound, the round 51 banks (m11h and the final build), and the spin and grass fixes (m11i and the final build). Confirmed from your screenshots: the lantern's brush characters, the wind (m11b), the reflection under the lantern (m11f) and the clean paper (m11g). None of the M11 screenshots shows the old bank smear.
 
 **Not measured,** as agreed: frame pacing over a 20-minute run, thermal stepping, 120 Hz behaviour, and tilt on each screen. Those need your playtest; the triple-tap perf overlay records them.
 

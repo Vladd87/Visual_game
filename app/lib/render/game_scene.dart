@@ -70,7 +70,7 @@ class GameScene {
   static final bool _banks3 = _tune('banks3', 1.0) > 0;
   // M12.5 v2 (`?banks4=1`): nettles in dense stands, merged moss lobes in
   // finer moss, leaves of mixed sizes in drifts.
-  static final bool _banks4 = _banks3 && _tune('banks4', 0.0) > 0;
+  static final bool _banks4 = _banks3 && _tune('banks4', 1.0) > 0; // on since round 63
   // M11: the plant materials with wind (plant.fmat), for the per-frame time.
   final List<PreprocessedMaterial> _plantMats = [];
   final List<Node> _plantNodes = [];

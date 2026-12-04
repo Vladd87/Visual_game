@@ -1999,3 +1999,20 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **M12.4 stops here** (rounds 60 and 62 both under +0.3).
 - **What both still ask for:** wet rock and moss "near-black and slick", with a grey-blue sky sheen on every upward face and small white edge highlights (ref04, ref01), in place of the broad milky sheen.
 - **Process note:** the container restarted during this capture. 8 of the 16 shots had been saved; the other 8 were captured again from the same build and merged, so `report.txt` has only those 8 lines.
+
+## Round 63: banks v2 (M12.5, second attempt)
+
+**What changed** (built on round 62, `?banks4=1`): nettles only in dense stands of 5–8 shorter stems, never alone; moss cushions as several merged, irregular lobes in a finer, yellow-green moss shade, brighter on top; fallen leaves of mixed sizes gathered in drifts.
+
+**Panel** (vs `captures/round-62`, order flipped; packets without `device/`)
+
+| Critic | Round 63 (new) | Round 62 | Difference | Plants, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.44 | 5.56 | −0.12 | 4.0 vs 4.5 |
+| b (new = Y) | 5.47 | 5.19 | +0.28 | 4.5 vs 4.0 |
+
+- **Gain +0.08**, spread 0.41: **kept** (gain > 0), on by default.
+- **Both critics saw the same one difference** (lighting, water, lantern, grass and exposure match to within 0.4/255) and disagreed on it. The new moss is smooth olive cushions with readable form; the old one was a blue-grey, high-contrast grain. Critic b: the new cushions are "rounded, olive-green, velvety mounds" where the old "reads as gravel or noisy lichen crust"; the moss lit by the lantern takes "a smooth warm gradient" in place of "orange-tinted speckle" (ref02, ref08). Critic a: the new moss is "felt, plush or clay", while the old grain is "less obviously game moss" at phone size, though its colour is wrong ("real moss stays green even in poor light", ref04). Neither commented on the nettle stands or the leaf drifts.
+- **M12.5 stops here** (rounds 61 and 63 both under +0.3). All five M12 steps are done.
+- **What both name as the biggest remaining plant giveaway:** the procedural grass, "identical, opaque, dark-bladed clumps scattered evenly over bare ground" on a clover-like ground texture, instead of a "dense, layered, mixed growth with dead material" (ref03, ref04). The moss both want is green with a fibrous, directional grain and fuzzy edges (ref08, ref10): the new shape and colour with the old grain.
+- **Top giveaways overall:** the water as "a smeared, painted mirror" with soft rain rings, no wakes and no glints in the lantern's reflection (critic b: +1.0 to +1.5 if fixed); the clean emissive lantern with no halo in damp air; the grass; rocks that look dry in the rain; an image too clean for a dusk phone shot.

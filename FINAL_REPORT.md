@@ -2,11 +2,13 @@
 
 LANTERN is a short Flutter game for Android built around one image: a paper lantern floating down a mossy stream at dusk, in light rain, seen from a fixed camera tilted down at it (45° since M11, with a phone-like lens). Fireflies keep its flame alive, collisions dim it, and a run lasts 3–5 minutes. The target device is the Galaxy Z Fold8 Ultra. The game handles fold and unfold, Flex mode, dynamic resolution, a 60 fps lock and thermal stepping.
 
-This report covers what was built, how close it got to looking like a photograph, and what is still missing. The detail behind every number is in `CRITIC_LOG.md` (53 critic rounds) and `PLAN.md` (every decision and why it was made). M11, the realism pass after the first release, has its own section below.
+This report covers what was built, how close it got to looking like a photograph, and what is still missing. The detail behind every number is in `CRITIC_LOG.md` (63 critic rounds) and `PLAN.md` (every decision and why it was made). M11, the realism pass after the first release, and M12, the five next steps it recommended, have their own sections below.
 
 ## The verdict
 
 **The realism target was not met.** The target was 7.5 out of 10 on every shot. After M11, blind critic panels score the final look at about **5.5** out of 10 (inner screen about 5.3, cover screen about 5.8), which their rubric places between "clearly CG but with photographic elements" (4) and "plausible at a glance, fails on inspection" (6). At the end of M10 the same kind of panel gave about 4.5, and about 4.2 at M11's stricter, phone-resolution capture settings. In the separate blind A/B test (run through round 47), critics picked the real photograph in **every pair of every round**.
+
+M12 worked through all five recommended improvements. Three of them were kept (soft light, wet features, new bank content), each with a small gain, and two were rejected (lantern paper, rain on the water). The absolute panel score is still **about 5.6** (5.45–5.78 across the last four panels, against 5.55 at round 53). The M12 changes exist in source and in the web captures only: as you asked, no APK was built, so none of them is on the phone yet.
 
 The game itself is complete:
 - gameplay, fold and Flex handling, the performance governor, settings, sound, and a signed release APK
@@ -28,6 +30,7 @@ Each round, two fresh critics compared the new build with the best so far, side 
 | M9 grade | 36–39 | +0.58 | stop rule |
 | M10 ship | – | sound, settings, release build | – |
 | M11 realism pass | 40–53 | absolute about 4.2 → 5.5 at the new capture settings | stop rule per system; see below |
+| M12 five next steps | 54–63 | +0.51 in paired gains; absolute still about 5.6 | stop rule per step; see below |
 
 Paired gains do not add up to an absolute score.
 - **The sum overstates:** the kept gains since round 6 add up to about +8, but the absolute panel score moved only from about 2.7 to about 4.5.
@@ -57,28 +60,50 @@ You asked for everything that might convince the critics, wind included, with th
 - **The banks and the wind:** the critics judge stills, so they cannot see the wind. On stills, both bank rounds tied with round 49 or lost slightly, so the bank work stopped by the rule. They ship anyway because you asked for them and confirmed the wind on the phone.
 - **Not done:** matched reference photos. Openverse's anonymous quota was spent and the Commons candidates did not fit, so the approved reference set is unchanged.
 
+## M12: the five next steps
+
+You asked for all five improvements from the list below ("What would raise the score next" at the end of M11). Each one went through the same blind paired panel against the best round so far. A change was kept only if it gained, and each step stopped after two rounds in a row under +0.3. New features sat behind URL switches, so a lost round cost nothing.
+
+| Step | Round | Change | Gain | Outcome |
+|---|---|---|---|---|
+| 1. Lantern paper | 54 | light falling off from the flame, cream core and amber rim, paper fibre, stick shadows, halation | −0.23 | off |
+| | 56 | v3b: near-white only low in the box, darker ink, halation kept | −0.38 | off; step stopped |
+| 2. Soft area light | 55 | weaker near the lantern, reaching 1.1 m, larger emitter | −0.09 | off |
+| | 57 | v2: steeper falloff (d⁻³) with a soft tail to 0.7 m, no hard edge | +0.02 | **kept**; step stopped |
+| 3. Rain on the water | 58 | rings 2.2× denser, two more layers, splash crowns, wakes behind rocks | −0.65 | off |
+| | 59 | v2: only the fine pocking denser and a little stronger | −0.05 | off; step stopped |
+| 4. Wet features | 60 | puddles in bank hollows mirroring the sky with soaked rims; pools on level stone tops | +0.30 | **kept** |
+| | 62 | rain beads near the lantern carrying its glint; rain rings in the puddles | +0.05 | **kept**; step stopped |
+| 5. Bank content | 61 | scanned grass clumps, broad-leaved weeds and nettles, moss cushions with relief, fallen leaves | +0.06 | **kept** |
+| | 63 | nettles only in dense stands, merged moss lobes in a moss green, leaves in drifts | +0.08 | **kept**; step stopped |
+
+- **What worked:** the wet features. Puddles were the first M12 change both critics preferred: "pooled water on ground is the strongest single 'it's raining' cue". The bank content helped the plants' own score (+0.5 in both rounds) but moved the whole frame only a little.
+- **What did not:** anything that added a visible layer over an existing surface. The paper's halation read as a bloom filter, the denser rings as stamped bubbles and the wakes as frosted glass. That is the same lesson M11 taught with the wet film and the drizzle.
+- **Why the absolute score barely moved:** each gain is small and measured against the previous round by a new pair of critics on their own calibration. The kept gains add up to +0.51 over round 53, but the four panels since put the build at 5.45–5.78, against 5.55 for round 53. That is within the critics' spread, so I would not claim more than "about 5.6".
+- **The phone cost (not measured, as agreed):** the new banks raise the plant count on the 40 m course from 13,354 (M11) to 22,926: 20,144 in round 61, plus 2,782 in round 63, mostly moss lobes and leaves. All are instanced, but this is the change most likely to cost frame time on the phone, and it is untested there. The puddles, beads and glints add shader work on the ground and rocks, but no draws or textures. If the phone struggles, `banks4` (round 63) is the first thing to turn off, then `banks3`.
+- **Not on the phone:** no APK was built for M12, as you asked. Every M12 result here comes from the web build captures in `captures/round-54` to `round-63`.
+
 ## What still gives it away
 
-These are ranked by how often the M11 critics named them (rounds 48–53):
+These are ranked by how often the M12 critics named them (rounds 57–63):
 
-1. **The banks.** One grass model repeats over a flat, matte ground, with no moss cushions, leaf litter or wet sheen. Varying height, lean and clustering (round 51) did not break that impression: it needs new plant models and ground, not placement.
-2. **The lantern** reads as a clean emissive box: even glow, sharp edges, characters like a decal. Critics want a hot core near the flame, paper texture or ribs, and halation in the wet air.
-3. **The air.** No mist or haze; the glow round the lantern reads as a smooth bloom, not light scattered in a medium.
-4. **The water.** Sparse, identical rain rings with no splash crowns; reflections too clean for flowing water; no wakes behind rocks.
-5. **The light.** The lantern's light ends in hard-edged pools on the banks, lighting grass a metre away too brightly for a candle.
-6. **The image is too clean:** no sensor noise or lens character for a dusk phone photo.
+1. **The water** reads as "a smeared, painted mirror". The lantern's reflection is a soft orange smudge where photos show a broken column of sharp glints on the ripples (ref01, ref02). The rain rings are soft and identical, and there are no wakes behind rocks. Critics put the gain from fixing this at +1.0 to +1.5, the largest single item.
+2. **The grass:** identical, opaque, dark-bladed procedural clumps spaced evenly over a clover-like ground texture. Critics want "dense, layered, mixed growth with dead material" (ref03, ref04). The new moss, weeds and leaves did not change that impression, because the grass is still most of the bank.
+3. **The lantern** is a clean emissive box with even glow, crisp edges and no halo in the damp air. Both paper rounds lost, so a better lantern needs a different approach, not more of the same.
+4. **The rocks and banks look dry in the rain.** The puddles helped, but stone tops still lack the grey sky sheen, the darker waterline and the small white edge highlights of wet stone (ref01, ref04).
+5. **The image is too clean:** sharp throughout, no mist, the fireflies read as sprites, and the shadows have none of a dusk phone shot's noise.
 
 ## What would raise the score next
 
 My estimates, ranked by expected gain per unit of work:
 
-1. **New bank content** (about +0.5–1 on the inner screen): several distinct grass and sedge models, moss cushions with relief, leaf litter, a continuous ground instead of a tiled one.
-2. **The lantern's paper** (about +0.5): a candle hot spot low in the box with a gradient up, visible paper fibre and a frame or ribs, softer edges, and halation.
-3. **Rain carried by the water** (about +0.5): dense overlapping rings with splash crowns, rain-roughened reflections, wakes behind rocks.
-4. **A soft area light for the lantern** (about +0.5) in place of the point light, removing the hard-edged pools.
-5. **Visible wet features** (about +0.3–0.5): small puddles and stone tops that mirror the sky, not a film.
+1. **The lantern's reflection as glints** (about +0.5–1): break the reflected column into many small, sharp highlights on the ripples, brightest near the lantern and stretched toward the camera. This changes the water's reflection model, which none of the five M12 steps touched. Every M12 critic named it.
+2. **A continuous grass mat** (about +0.5 on the inner screen): replace the evenly spaced procedural clumps with dense, mixed, overlapping growth with dead blades and thatch, so no bare ground shows between them.
+3. **Wet stone** (about +0.3–0.5): a sky sheen on every upward face of rocks and banks, a dark waterline, and white edge highlights, in place of the broad milky sheen.
+4. **Moss grain** (about +0.25): keep round 63's moss shape and green, and add a fine, fibrous, directional grain with fuzzy edges (ref08).
+5. **Mist in the air** (about +0.25–0.5): thin, uneven haze lit by the lantern, which neither M11 nor M12 managed without it reading as a filter.
 
-Each is a content job of 1–3 days plus critic rounds. Critics who listed all of these still expected a ceiling of about 6.5–7, short of 7.5.
+Critics' own ceiling estimates stay at about 6.5–7, still short of 7.5. Before any of these, the M12 build needs a phone check for frame time with the denser banks.
 
 ## Running on the phone
 
@@ -105,6 +130,7 @@ I could not run the phone myself, so everything there depended on your screensho
 - that turning depth of field off removes the bank smear (m10b and the final build); none of your M11 screenshots shows the smear
 - the round 51 banks (in m11h and the final build)
 - the lantern's spin off the banks and the grass giving way to it (m11i and the final build, from your report after M11)
+- everything from M12 (rounds 54–63): no APK was built for it, as you asked
 
 **Not measured at all, as you asked:**
 - frame pacing over a 20-minute run
@@ -124,4 +150,4 @@ Reference photos are used only as the critics' bar, with sources in `references/
 
 ## Builds
 
-Every milestone build is in `releases/`, with checksums in `SHA256SUMS`. The M11 test builds are m11a–m11i. From m7.2 on, each build installs as its own app ("Lantern m8", "Lantern m9" and so on), so builds can be compared side by side. The final release installs as plain **"Lantern"** and opens straight into the game, without the bring-up test menu. It is signed with the debug keystore, as planned. A store release needs a real signing key.
+Every milestone build is in `releases/`, with checksums in `SHA256SUMS`. The M11 test builds are m11a–m11i. From m7.2 on, each build installs as its own app ("Lantern m8", "Lantern m9" and so on), so builds can be compared side by side. M12 has no build: its changes are in source only, as you asked. The next APK built from this branch will include them. The final release installs as plain **"Lantern"** and opens straight into the game, without the bring-up test menu. It is signed with the debug keystore, as planned. A store release needs a real signing key.
