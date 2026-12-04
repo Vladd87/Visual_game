@@ -671,7 +671,7 @@ class GameScene {
   /// 0.65 m). Matching at 22 cm (strength 0.218) barely changed the bank
   /// band 0.3 m out in the preview. v1 is
   /// `&lrange=1.1&lint=0.55&lexp=2`.
-  static final bool _softLight = _tune('softlight', 0.0) > 0;
+  static final bool _softLight = _tune('softlight', 1.0) > 0; // on since round 57
 
   /// Browser tuning only: a query parameter overrides a look constant, so
   /// variants can be captured from one web build. Android has no query.

@@ -1902,3 +1902,20 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Why:** both critics named the halation first: "a soft orange-pink haze ... a bloom filter laid over the image", lifting the blacks over the dark water. Real paper lanterns in their photos (ref10, ref02) keep a crisp outline with the dark right up to the edge. Both found the whiter paper flatter, with the ink "washed out by the glow"; critic b preferred round 53's deeper amber with its visible light-to-dark variation. Both said the warmth leaked over the whole frame.
 - **M12.1 stops here** (two rounds in a row under +0.3): the paper stays as in round 53. Paper v3 and the halation remain switchable (`?paper3=1`, `?halation=1`) but off.
 - **For the light (M12.2):** critic b put the candle's reach second among the giveaways: "a strong, hard-edged warm pool onto banks a metre away ... a real candle would do the opposite: a bright streak on the water and almost nothing on the far bank." Critic a: "the golden patch on the right bank stops at a fairly defined edge instead of fading out."
+
+## Round 57: soft light v2 (M12.2, second attempt)
+
+**What changed** (built on round 53, `?softlight=1&lint=0.15`): the lantern's light falls off as d^-3 (the engine's falloff exponent) under a 0.75 m window instead of d^-2 under 0.65 m. It is matched to the old light 15 cm from the lantern, half as strong at 30 cm, a third at 40 cm, and fades out by 0.7 m with no edge. The emitter is 7.5 cm with wider penumbrae, as in v1.
+
+**Panel** (vs `captures/round-53`, order flipped; packets without `device/`)
+
+| Critic | Round 57 (new) | Round 53 | Difference | Lighting and atmosphere, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.00 | 5.41 | −0.41 | 4.5 vs 5 |
+| b (new = Y) | 5.81 | 5.38 | +0.44 | 5.5 vs 5 |
+
+- **Gain +0.02**, spread 0.84: **kept** (gain > 0), but it is a tie in all but name.
+- **Where they agree on the facts:** the new light leaves weaker, less saturated pools on the banks, and the reflection under the lantern is a softer smear where round 53 broke it into bright glints.
+- **Where they split on taste:** critic b took the dimmer pools ("Y still has these pools ... but they are dimmer and less saturated, so they are less obvious") and the calmer water. Critic a took round 53's warm grass edges ("X leaves the banks almost unlit, which looks more like light added on top of the image") and its glints.
+- **M12.2 stops here** (rounds 55 and 57 both under +0.3). Soft light v2 is the default from now on.
+- **Still named by both:** no halo or scattering in the wet air, an unclipped lantern, the banks, and weak rain on the water (next: round 58).
