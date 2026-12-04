@@ -338,7 +338,10 @@ fragment {
     highp vec2 b = q * vec2(21.0, 76.0) + vec2(-t * 0.07, t * 0.16) + 0.41;
     vec2 g = ((SampleSlope(a) - SampleSlope(a * 0.71 + 0.53)) * 0.62 +
               (SampleSlope(b) - SampleSlope(b * 0.71 + 0.29)) * 0.38) * material_params.glint_sigma;
-    vec2 sl = meanSlope + across * g.x + vh * g.y;
+    // v5b (preview: a solid mirrored box): the tilt along the view breaks
+    // the column into bands and stretches it toward the camera; the tilt
+    // across it only widens it, so that one is kept small.
+    vec2 sl = meanSlope + across * (g.x * 0.45) + vh * (g.y * 2.2);
     vec3 nf = normalize(vec3(-sl.x, 1.0, -sl.y));
     vec3 lm = LanternMirror(wp, reflect(-v, nf)).rgb;
     float ff = 0.025 + 0.975 * pow(1.0 - clamp(dot(nf, v), 0.0, 1.0), 5.0);
