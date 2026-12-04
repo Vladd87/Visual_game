@@ -334,8 +334,11 @@ fragment {
     vec2 across = vec2(-vh.y, vh.x);
     highp vec2 q = vec2(dot(p, across), dot(p, vh));
     // Differences of two samples (m11d: phone-safe, no constant tilt).
-    highp vec2 a = q * vec2(13.0, 47.0) + vec2(t * 0.05, -t * 0.12);
-    highp vec2 b = q * vec2(21.0, 76.0) + vec2(-t * 0.07, t * 0.16) + 0.41;
+    // v5c (preview: still solid): 47-76 per metre sampled the texture
+    // below its mip detail, which averaged the tilt away; the glitter
+    // path's 9-17 do read.
+    highp vec2 a = q * vec2(3.6, 11.0) + vec2(t * 0.05, -t * 0.12);
+    highp vec2 b = q * vec2(6.2, 19.0) + vec2(-t * 0.07, t * 0.16) + 0.41;
     vec2 g = ((SampleSlope(a) - SampleSlope(a * 0.71 + 0.53)) * 0.62 +
               (SampleSlope(b) - SampleSlope(b * 0.71 + 0.29)) * 0.38) * material_params.glint_sigma;
     // v5b (preview: a solid mirrored box): the tilt along the view breaks
