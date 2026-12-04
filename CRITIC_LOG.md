@@ -1950,3 +1950,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Why:** both found the builds nearly identical (mean colour within 0.2 levels). Critic b scored them equal. Critic a saw the denser pocking break the bright upstream reflection into "small dark pits and stipples that look like a noise texture" and preferred round 57's "fewer, larger, clearer concentric ring arcs". Fine pocking alone does not read at phone resolution.
 - **M12.3 stops here** (rounds 58 and 59 both under +0.3); the rain stays as in round 57 (`?rain2=1` keeps v2 for tests).
 - **What both critics now name first for the water:** the lantern makes "a soft, dim blob" on the water instead of "a broken column of sharp, near-clipped orange glints" (ref01), and the sky reflection has no sharp glints. That is the reflection model, not the rain, and it is outside the five M12 steps.
+
+## Round 60: puddles and pools on level stone (M12.4)
+
+**What changed** (built on round 57, `?puddles=1`): still puddles in level hollows of the banks that mirror the sky, each with a darker soaked rim, and small pools on level stone tops; a sky sheen on the wet far banks.
+
+**Panel** (vs `captures/round-57`, order flipped; packets without `device/`)
+
+| Critic | Round 60 (new) | Round 57 | Difference | Wetness, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.75 | 5.56 | +0.19 | 5 vs 3.5 |
+| b (new = Y) | 5.81 | 5.41 | +0.41 | 5 vs 3.5 |
+
+- **Gain +0.30** (+0.297 unrounded), spread 0.22: **kept**. This is the first M12 change both critics preferred. Puddles are on by default from now on.
+- **Why:** both critics: "the far banks reflect the sky"; "pooled water on ground is the strongest single 'it's raining' cue"; darker soaked banks where round 57's "look like dry turf beside a stream that is being rained on".
+- **What they still see:** the sheen comes in "broad blobs with clean edges", sometimes "like frost or plastic film"; the puddles are "flat pale cut-outs" without rain rings that reflect none of the plants over them. And both name the same missing thing: "no small, sharp highlights or droplets on blades, leaves and stone edges", and "nothing wet catches the lantern's light".
+- **Stop rule:** +0.297 is under +0.3, so this is one slow round; M12.4 gets one more attempt (round 62, after the banks in round 61).

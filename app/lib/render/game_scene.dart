@@ -619,9 +619,9 @@ class GameScene {
       m.parameters.setFloat('wet_coat', _wetCoat);
     }
     // M12.4: puddles on the banks and pools on stone tops (`?puddles=1`).
-    _groundMat!.parameters.setFloat('puddles', _tune('puddles', 0.0));
+    _groundMat!.parameters.setFloat('puddles', _tune('puddles', 1.0));
     for (final m in _rockMats) {
-      m.parameters.setFloat('pools', _tune('puddles', 0.0));
+      m.parameters.setFloat('pools', _tune('puddles', 1.0));
     }
     _groundMat!.parameters.setFloat('moss_bias', _tune('mossbias', 0.1));
     // M11: soft tray shade on the bed under the lantern.
