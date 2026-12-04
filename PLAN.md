@@ -354,4 +354,5 @@ The five items from FINAL_REPORT "What would raise the score next", done in orde
 - Round 59 (rain v2) −0.05, rejected: M12.3 stops (rounds 58 and 59 under +0.3); `rain2` stays off. Critics now point at the lantern's reflection (a soft blob where photos show a broken column of glints), which belongs to the water's reflection model and is outside the five steps; noted for the report.
 - Round 60 (wet features, M12.4): `?puddles=1` on round 57's base (soft light on, rain2 off).
 - Round 60 (puddles) +0.30 (+0.297), kept: on by default. One more wet round allowed by the stop rule. The banks go first (round 61, `?banks3=1` on round 60's base) as the largest expected gain, then wet v2 (round 62): small sharp glints on stone edges and leaves that catch the lantern, rain rings in the puddles.
+- Round 61 (banks) +0.06, kept: on by default. One more bank round (63) allowed. Round 62 is wet v2 (`?wet2=1`) on round 61's base.
 

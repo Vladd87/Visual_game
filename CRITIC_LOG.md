@@ -1966,3 +1966,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Why:** both critics: "the far banks reflect the sky"; "pooled water on ground is the strongest single 'it's raining' cue"; darker soaked banks where round 57's "look like dry turf beside a stream that is being rained on".
 - **What they still see:** the sheen comes in "broad blobs with clean edges", sometimes "like frost or plastic film"; the puddles are "flat pale cut-outs" without rain rings that reflect none of the plants over them. And both name the same missing thing: "no small, sharp highlights or droplets on blades, leaves and stone edges", and "nothing wet catches the lantern's light".
 - **Stop rule:** +0.297 is under +0.3, so this is one slow round; M12.4 gets one more attempt (round 62, after the banks in round 61).
+
+## Round 61: new bank content (M12.5)
+
+**What changed** (built on round 60, `?banks3=1`): scanned Poly Haven grass clumps (two sets) replace a share of the procedural tufts in patches; broad-leaved weeds and nettles near the water; moss cushions with relief, shaded like the stones' moss caps; fallen leaves on the ground.
+
+**Panel** (vs `captures/round-60`, order flipped; packets without `device/`)
+
+| Critic | Round 61 (new) | Round 60 | Difference | Plants, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.50 | 5.50 | +0.00 | 4.5 vs 4.0 |
+| b (new = Y) | 5.91 | 5.78 | +0.12 | 5.0 vs 4.5 |
+
+- **Gain +0.06**, spread 0.12: **kept**. Both critics scored the plants higher (+0.5 each). The new banks are on by default from now on.
+- **What they liked:** raised moss mounds that "break up the flat, even bank"; dead leaves and dry seed heads ("the lit seed heads beside the lantern in shot 7 are the best plant detail in either build"); a mix of broad-leaved weeds and thin dry stems in place of one species.
+- **What cost it:** both singled out "tall stalks with dark paddle-shaped heads" (the nettles): "thin, single stems with one flat, twisted leaf card on top", "cut-out flags" standing alone against the bright water beside the lantern, about −0.5 on four covers. In shot 5 the moss cushions became "flat round pads, like stepping stones or stamps", in the bank's own clover texture rather than fine bright moss. The fallen leaves are all one size and evenly spread.
+- **Stop rule:** one slow round; M12.5 gets one more attempt (round 63): no lone nettles (only in dense groups, shorter), irregular moss cushions in the moss colour, leaves of mixed size in drifts.

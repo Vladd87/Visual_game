@@ -67,7 +67,7 @@ class GameScene {
   // M12.5 banks v3 (`?banks3=1`): materials by plants.bin source index.
   final Map<int, Material> _bankMats = {};
   Material? _mossMat, _litterMat;
-  static final bool _banks3 = _tune('banks3', 0.0) > 0;
+  static final bool _banks3 = _tune('banks3', 1.0) > 0;
   // M11: the plant materials with wind (plant.fmat), for the per-frame time.
   final List<PreprocessedMaterial> _plantMats = [];
   final List<Node> _plantNodes = [];
