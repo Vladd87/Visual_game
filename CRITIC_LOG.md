@@ -1934,3 +1934,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Gain −0.65**, spread 0.45: **rejected**.
 - **Why:** both read the dense, same-sized rings as a stamped graphic: "a polka-dot grid", "bokeh or soap bubbles", "a stamped sprite layer". Round the lantern the lit crowns became "glowing orange disc dots ... particles lying on the water". The wake ripples turned the sky reflection into "frosted, speckled ... ground glass or wet concrete". Both described the same target: light rain seen from this distance is "a fine, even stipple" that softens the reflection, where "you cannot pick out individual rings". Critic a preferred round 57's "glassy" water with its coherent reflections.
 - **Next (round 59, rain v2):** none of v1's additions. Only the existing fine pocking layers (1–4 cm cells) get denser (×1.8) and a little stronger (×1.35), and their glints are scaled down by the density so the number of lit dots stays the same.
+
+## Round 59: rain v2, fine pocking (M12.3, second attempt)
+
+**What changed** (built on round 57, `?rain2=1` on the new shader): only the fine pocking layers (1–4 cm cells) are denser (×1.8) and a little stronger (×1.35); their glints are scaled by 1/density, so no more lit dots. Round 58's extra ring layers, crown rings and wakes are gone.
+
+**Panel** (vs `captures/round-57`, order flipped; packets without `device/`)
+
+| Critic | Round 59 (new) | Round 57 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.31 | 5.41 | −0.09 | 5.0 vs 5.3 |
+| b (new = Y) | 5.81 | 5.81 | +0.00 | 5.5 vs 5.5 |
+
+- **Gain −0.05**, spread 0.09: **rejected**.
+- **Why:** both found the builds nearly identical (mean colour within 0.2 levels). Critic b scored them equal. Critic a saw the denser pocking break the bright upstream reflection into "small dark pits and stipples that look like a noise texture" and preferred round 57's "fewer, larger, clearer concentric ring arcs". Fine pocking alone does not read at phone resolution.
+- **M12.3 stops here** (rounds 58 and 59 both under +0.3); the rain stays as in round 57 (`?rain2=1` keeps v2 for tests).
+- **What both critics now name first for the water:** the lantern makes "a soft, dim blob" on the water instead of "a broken column of sharp, near-clipped orange glints" (ref01), and the sky reflection has no sharp glints. That is the reflection model, not the rain, and it is outside the five M12 steps.
