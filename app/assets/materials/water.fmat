@@ -81,6 +81,15 @@ material {
     { type: float, name: canopy_scale, default: 1.0 },
     // M5: rain on the surface (0 = none). Scales ring slopes and splashes.
     { type: float, name: rain, default: 0.0 },
+    // M14: the lantern disturbs the water. lw_motion: its velocity through
+    // the water (x, z, m/s; the current carries the rest) and the height of
+    // the rings its bobbing sheds (z, m); w = 1 on. lw_speed: ring height
+    // per m/s of that velocity. lw_bow: the bow swell's height per m/s.
+    // lw_meniscus: how high the water climbs the wet tray (m).
+    { type: vec4, name: lw_motion, default: [0.0, 0.0, 0.0, 0.0] },
+    { type: float, name: lw_speed, default: 0.0012 },
+    { type: float, name: lw_bow, default: 0.006 },
+    { type: float, name: lw_meniscus, default: 0.0015 },
   ],
 }
 
@@ -222,6 +231,66 @@ fragment {
   // cells) that overlap irregularly, and two fine layers (3-4 cm cells) of
   // tiny impacts that pock the whole surface the way light rain does from a
   // distance (ref01).
+  // M14: the water the lantern disturbs (user: "when the lantern moves it
+  // looks like hovering above the water, no ripples from the movement").
+  // Returns true slope dh/dx, dh/dz.
+  // - Rings: a floating body sheds capillary rings as it bobs and as it
+  //   pushes through the water. Each ring is born at the tray, spreads at
+  //   ~17 cm/s and rides the current; a ring born a seconds ago is centred
+  //   where the lantern was then relative to the water, -rel * a (constant
+  //   motion assumed, so no history is stored and captures see the same).
+  //   Moving faster than the rings spread, their envelope is a V (the wake).
+  // - Bow and stern: a swell ahead of it and a dip behind, as it moves.
+  // - Meniscus: the water climbs the wet wood a millimetre or two, a thin
+  //   bright-and-dark line round the tray.
+  vec2 LanternWaves(highp vec2 p, highp float t) {
+    vec4 m = material_params.lw_motion;
+    if (m.w <= 0.0) return vec2(0.0);
+    highp vec2 dh = p - material_params.lantern_pos.xz;
+    if (dot(dh, dh) > 0.36) return vec2(0.0);
+    vec2 d0 = vec2(dh);
+    vec2 rv = m.xy;
+    float s = length(rv);
+    vec2 acc = vec2(0.0);
+    // The tray: signed distance to its rotated square and the outward normal.
+    float cy = cos(material_params.lantern_yaw), sy = sin(material_params.lantern_yaw);
+    vec2 o = vec2(cy * d0.x - sy * d0.y, sy * d0.x + cy * d0.y);
+    vec2 q = abs(o) - vec2(0.0505);
+    float de = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0);
+    vec2 gl = (q.x > 0.0 || q.y > 0.0) ? normalize(max(q, vec2(0.0))) * sign(o)
+                                     : (q.x > q.y ? vec2(sign(o.x), 0.0) : vec2(0.0, sign(o.y)));
+    vec2 gw = vec2(cy * gl.x + sy * gl.y, -sy * gl.x + cy * gl.y);
+    if (de > 0.0) {
+      acc -= gw * (material_params.lw_meniscus / 0.0025) * exp(-de / 0.0025);
+      if (s > 0.004) {
+        float L = 0.018 + 0.05 * s;
+        float H = material_params.lw_bow * min(s, 0.4);
+        acc -= gw * (H * dot(gw, rv / s) / L) * exp(-de / L);
+      }
+    }
+    // Rings, 8 alive at a time, one born every 0.16 s.
+    const float period = 0.16;
+    float ph = float(fract(t / period));
+    float tb = float(mod(t, 6.2831853 / 2.1 * 50.0));
+    float spd = material_params.lw_speed * min(s, 0.4);
+    for (int i = 0; i < 8; i++) {
+      float a = (float(i) + ph) * period;
+      vec2 d = d0 + rv * a;
+      float dist = length(d);
+      float x = dist - (0.052 + 0.17 * a);
+      float w = 0.008 + 0.022 * a;
+      if (abs(x) > 2.5 * w) continue;
+      float env = exp(-x * x / (w * w));
+      float k = 6.2831853 / (0.012 + 0.008 * a);
+      // Bobbing sheds strongest rings on each plunge.
+      float bobA = m.z * (0.35 + 0.65 * abs(sin(2.1 * (tb - a))));
+      float life = smoothstep(0.0, 0.04, a) * (1.0 - smoothstep(0.85, 1.25, a));
+      float A = (bobA + spd) * exp(-1.6 * a) * sqrt(0.06 / max(dist, 0.06)) * life;
+      acc += d / max(dist, 1e-4) * (-A * k * env * sin(k * x + 1.2));
+    }
+    return acc;
+  }
+
   vec3 RainRings(highp vec2 p, highp float t, float amount) {
     vec3 acc = vec3(0.0);
     for (int L = 0; L < 4; L++) {
@@ -409,6 +478,7 @@ fragment {
     gFineAmp = mix(1.0, 1.35, rain2);
     vec3 rain = RainRings(p, t, material_params.rain);
     fine += rain.xy / 0.42;
+    fine += LanternWaves(p, t) / 0.42;
     slope = broad + fine;
     vec3 n = normalize(vec3(-slope.x * 0.42, 1.0, -slope.y * 0.42));
     // The sky and leaf reflection: broad waves only wobble it gently, fine

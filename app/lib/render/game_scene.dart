@@ -523,6 +523,10 @@ class GameScene {
     _waterMat!.parameters.setFloat('glints', _tune('glints', 1.0) > 0 ? _tune('gbright', 1.5) : 0.0);
     _waterMat!.parameters.setFloat('glint_sigma', _tune('gsig2', 0.26));
     _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.25));
+    // M14: the lantern's rings, bow swell and meniscus (water.fmat LanternWaves).
+    _waterMat!.parameters.setFloat('lw_speed', _tune('lwspeed', 0.0012));
+    _waterMat!.parameters.setFloat('lw_bow', _tune('lwbow', 0.006));
+    _waterMat!.parameters.setFloat('lw_meniscus', _tune('lwmen', 0.0015));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
     // M12.3: rain carried by the water (`?rain2=1`).
     _waterMat!.parameters.setFloat('rain2', _tune('rain2', 0.0));
@@ -688,6 +692,8 @@ class GameScene {
   /// band 0.3 m out in the preview. v1 is
   /// `&lrange=1.1&lint=0.55&lexp=2`.
   static final double _pushMode = _tune('pmode', 2.0);
+  // M14: the lantern disturbs the water and floats in it (`?lwake=0`: round 66).
+  static final bool _lwOn = _tune('lwake', 0.0) > 0;
   static final bool _softLight = _tune('softlight', 1.0) > 0; // on since round 57
 
   /// Browser tuning only: a query parameter overrides a look constant, so
@@ -979,7 +985,10 @@ class GameScene {
     final t = w.time;
 
     // Lantern: bob and sway on the water, yaw from the sim.
-    final bob = 0.004 * math.sin(realTime * 2.1) + 0.002 * math.sin(realTime * 3.7 + 1);
+    // M14: it floats *in* the water: the tray rides `draft` deep (it sat
+    // at the surface, so each bob lifted it clear and it seemed to hover).
+    final draft = _lwOn ? _tune('draft', 0.008) : 0.0;
+    final bob = (0.004 * math.sin(realTime * 2.1) + 0.002 * math.sin(realTime * 3.7 + 1)) * (_lwOn ? 0.7 : 1.0) - draft;
     // M11: plus a small standing lean: a paper lantern rides a little
     // askew on its tray, never dead upright (round 43 critics). `?lean=0`
     // holds it level.
@@ -1060,6 +1069,14 @@ class GameScene {
       // M11: the bigger emitter softens the near field (source radius x1.5).
       m.parameters.setFloat('lantern_soft', _tune('lsoft', 0.0055 * LanternModel.scale * LanternModel.scale));
       m.parameters.setFloat('lantern_yaw', pose.angle);
+    }
+    // M14: what the lantern does to the water (water.fmat LanternWaves): its
+    // velocity through the water (sim y is world -z) and its bobbing.
+    if (_waterMat != null) {
+      final u = w.flow.velocityAt(w.lantern.pos, t);
+      final rel = w.lantern.vel - u;
+      _waterMat!.parameters.setVec4('lw_motion',
+          vm.Vector4(rel.x, -rel.y, _tune('lwbob', 0.00025), _lwOn ? 1.0 : 0.0));
     }
 
     // Fireflies: hover, blink; collected ones spiral up into the lantern and
