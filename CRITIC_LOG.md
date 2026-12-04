@@ -2016,3 +2016,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **M12.5 stops here** (rounds 61 and 63 both under +0.3). All five M12 steps are done.
 - **What both name as the biggest remaining plant giveaway:** the procedural grass, "identical, opaque, dark-bladed clumps scattered evenly over bare ground" on a clover-like ground texture, instead of a "dense, layered, mixed growth with dead material" (ref03, ref04). The moss both want is green with a fibrous, directional grain and fuzzy edges (ref08, ref10): the new shape and colour with the old grain.
 - **Top giveaways overall:** the water as "a smeared, painted mirror" with soft rain rings, no wakes and no glints in the lantern's reflection (critic b: +1.0 to +1.5 if fixed); the clean emissive lantern with no halo in damp air; the grass; rocks that look dry in the rain; an image too clean for a dusk phone shot.
+
+## Round 64: M13 phone fixes
+
+**What changed** (on round 63; all from the user's phone screenshots of the M12 release): the lantern parts the plants with a smooth per-tuft push (no torn grass cards); nettles, sorrel and rosettes simplified (about 4.9 M fewer triangles over the course); bead glints that dim with distance from the lantern (d^-3), fewer and larger beads, on stones only along the rims; puddles near the lantern mirror the lantern itself in place of the engine's broad pale highlight.
+
+**Panel** (vs `captures/round-63`, order flipped; packets without `device/`)
+
+| Critic | Round 64 (new) | Round 63 | Difference | Wetness, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.38 | 5.47 | −0.09 | 4.0 vs 4.5 |
+| b (new = Y) | 5.38 | 5.38 | +0.00 | 3.5 vs 3.5 |
+
+- **Gain −0.05**, spread 0.09: a tie within the critics' noise. **Kept** as phone fixes the user asked for (decision in PLAN.md).
+- **The simplified plants are invisible:** critic b found the builds identical outside the water ("after blurring out fine detail, the difference is about 0.2 out of 255"), and critic a saw no plant difference either.
+- **What cost the 0.05:** critic a counted 1.5–2 times as many pinpoint glints on dark ground in round 63 ("the right kind of cue ... but sparse, evenly scattered and barely above noise, so they help only a little"). That is the far glints this round dims on purpose: on the phone they read as orange dust round the lantern.
+- **What both still name first:** the lantern's reflection, "a dim brown-orange smear" with "no bright reflection column ... broken by ripples" (ref01, ref02); stones and banks that look dry.
