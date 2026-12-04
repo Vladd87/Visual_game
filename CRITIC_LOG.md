@@ -2048,3 +2048,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **What both saw:** the right idea in the wrong form. Critic b: under the lantern "a broken column" is "more photographic" than round 64's "dim amber smear ... which reads as a light decal". But the glints are "round, all the same size and evenly spaced" ("a particle system"), a "regular lattice" under the lantern in shot 3, and they "spray in a wide fan ... over dark water and onto the rocks, like sparks". Critic a counted 2–20 times as many isolated bright points below the lantern and called them "a particle effect, or fireflies sitting on the water"; a light at water level seen from above "should reflect only in a short, compressed, broken streak directly below it" (ref02, ref11).
 - **What they ask for:** "horizontal, squiggly dashes that follow ripple crests and stay inside the light's reflection path", "joined to the lantern base", "a short, ripple-broken streak right under the box with a few elongated glints".
 - **Stop rule:** one slow round; one more attempt (round 66): streaks from a continuous, stretched high-frequency ripple field instead of cells, a narrower spread, and the coherent image kept stronger.
+
+## Round 66: the reflection broken by ripples (M13.4, second attempt)
+
+**What changed** (on round 64, `?glints=1`, v5c): no cells. A continuous ripple field, stretched across the view (3.6 × 11 and 6.2 × 19 per metre, drifting), tilts each point of the water, four times more along the view than across it. The lantern's box is mirrored wherever the tilted ray meets it, so the column breaks into horizontal bands with wavy edges and trails fragments toward the camera, while staying the lantern's width. The smooth image is kept at 25 % beneath it.
+
+**Panel** (vs `captures/round-64`, order flipped; packets without `device/`)
+
+| Critic | Round 66 (new) | Round 64 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.53 | 5.53 | +0.00 | 5 vs 5 |
+| b (new = Y) | 5.45 | 5.30 | +0.16 | 5.75 vs 5.5 |
+
+- **Gain +0.08**, spread 0.16: **kept**; the glints are on by default (`?glints=0`: round 64).
+- **What they saw:** critic b found the one consistent difference in all 16 pairs: round 64's "dim, murky blob ... darker than the water beside it" against round 66's "brighter warm column the width of the lantern, running straight down from its base", "closer to [ref11], but still too soft and too short". Critic a measured the builds as the same within noise and gave a marginal tiebreak to round 64's slightly warmer patch under the lantern.
+- **What both still want from the water:** flow (current lines, wakes behind rocks), denser rain dimpling instead of stamped rings, crisp crest highlights, and a longer reflection with glints running toward the camera (ref02, ref11).
+- **Stop rule:** rounds 65 (−0.27) and 66 (+0.08) are both under +0.3, so M13.4 stops. M13 is done.

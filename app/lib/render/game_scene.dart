@@ -519,8 +519,8 @@ class GameScene {
     // fragments are the brightest points on the water (ref02).
     _waterMat!.parameters.setFloat('glitter', _tune('glitter', 1.3));
     _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.55));
-    // M13: the lantern's reflection as discrete glints (`?glints=1`).
-    _waterMat!.parameters.setFloat('glints', _tune('glints', 0.0) > 0 ? _tune('gbright', 1.5) : 0.0);
+    // M13: the lantern's reflection broken by ripples (on since round 66; `?glints=0`: round 64).
+    _waterMat!.parameters.setFloat('glints', _tune('glints', 1.0) > 0 ? _tune('gbright', 1.5) : 0.0);
     _waterMat!.parameters.setFloat('glint_sigma', _tune('gsig2', 0.26));
     _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.25));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
