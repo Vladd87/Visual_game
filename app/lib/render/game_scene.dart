@@ -666,8 +666,10 @@ class GameScene {
   /// v2 (after round 55, v1: 0.55 strength, 1.1 m reach, d^-2): the
   /// critics split on v1's reach, and round 56's both said the candle
   /// should barely touch the far bank. v2 keeps d^-3 under a 0.75 m window,
-  /// matched to the old light at 22 cm: 0.76x at 30 cm, 0.67x at 50 cm,
-  /// a soft tail to 0.7 m (old: cut off at 0.65 m). v1 is
+  /// matched to the old light at 15 cm (the hot spot beside the lantern):
+  /// 0.52x at 30 cm, 0.43x at 40 cm, a soft tail to 0.7 m (old: cut off at
+  /// 0.65 m). Matching at 22 cm (strength 0.218) barely changed the bank
+  /// band 0.3 m out in the preview. v1 is
   /// `&lrange=1.1&lint=0.55&lexp=2`.
   static final bool _softLight = _tune('softlight', 0.0) > 0;
 
@@ -978,7 +980,7 @@ class GameScene {
     // The paper far brighter than the scene (as a candle dominates ref02), so
     // its mirror image and glints read on the water at this steep view
     // (Fresnel ~3 %); the light it casts slightly lower again (bank stripes).
-    _lanternLight.intensity = (0.15 + 0.66 * f * flicker) * (_softLight ? _tune('lint', 0.218) : 1.0);
+    _lanternLight.intensity = (0.15 + 0.66 * f * flicker) * (_softLight ? _tune('lint', 0.15) : 1.0);
     // M11: the same candle behind 2.25 times the paper: each patch of
     // paper glows a little less (the phone showed it nearly white).
     // M11 v2 (round 42): 0.6, so the paper stops clipping to white and its
