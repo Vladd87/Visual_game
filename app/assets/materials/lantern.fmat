@@ -21,6 +21,10 @@ material {
     { type: vec3, name: cam, default: [0.0, 5.0, -5.0] },
     { type: float, name: yaw, default: 0.0 },
     { type: float, name: v3, default: 1.0 },
+    // M14.4: a candle inside (critics: "flat, even emission", "no candle
+    // hotspot"): the light falls off steeply up the paper from a larger hot
+    // spot that sways with the flame. 0 = round 66.
+    { type: float, name: candle, default: 0.0 },
   ],
 }
 
@@ -158,6 +162,19 @@ fragment {
     // M11: a stronger hot spot where the flame stands behind the paper
     // (critics: "evenly lit", "no flame hot spot"; ref10).
     float glow = mix(body, 0.5, band) + 1.8 * hot * (1.0 - band);
+    if (material_params.candle > 0.0) {
+      // The flame leans and sways a little; its light on the paper follows.
+      float tt = float(mod(GetTime(), 600.0));
+      float sway = 0.07 * sin(tt * 1.7) + 0.035 * sin(tt * 4.3 + 1.0);
+      float dxs = dx - sway;
+      float hotC = exp(-(dxs * dxs * 1.2 + (v - 0.3) * (v - 0.3) * 16.0));
+      // Half the light at mid-height, a quarter at the rim: a point source
+      // a few centimetres from the paper (the paper's own scatter softens it).
+      float bodyC = mix(1.0, 0.26, smoothstep(0.18, 1.0, v)) * (1.0 - 0.35 * dxs * dxs);
+      float glowC = mix(bodyC, 0.5, band) + 2.2 * hotC * (1.0 - band);
+      glow = mix(glow, glowC, material_params.candle);
+      hot = mix(hot, hotC, material_params.candle);
+    }
     // Folded corners and the rim edge: a little darker.
     float edge = mix(0.8, 1.0, smoothstep(0.0, 0.05, u) * smoothstep(1.0, 0.95, u));
     // Paper fibre: fine mottling and long vertical fibres.

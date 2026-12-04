@@ -35,6 +35,11 @@ material {
     { type: float, name: wet2, default: 0.0 },
     // M13: glints fade with distance and sit on the stones' rims. 0 = v2.
     { type: float, name: glint3, default: 1.0 },
+    // M14.3: wet stone (1 = on): the dusk sky mirrored in the water film on
+    // faces that tilt away from the camera (a broken sheen, not a coat),
+    // a darker wet band at the waterline, small bright edge highlights.
+    { type: float, name: wet3, default: 0.0 },
+    { type: vec3, name: sheen_sky, default: [0.05, 0.056, 0.085] },
     { type: vec3, name: lantern_pos, default: [0, 0.03, 0] },
     { type: vec3, name: lantern_light, default: [0, 0, 0] },
   ],
@@ -222,6 +227,35 @@ fragment {
       col *= 0.25;
       arh.r *= 0.3;
       coat = 0.0;
+    }
+
+    if (material_params.wet3 > 0.0) {
+      float w3 = material_params.wet3;
+      // The waterline: a few centimetres of soaked stone, darker than the
+      // damp stone above (refs 01, 03).
+      float soak = (1.0 - under) * (1.0 - smoothstep(0.0, 0.035, y)) * (1.0 - 0.5 * moss);
+      col *= mix(1.0, 0.62, soak * w3);
+      // The water film mirrors the sky where the stone turns away from the
+      // camera (Fresnel), broken into patches where the film pools in the
+      // stone's grain and is thin over its bumps.
+      vec3 V = normalize(v_viewvector);
+      vec3 nW = normalize(mix(n, geo, 0.55));
+      vec3 R = reflect(-V, nW);
+      float el = asin(clamp(R.y, -1.0, 1.0));
+      // Sky above the treeline (~0.8 rad), foliage below it.
+      float skyL = smoothstep(0.45, 0.95, el + 0.25 * (patchField - 0.5));
+      vec3 sky = mix(material_params.sheen_sky * 0.08, material_params.sheen_sky, skyL);
+      float F = 0.02 + 0.98 * pow(1.0 - clamp(dot(nW, V), 0.0, 1.0), 5.0);
+      float film = (1.0 - moss * 0.85) * (1.0 - under) * smoothstep(0.15, 0.5, geo.y)
+                 * smoothstep(0.25, 0.65, arh.g * 0.6 + (1.0 - ma.b) * 0.6);
+      // Edge highlights: on the rims the stone's own grain catches the sky
+      // in small sharp points (ref04).
+      float rimE = smoothstep(0.3, 0.45, geo.y) * (1.0 - smoothstep(0.65, 0.85, geo.y)) * (1.0 - moss);
+      vec3 Rm = reflect(-V, n);
+      float Fm = pow(1.0 - clamp(dot(n, V), 0.0, 1.0), 5.0);
+      float pts = smoothstep(0.55, 0.8, Rm.y) * Fm * rimE;
+      gGlint += (sky * F * film * 1.6 + material_params.sheen_sky * pts * 2.5) * w3 * (1.0 - under);
+      rough = mix(rough, rough * 0.6, film * w3);
     }
 
     material.base_color = vec4(col, 1.0);

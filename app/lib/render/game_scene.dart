@@ -524,9 +524,13 @@ class GameScene {
     _waterMat!.parameters.setFloat('glint_sigma', _tune('gsig2', 0.26));
     _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.25));
     // M14: the lantern's rings, bow swell and meniscus (water.fmat LanternWaves).
-    _waterMat!.parameters.setFloat('lw_speed', _tune('lwspeed', 0.0012));
-    _waterMat!.parameters.setFloat('lw_bow', _tune('lwbow', 0.006));
+    _waterMat!.parameters.setFloat('lw_speed', _tune('lwspeed', 0.0025));
+    _waterMat!.parameters.setFloat('lw_bow', _tune('lwbow', 0.01));
     _waterMat!.parameters.setFloat('lw_meniscus', _tune('lwmen', 0.0015));
+    _waterMat!.parameters.setFloat('flow2', _flow2 ? 1.0 : 0.0);
+    _waterMat!.parameters.setFloat('rain3', _tune('rain3', 0.0));
+    _waterMat!.parameters.setFloat('wake_amp', _tune('wakeamp', 0.0007));
+    _waterMat!.parameters.setFloat('seam_amount', _tune('seam', 1.0));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
     // M12.3: rain carried by the water (`?rain2=1`).
     _waterMat!.parameters.setFloat('rain2', _tune('rain2', 0.0));
@@ -633,6 +637,9 @@ class GameScene {
     _groundMat!.parameters.setFloat('puddles', _tune('puddles', 1.0));
     for (final m in _rockMats) {
       m.parameters.setFloat('pools', _tune('puddles', 1.0));
+      // M14.3: wet stone (`?wet3=1`).
+      m.parameters.setFloat('wet3', _tune('wet3', 0.0));
+      m.parameters.setVec3('sheen_sky', vm.Vector3(0.05, 0.056, 0.085) * _tune('sheen', 1.0));
     }
     // M12.4 v2: sharp rain beads near the lantern, rings in the puddles.
     for (final m in [_groundMat!, ..._rockMats]) {
@@ -694,6 +701,8 @@ class GameScene {
   static final double _pushMode = _tune('pmode', 2.0);
   // M14: the lantern disturbs the water and floats in it (`?lwake=0`: round 66).
   static final bool _lwOn = _tune('lwake', 0.0) > 0;
+  // M14.2: moving water: rock wakes and current seams (`?flow2=1`).
+  static final bool _flow2 = _tune('flow2', 0.0) > 0;
   static final bool _softLight = _tune('softlight', 1.0) > 0; // on since round 57
 
   /// Browser tuning only: a query parameter overrides a look constant, so
@@ -977,6 +986,24 @@ class GameScene {
 
   }
 
+  // M14.2: emergent rocks (x, z, waterline radius, strength), built once.
+  List<vm.Vector4>? _wakeRocks;
+  void _updateWakeRocks(vm.Vector3 lp) {
+    final c = _world!.course;
+    _wakeRocks ??= [
+      for (final pl in rockPlacements(c, flatGroundHeight))
+        if (pl.topY > 0.005 && pl.baseY < 0)
+          if ((pl.surfaceGap(pl.rock.pos, 0.0) ?? 0) < -0.01)
+            vm.Vector4(pl.rock.pos.x, -pl.rock.pos.y, -(pl.surfaceGap(pl.rock.pos, 0.0)!), pl.shore ? 0.5 : 1.0),
+    ];
+    final near = [..._wakeRocks!]
+      ..sort((a, b) => ((a.x - lp.x) * (a.x - lp.x) + (a.y - lp.z) * (a.y - lp.z))
+          .compareTo((b.x - lp.x) * (b.x - lp.x) + (b.y - lp.z) * (b.y - lp.z)));
+    for (var i = 0; i < 6; i++) {
+      _waterMat!.parameters.setVec4('rk$i', i < near.length ? near[i] : vm.Vector4.zero());
+    }
+  }
+
   /// Per-frame update from the simulation ([alpha] interpolates the lantern).
   void update(double alpha, double realTime) {
     final w = _world;
@@ -1020,7 +1047,9 @@ class GameScene {
       ?..setVec3('cam', cameraEye)
       ..setFloat('yaw', pose.angle)
       // M12 paper v3 (`?paper3=0` restores round 53's paper).
-      ..setFloat('v3', _tune('paper3', 0.0));
+      ..setFloat('v3', _tune('paper3', 0.0))
+      // M14.4: the candle's light on the paper (`?candle=1`).
+      ..setFloat('candle', _tune('candle', 0.0));
     _paperMat?.parameters.setFloat('glow', (_tune('pglow', 0.15) + _tune('pglowf', 1.25) * f * flicker) * _tune('pdim', paperDim));
     final fl = 0.2 + 1.0 * f * flicker;
     _flame.color = vm.Vector4(1.0 * fl, 0.62 * fl, 0.26 * fl, 1.0) * _tune('flame', 4.0);
@@ -1070,13 +1099,15 @@ class GameScene {
       m.parameters.setFloat('lantern_soft', _tune('lsoft', 0.0055 * LanternModel.scale * LanternModel.scale));
       m.parameters.setFloat('lantern_yaw', pose.angle);
     }
+    // M14.2: the emergent rocks nearest the lantern, for their wakes.
+    if (_waterMat != null && _flow2) _updateWakeRocks(lp);
     // M14: what the lantern does to the water (water.fmat LanternWaves): its
     // velocity through the water (sim y is world -z) and its bobbing.
     if (_waterMat != null) {
       final u = w.flow.velocityAt(w.lantern.pos, t);
       final rel = w.lantern.vel - u;
       _waterMat!.parameters.setVec4('lw_motion',
-          vm.Vector4(rel.x, -rel.y, _tune('lwbob', 0.00025), _lwOn ? 1.0 : 0.0));
+          vm.Vector4(rel.x, -rel.y, _tune('lwbob', 0.0004), _lwOn ? 1.0 : 0.0));
     }
 
     // Fireflies: hover, blink; collected ones spiral up into the lantern and
