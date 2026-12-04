@@ -54,8 +54,8 @@ material {
     // exactly). `glints` is their brightness (0 = off), `glint_sigma` the
     // spread of facet slopes, `glint_blob` what is left of the smooth image.
     { type: float, name: glints, default: 0.0 },
-    { type: float, name: glint_sigma, default: 0.13 },
-    { type: float, name: glint_blob, default: 0.35 },
+    { type: float, name: glint_sigma, default: 0.1 },
+    { type: float, name: glint_blob, default: 0.55 },
     // M11: the finer rain dimple layers (1 = on).
     { type: float, name: rain_fine, default: 1.0 },
     // M12.3: rain carried by the water (1 = on): denser rings, bigger
@@ -319,48 +319,30 @@ fragment {
   // further out fewer: a column of sparse, sharp fragments. Each facet is
   // a cell elongated across the view (a ripple crest seen obliquely, so a
   // short sideways dash on screen) that lives a fraction of a second.
+  // v5 (round 65 critics: v4's cells read as "a particle system", "a
+  // regular lattice", "sparks" fanned over dark water): no cells. A
+  // continuous fine ripple field, stretched across the view (crests seen
+  // obliquely), tilts each point; where the tilt sends the eye's ray into
+  // the paper it lights. Near the lantern most points do, so the streak
+  // hangs from its base; further out only the steepest crests, so it
+  // breaks into sideways squiggles that follow the ripples. The spread
+  // stays small, so the column stays short and under the lantern.
   vec3 LanternGlints(highp vec2 p, highp vec3 wp, vec3 v, vec2 meanSlope, highp float t) {
-    vec3 acc = vec3(0.0);
     vec2 vh = v.xz;
     float lv = length(vh);
     vh = lv > 1e-4 ? vh / lv : vec2(0.0, 1.0);
     vec2 across = vec2(-vh.y, vh.x);
-    float sigma = material_params.glint_sigma;
-    for (int L = 0; L < 2; L++) {
-      float cell = L == 0 ? 0.011 : 0.0065;
-      highp vec2 q = vec2(dot(p, across) / (cell * 3.4), dot(p, vh) / cell) + float(L) * 0.37;
-      highp vec2 id = floor(q);
-      vec2 fq = vec2(fract(q)) - 0.5;
-      highp vec2 h0 = RainHash2(id + 13.1 * float(L) + 3.1);
-      float life = 0.12 + 0.25 * float(h0.x);
-      highp float cyc = t / life + h0.y;
-      highp vec2 ci = id * 1.13 + floor(cyc) * 7.31 + float(L) * 2.3;
-      vec2 h1 = vec2(RainHash2(ci));
-      vec2 h2 = vec2(RainHash2(ci + 5.7));
-      // The facet's tilt: the ripple's own plus a Gaussian scatter.
-      float r = sqrt(-2.0 * log(max(h1.x, 1e-4))) * sigma;
-      float a = 6.2831853 * h1.y;
-      vec2 sl = meanSlope + r * vec2(cos(a), sin(a));
-      vec3 nf = normalize(vec3(-sl.x, 1.0, -sl.y));
-      vec3 lm = LanternMirror(wp, reflect(-v, nf)).rgb;
-      if (dot(lm, vec3(1.0)) <= 0.0) continue;
-      // v2 (preview: a grid of dots under the lantern): wider footprints
-      // that reach into the next cell, so near the lantern, where most
-      // facets catch it, they merge into a broken bright patch.
-      // v3 (preview: round sequins): thin sideways dashes of mixed length
-      // and brightness, broken along their length like a ripple crest.
-      // v4 (preview: thin dashes in rows read as scanlines): thicker,
-      // staggered so no rows line up, of mixed length and brightness.
-      vec2 c = (h2 - 0.5) * vec2(0.45, 0.8);
-      vec2 rr = vec2(0.3 + 0.45 * h2.x, 0.3 + 0.15 * h2.y);
-      float e = length((fq - c) / rr);
-      float shape = (1.0 - smoothstep(0.35, 1.0, e)) * (0.45 + 0.55 * h0.x);
-      float ph = float(fract(cyc));
-      float fade = smoothstep(0.0, 0.12, ph) * (1.0 - smoothstep(0.65, 1.0, ph));
-      float ff = 0.025 + 0.975 * pow(1.0 - clamp(dot(nf, v), 0.0, 1.0), 5.0);
-      acc += lm * ff * shape * fade;
-    }
-    return acc;
+    highp vec2 q = vec2(dot(p, across), dot(p, vh));
+    // Differences of two samples (m11d: phone-safe, no constant tilt).
+    highp vec2 a = q * vec2(13.0, 47.0) + vec2(t * 0.05, -t * 0.12);
+    highp vec2 b = q * vec2(21.0, 76.0) + vec2(-t * 0.07, t * 0.16) + 0.41;
+    vec2 g = ((SampleSlope(a) - SampleSlope(a * 0.71 + 0.53)) * 0.62 +
+              (SampleSlope(b) - SampleSlope(b * 0.71 + 0.29)) * 0.38) * material_params.glint_sigma;
+    vec2 sl = meanSlope + across * g.x + vh * g.y;
+    vec3 nf = normalize(vec3(-sl.x, 1.0, -sl.y));
+    vec3 lm = LanternMirror(wp, reflect(-v, nf)).rgb;
+    float ff = 0.025 + 0.975 * pow(1.0 - clamp(dot(nf, v), 0.0, 1.0), 5.0);
+    return lm * ff;
   }
 
   // Planar reflection sampled at a ripple-displaced world point.

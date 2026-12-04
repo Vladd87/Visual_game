@@ -520,9 +520,9 @@ class GameScene {
     _waterMat!.parameters.setFloat('glitter', _tune('glitter', 1.3));
     _waterMat!.parameters.setFloat('glitter_sigma', _tune('gsigma', 0.55));
     // M13: the lantern's reflection as discrete glints (`?glints=1`).
-    _waterMat!.parameters.setFloat('glints', _tune('glints', 0.0) > 0 ? _tune('gbright', 40.0) : 0.0);
-    _waterMat!.parameters.setFloat('glint_sigma', _tune('gsig2', 0.17));
-    _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.3));
+    _waterMat!.parameters.setFloat('glints', _tune('glints', 0.0) > 0 ? _tune('gbright', 1.0) : 0.0);
+    _waterMat!.parameters.setFloat('glint_sigma', _tune('gsig2', 0.1));
+    _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.55));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
     // M12.3: rain carried by the water (`?rain2=1`).
     _waterMat!.parameters.setFloat('rain2', _tune('rain2', 0.0));
