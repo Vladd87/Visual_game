@@ -83,11 +83,29 @@ You asked for all five improvements from the list below ("What would raise the s
 - **The phone cost (not measured, as agreed):** the new banks raise the plant count on the 40 m course from 13,354 (M11) to 22,926: 20,144 in round 61, plus 2,782 in round 63, mostly moss lobes and leaves. All are instanced, but this is the change most likely to cost frame time on the phone, and it is untested there. The puddles, beads and glints add shader work on the ground and rocks, but no draws or textures. If the phone struggles, `banks4` (round 63) is the first thing to turn off, then `banks3`.
 - **Not yet seen on the phone:** every M12 result here comes from the web build captures in `captures/round-54` to `round-63`. The M12 rounds built no test APKs, as you asked; afterwards you asked for the APK, and the final release was rebuilt with all of M12.
 
+## M13: the phone fixes and the reflection
+
+You asked for the four items I proposed after M12. Items 1–3 fix what you saw on the phone; item 4 went through the critic loop.
+
+| Item | Round | Change | Gain | Outcome |
+|---|---|---|---|---|
+| 1. Phone load | 64 | nettles, sorrel and rosettes simplified: about 4.9 M of the course's ~12 M plant triangles gone, silhouettes matching to 84–98 % | | kept (fix) |
+| 2. Bead glints | 64 | fewer and larger, dimming with distance like the light, on stones only along the rims | | kept (fix) |
+| 3. Puddle by the lantern | 64 | the broad pale disc replaced by the lantern's own sharp mirror image | | kept (fix) |
+| 1–3 together | 64 | judged against round 63 | −0.05 | kept: a tie, and the only cost named was the fewer far glints that were the point |
+| 4. Broken reflection | 65 | v4: short-lived facets, each a small dash | −0.27 | off |
+| | 66 | v5c: a continuous ripple field breaking the column into horizontal bands | +0.08 | **kept**, on by default; step stopped |
+
+- **The plant push** (your screenshots after M12): bent plants no longer tear near the lantern, and the grass no longer pokes through its walls. Each tuft slides clear of the lantern and squeezes smoothly on the side facing it.
+- **The reflection:** round 65's facets read as "a particle system" and "sparks" fanned over dark water. Round 66 keeps the reflection in one column the width of the lantern, hanging from its base and broken into bands with wavy edges by the ripples. One critic called it "a brighter warm column ... running straight down from its base", against round 64's "dim, murky blob". The other found the two builds the same. Both still want it longer and broken into glints running toward the camera, as in ref02 and ref11.
+- **The phone cost (not measured, as agreed):** item 1 takes about 40 % of the plant triangles off the denser M12 banks. The new reflection adds four texture samples and one box test per water pixel, about as much as the glitter path already does. `?glints=0` is the switch if it shows in the frame time.
+- **Not yet on the phone:** none of M13 is in the final APK. It still holds M12 plus the plant-push fix, the build you have.
+
 ## What still gives it away
 
-These are ranked by how often the M12 critics named them (rounds 57–63):
+These are ranked by how often the M12 and M13 critics named them (rounds 57–66):
 
-1. **The water** reads as "a smeared, painted mirror". The lantern's reflection is a soft orange smudge where photos show a broken column of sharp glints on the ripples (ref01, ref02). The rain rings are soft and identical, and there are no wakes behind rocks. Critics put the gain from fixing this at +1.0 to +1.5, the largest single item.
+1. **The water** reads as "a smeared, painted mirror" or "a glossy floor": no current lines and no wakes behind rocks. Since round 66 the lantern's reflection is a column broken by the ripples, but it is still shorter and softer than in the photos, which show glints running toward the camera (ref02, ref11). The rain rings are soft and identical. Critics put the gain from fixing this at +1.0 to +1.5, the largest single item.
 2. **The grass:** identical, opaque, dark-bladed procedural clumps spaced evenly over a clover-like ground texture. Critics want "dense, layered, mixed growth with dead material" (ref03, ref04). The new moss, weeds and leaves did not change that impression, because the grass is still most of the bank.
 3. **The lantern** is a clean emissive box with even glow, crisp edges and no halo in the damp air. Both paper rounds lost, so a better lantern needs a different approach, not more of the same.
 4. **The rocks and banks look dry in the rain.** The puddles helped, but stone tops still lack the grey sky sheen, the darker waterline and the small white edge highlights of wet stone (ref01, ref04).
@@ -97,7 +115,7 @@ These are ranked by how often the M12 critics named them (rounds 57–63):
 
 My estimates, ranked by expected gain per unit of work:
 
-1. **The lantern's reflection as glints** (about +0.5–1): break the reflected column into many small, sharp highlights on the ripples, brightest near the lantern and stretched toward the camera. This changes the water's reflection model, which none of the five M12 steps touched. Every M12 critic named it.
+1. **Moving water** (about +0.75–1.5): current lines, V-shaped wakes behind rocks and the lantern, and denser rain dimpling, which would also stretch the lantern's reflection toward the camera. M13 broke the reflection into a banded column (round 66, +0.08), but the surface around it still reads as a still mirror. Both round 66 critics put this first.
 2. **A continuous grass mat** (about +0.5 on the inner screen): replace the evenly spaced procedural clumps with dense, mixed, overlapping growth with dead blades and thatch, so no bare ground shows between them.
 3. **Wet stone** (about +0.3–0.5): a sky sheen on every upward face of rocks and banks, a dark waterline, and white edge highlights, in place of the broad milky sheen.
 4. **Moss grain** (about +0.25): keep round 63's moss shape and green, and add a fine, fibrous, directional grain with fuzzy edges (ref08).

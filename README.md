@@ -15,6 +15,7 @@ A small Flutter game for the Samsung Galaxy Z Fold8 Ultra. You guide a paper lan
 > - M10: sound, the final settings and the release build
 > - M11: a realism pass: a lower camera with a phone-like lens, the lantern half as large again with brushed characters (平和, 心) and folds, a glitter path in its reflection, a soft glow in the wet air, and bank plants that move in the wind
 > - M12: the five next steps from the M11 report. Kept: a softer lantern light with no hard edge, puddles and pools that mirror the sky, rain beads that catch the lantern, and new bank content (scanned grass clumps, weeds, nettle stands, moss cushions, drifts of fallen leaves). Rejected by the critics: a new lantern paper and denser rain on the water. The final release was rebuilt with M12 on request.
+> - M13: lighter bank plants for the phone, fewer and larger rain glints, a sharp lantern image in nearby puddles, and the lantern's reflection broken into bands by the ripples (round 66). Not in the final APK yet.
 >
 > **The realism target was not met:** critics score it about 5.6 out of 10 against a target of 7.5 (about 5.5 at M11, about 4.5 at M10). `FINAL_REPORT.md` explains what was built, what still gives it away and what would raise it next.
 
