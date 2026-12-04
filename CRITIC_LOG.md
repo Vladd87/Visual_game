@@ -1919,3 +1919,18 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Where they split on taste:** critic b took the dimmer pools ("Y still has these pools ... but they are dimmer and less saturated, so they are less obvious") and the calmer water. Critic a took round 53's warm grass edges ("X leaves the banks almost unlit, which looks more like light added on top of the image") and its glints.
 - **M12.2 stops here** (rounds 55 and 57 both under +0.3). Soft light v2 is the default from now on.
 - **Still named by both:** no halo or scattering in the wet air, an unclipped lantern, the banks, and weak rain on the water (next: round 58).
+
+## Round 58: rain carried by the water (M12.3)
+
+**What changed** (built on round 57, `?rain2=1`): rain rings 2.2 times as dense, plus two more layers of mid-size rings; crowns drawn as thin rings that stand for 0.03 s; streaky ripples in the wakes behind rocks.
+
+**Panel** (vs `captures/round-57`, order flipped; packets without `device/`)
+
+| Critic | Round 58 (new) | Round 57 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 4.81 | 5.69 | −0.88 | 4.5 vs 6 |
+| b (new = Y) | 4.88 | 5.31 | −0.43 | 4.5 vs 5 |
+
+- **Gain −0.65**, spread 0.45: **rejected**.
+- **Why:** both read the dense, same-sized rings as a stamped graphic: "a polka-dot grid", "bokeh or soap bubbles", "a stamped sprite layer". Round the lantern the lit crowns became "glowing orange disc dots ... particles lying on the water". The wake ripples turned the sky reflection into "frosted, speckled ... ground glass or wet concrete". Both described the same target: light rain seen from this distance is "a fine, even stipple" that softens the reflection, where "you cannot pick out individual rings". Critic a preferred round 57's "glassy" water with its coherent reflections.
+- **Next (round 59, rain v2):** none of v1's additions. Only the existing fine pocking layers (1–4 cm cells) get denser (×1.8) and a little stronger (×1.35), and their glints are scaled down by the density so the number of lit dots stays the same.

@@ -160,6 +160,9 @@ fragment {
   vec2 gCrownScale = vec2(1.0);
   // M12.3: drops per second per cell (x) and crown size (y), set in Surface.
   vec2 gRainDense = vec2(1.0);
+  // M12.3 v2: density and strength of the fine pocking layers alone.
+  float gFineDense = 1.0;
+  float gFineAmp = 1.0;
 
   vec3 RingLayer(highp vec2 p, highp float t, float cell, float seed, float speed,
                  float crest, float decay, float amp0) {
@@ -218,12 +221,14 @@ fragment {
       float fl = float(L);
       acc += RingLayer(p, t, 0.07 + 0.023 * fl, fl, 0.09, 0.006, 3.0, 0.32);
     }
-    // M12.3: two more layers of mid-size rings (4-5 cm cells), so rings
-    // overlap and interfere everywhere, as in ref05.
-    if (gRainDense.x > 1.01) {
-      acc += RingLayer(p, t * 1.15, 0.045, 11.0, 0.08, 0.0055, 3.5, 0.28);
-      acc += RingLayer(p, t * 0.93, 0.055, 12.0, 0.085, 0.0055, 3.5, 0.28);
-    }
+    // M12.3 v2 (round 58 lost -0.65 with denser rings, crown rings and
+    // wake grain: "a stamped sprite layer ... bokeh or soap bubbles",
+    // "frosted ... like wet asphalt"; light rain at this distance is "a
+    // fine, even stipple ... you cannot pick out individual rings"): only
+    // the fine pocking gets denser and a little stronger. Its glints scale
+    // by 1/density, so no more lit dots than before.
+    gRainDense.x = gFineDense;
+    vec3 fineAcc = vec3(0.0);
     // Pocking: small, short-lived, shallow; faded only where a crest would
     // span under about 2 pixels, so it does not alias into moire. (Round 20
     // faded it at under 3 pixels of the summed fwidth, which removed it from
@@ -233,17 +238,19 @@ fragment {
     float px = max(length(dx), length(dy));          // m per pixel, worst axis
     float fine = smoothstep(1.6, 2.4, 0.007 / max(px, 1e-5));
     if (fine > 0.0) {
-      acc += RingLayer(p, t * 1.3, 0.032, 5.0, 0.05, 0.007, 5.0, 0.24) * fine;
-      acc += RingLayer(p, t * 1.1, 0.045, 6.0, 0.06, 0.007, 4.5, 0.24) * fine;
+      fineAcc += RingLayer(p, t * 1.3, 0.032, 5.0, 0.05, 0.007, 5.0, 0.24) * fine;
+      fineAcc += RingLayer(p, t * 1.1, 0.045, 6.0, 0.06, 0.007, 4.5, 0.24) * fine;
     }
     // M11: denser small dimples (ref05, ref01): light rain pocks the whole
     // surface with rings a centimetre or two across. Smaller crests, so a
     // stricter pixel limit.
     float finer = smoothstep(1.6, 2.4, 0.005 / max(px, 1e-5)) * material_params.rain_fine;
     if (finer > 0.0) {
-      acc += RingLayer(p, t * 1.5, 0.022, 7.0, 0.04, 0.005, 6.0, 0.2) * finer;
-      acc += RingLayer(p, t * 1.7, 0.026, 8.0, 0.04, 0.005, 6.0, 0.2) * finer;
+      fineAcc += RingLayer(p, t * 1.5, 0.022, 7.0, 0.04, 0.005, 6.0, 0.2) * finer;
+      fineAcc += RingLayer(p, t * 1.7, 0.026, 8.0, 0.04, 0.005, 6.0, 0.2) * finer;
     }
+    gRainDense.x = 1.0;
+    acc += vec3(fineAcc.xy * gFineAmp, fineAcc.z / gFineDense);
     return acc * amount;
   }
 
@@ -349,14 +356,10 @@ fragment {
       gCrownScale = vec2(m / max(ex, 1e-6), m / max(ez, 1e-6));
     }
     float rain2 = material_params.rain2;
-    gRainDense = vec2(mix(1.0, 2.2, rain2), mix(1.0, 1.8, rain2));
-    // M12.3: wakes behind rocks (refs 04, 13): the water torn up downstream
-    // of a stone in streaks along the current, which break the reflection
-    // into a rough band (critics: "no wakes behind rocks").
-    if (rain2 > 0.0) {
-      fine *= 1.0 + 1.5 * turb * rain2;
-      fine += RippleSlope(p, dir, speed * 1.6, t * 1.3, 11.0, 3.0, 0.53) * turb * 0.6 * rain2 * amp;
-    }
+    // M12.3 v2: the fine pocking 1.8x as dense and 1.35x as strong. (v1's
+    // wakes, extra ring layers and crown rings are in git, round 58.)
+    gFineDense = mix(1.0, 1.8, rain2);
+    gFineAmp = mix(1.0, 1.35, rain2);
     vec3 rain = RainRings(p, t, material_params.rain);
     fine += rain.xy / 0.42;
     slope = broad + fine;
