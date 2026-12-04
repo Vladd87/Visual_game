@@ -37,6 +37,9 @@ material {
     { type: float, name: wet_coat, default: 1.0 },
     // M12.4: rain puddles in hollows on the banks (1 = on).
     { type: float, name: puddles, default: 0.0 },
+    // M12.4 v2: rain beads glint in the base layer (no film), rain rings
+    // in the puddles (1 = on).
+    { type: float, name: wet2, default: 0.0 },
     // M11: the soft shade of the lantern's tray on the bed below it (0 = none).
     { type: float, name: lantern_shade, default: 0.0 },
   ],
@@ -302,6 +305,29 @@ fragment {
         rough = mix(rough, 0.02, pud);
         // A faint stir from the rain; otherwise level.
         vec3 stir = vec3(n1 - 0.5, 0.0, n2 - 0.5) * 0.04;
+        // v2 (round 60 critics: "no rain rings" in the puddles, "flat pale
+        // cut-outs"): drops land in them too, a ring every second or so
+        // per 5 cm cell.
+        if (material_params.wet2 > 0.0 && pud > 0.0) {
+          vec2 sl = vec2(0.0);
+          for (int L = 0; L < 2; L++) {
+            float cell = 0.05 + 0.017 * float(L);
+            highp vec2 q = p / cell + float(L) * 0.37;
+            highp vec2 id = floor(q);
+            float h1 = Hash12(id + 3.3 + float(L));
+            float period = 0.8 + 0.7 * Hash12(id + 7.7);
+            highp float cyc = t / period + h1;
+            float life = float(fract(cyc)) * period;
+            highp vec2 ci = id * 1.31 + floor(cyc) * 5.17;
+            vec2 c = vec2(Hash12(ci), Hash12(ci + 2.9)) * 0.4 + 0.3;
+            vec2 d = (vec2(fract(q)) - c) * cell;
+            float r = length(d);
+            float x = r - life * 0.09;
+            float env = exp(-x * x / 0.000016) * exp(-life * 3.0) * (1.0 - smoothstep(cell * 0.2, cell * 0.32, life * 0.09));
+            sl += d / max(r, 1e-4) * (-sin(x * 6.2832 / 0.006)) * env * 0.35;
+          }
+          stir += vec3(sl.x, 0.0, sl.y);
+        }
         n = normalize(mix(n, normalize(vec3(0.0, 1.0, 0.0) + stir), pud));
         ao = mix(ao, 1.0, pud);
         coat = coat * (1.0 - pud);
@@ -327,6 +353,13 @@ fragment {
             coatN = normalize(geo * z + vec3(o.x, 0.0, o.y) * 0.9);
             coat = 1.0;
             coatRough = 0.04;
+            // v2: the bead itself, not a film (the film is off since
+            // round 47), so the lantern finds a sharp glint on it.
+            if (material_params.wet2 > 0.0) {
+              n = coatN;
+              rough = 0.06;
+              col *= 0.6;
+            }
           }
         }
       }

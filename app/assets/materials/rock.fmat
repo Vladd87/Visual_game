@@ -31,6 +31,9 @@ material {
     { type: float, name: pools, default: 0.0 },
     // M12.5: moss over the whole surface (moss cushions on the banks).
     { type: float, name: moss_all, default: 0.0 },
+    // M12.4 v2: rain beads glint in the base layer near the lantern.
+    { type: float, name: wet2, default: 0.0 },
+    { type: vec3, name: lantern_pos, default: [0, 0.03, 0] },
   ],
 }
 
@@ -148,6 +151,13 @@ fragment {
         // Lantern position is not a rock parameter: beads only on the band's
         // upper edge, where wet stone is (sky-lit beads read as glitter).
         nearL = band;
+        // v2 (round 60 critics: "no small, sharp highlights ... on rocks";
+        // "nothing wet catches the lantern's light"): beads on all bare
+        // upward stone within half a metre of the lantern.
+        if (material_params.wet2 > 0.0) {
+          float dl = length(wp.xz - material_params.lantern_pos.xz);
+          nearL = max(nearL, (1.0 - smoothstep(0.3, 0.55, dl)) * (1.0 - moss));
+        }
       }
       if (RockHash(did + 2.3) < 0.3 * nearL) {
         vec2 c = 0.3 + 0.4 * vec2(RockHash(did + 4.1), RockHash(did + 8.7));
@@ -158,6 +168,10 @@ fragment {
           coatN = normalize(geo * sqrt(1.0 - o2) + vec3(o.x, 0.0, o.y) * 0.9);
           coat = 1.0;
           coatRough = 0.04;
+          if (material_params.wet2 > 0.0) {
+            n = coatN;
+            rough = 0.06;
+          }
         }
       }
     }

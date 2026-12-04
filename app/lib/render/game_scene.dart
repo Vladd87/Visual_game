@@ -623,6 +623,10 @@ class GameScene {
     for (final m in _rockMats) {
       m.parameters.setFloat('pools', _tune('puddles', 1.0));
     }
+    // M12.4 v2: sharp rain beads near the lantern, rings in the puddles.
+    for (final m in [_groundMat!, ..._rockMats]) {
+      m.parameters.setFloat('wet2', _tune('wet2', 0.0));
+    }
     _groundMat!.parameters.setFloat('moss_bias', _tune('mossbias', 0.1));
     // M11: soft tray shade on the bed under the lantern.
     _groundMat!.parameters.setFloat('lantern_shade', _tune('lshade', 0.5));
@@ -1025,6 +1029,9 @@ class GameScene {
       // The lantern parts the plants it drifts into (`?ppush=0` off).
       m.parameters.setVec3('lantern_pos', lp);
       m.parameters.setFloat('push_radius', _tune('ppush', 0.1));
+    }
+    for (final m in _rockMats) {
+      m.parameters.setVec3('lantern_pos', lp);
     }
     for (final m in [_waterMat, _groundMat]) {
       if (m == null) continue;
