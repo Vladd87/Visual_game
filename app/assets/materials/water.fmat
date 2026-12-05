@@ -277,6 +277,15 @@ fragment {
   // Returns true slope.
   vec2 RockWake(highp vec2 p, vec4 r, vec2 dir, vec2 perp, float speed) {
     if (r.w <= 0.0) return vec2(0.0);
+    // w > 5 carries the current's heading past this rock (w - 10, radians);
+    // v3 runs its trail along it, not along the bend at each pixel.
+    if (r.w > 5.0) {
+      if (material_params.wake_v3 > 0.0) {
+        dir = vec2(cos(r.w - 10.0), sin(r.w - 10.0));
+        perp = vec2(-dir.y, dir.x);
+      }
+      r.w = 1.0;
+    }
     vec2 d = vec2(p - r.xy);
     float R = r.z;
     float a = dot(d, dir), b = dot(d, perp);

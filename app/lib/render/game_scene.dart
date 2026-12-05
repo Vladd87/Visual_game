@@ -991,6 +991,22 @@ class GameScene {
 
   }
 
+  // Wake v3: the current's heading past a rock, averaged on a ring round it
+  // so the bend round the stone cancels (round-70 preview: the local
+  // direction curled the trail into rings). Packed as w = 10 + angle (world
+  // x-z) so the strength slot stays 1 for v2.
+  double _wakeDirCode(V2 c, double r) {
+    var sx = 0.0, sy = 0.0;
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4;
+      final v = _world!.flow.velocityAt(V2(c.x + 3 * r * math.cos(a), c.y + 3 * r * math.sin(a)), 0);
+      sx += v.x;
+      sy += v.y;
+    }
+    if (sx * sx + sy * sy < 1e-8) return 1.0;
+    return 10.0 + math.atan2(-sy, sx);
+  }
+
   // M14.2: emergent rocks (x, z, waterline radius, strength), built once.
   List<vm.Vector4>? _wakeRocks;
   void _updateWakeRocks(vm.Vector3 lp) {
@@ -1001,7 +1017,8 @@ class GameScene {
         // slot (first wake preview showed none).
         if (!pl.shore && pl.topY > 0.005 && pl.baseY < 0)
           if ((pl.surfaceGap(pl.rock.pos, 0.0) ?? 0) < -0.01)
-            vm.Vector4(pl.rock.pos.x, -pl.rock.pos.y, -(pl.surfaceGap(pl.rock.pos, 0.0)!), 1.0),
+            vm.Vector4(pl.rock.pos.x, -pl.rock.pos.y, -(pl.surfaceGap(pl.rock.pos, 0.0)!),
+                _wakeDirCode(pl.rock.pos, -(pl.surfaceGap(pl.rock.pos, 0.0)!))),
     ];
     final near = [..._wakeRocks!]
       ..sort((a, b) => ((a.x - lp.x) * (a.x - lp.x) + (a.y - lp.z) * (a.y - lp.z))
