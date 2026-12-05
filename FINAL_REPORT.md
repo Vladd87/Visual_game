@@ -119,9 +119,24 @@ You asked for all six proposed items, and for the lantern to disturb the water i
 - **What did not work:** the moving water's chop split the critics (one saw current, the other a tiled texture). The wet rocks were either invisible or, stronger, "crumpled foil". Varied rain rings left the dark water emptier, and smaller, denser ones read as grain. The grass mat hid the puddles' sky sheen and cost about a million triangles.
 - **On the phone:** the final release is rebuilt with round 73 (`releases/lantern-final-release.apk`). Nothing from M14 has been seen on the phone yet.
 
+## M15: glitter, shallows and grass stands
+
+You said "Continue", and I took the top three items from "What would raise the score next". Same blind loop and stop rule.
+
+| Item | Rounds | Gain | Outcome |
+|---|---|---|---|
+| 1. A glitter path under the lantern | 78, 80 | +0.04, +0.00 | **kept** (round 78) |
+| 2. See-through shallows | 79, 81 | −0.22, −0.13 | off |
+| 3. Grass in stands instead of an even sprinkle | 82 | +0.00 | off |
+
+- **The glitter:** each water pixel now checks whether its own small ripple facet would mirror the lantern into the eye. Hits are sparse and hard-edged and run toward the camera, breaking the reflection under the lantern into sharp sparks. The critics saw it, but as "a hairline" from the lantern's centre, like a point light. Spreading the glints over the lantern's full width (round 80) split them: one critic called it more photographic, the other "pixel stipple".
+- **The shallows split the critics both times.** One wanted to see the bed from this steep angle (ref07, ref08). The other found the water "milky", like "dry gravel under cellophane", and said a lantern at dusk barely lights the bed. The second version, which only lowered absorption, still lost.
+- **The grass stands** (clusters of 2–15 tufts with bare ground between, plus a tall wispy grass and a broad sedge) changed the score by ±0.06; neither critic saw them as better or worse banks. Their bank complaint is about the ground texture, flat moss and dry stones, not where the grass sits. I stopped after one round instead of paying for a denser second try.
+- **On the phone:** the final release is rebuilt with round 78 (`releases/lantern-final-release.apk`). The glitter adds eight texture samples per water pixel near the lantern (`?sparkle=0` turns it off). Nothing from M15 has been seen on the phone yet.
+
 ## What still gives it away
 
-These are ranked by how often the M12–M14 critics named them (rounds 57–77):
+These are ranked by how often the M12–M15 critics named them (rounds 57–82):
 
 1. **The water** reads as "a smeared, painted mirror" or "a glossy floor": no current lines and no wakes behind rocks. Since round 66 the lantern's reflection is a column broken by the ripples, but it is still shorter and softer than in the photos, which show glints running toward the camera (ref02, ref11). The rain rings are soft and identical. Critics put the gain from fixing this at +1.0 to +1.5, the largest single item.
 2. **The grass:** identical, opaque, dark-bladed procedural clumps spaced evenly over a clover-like ground texture. Critics want "dense, layered, mixed growth with dead material" (ref03, ref04). The new moss, weeds and leaves did not change that impression, because the grass is still most of the bank.
@@ -131,14 +146,13 @@ These are ranked by how often the M12–M14 critics named them (rounds 57–77):
 
 ## What would raise the score next
 
-My estimates, ranked by expected gain per unit of work. M14 tried moving water, wet stone and a grass mat as additions over the existing surfaces, and each lost or tied; what is left points at replacing things rather than layering on them.
+My estimates. After M14 and M15, layering more on top of what is there (water chop, wet sheen, grass mats, more glints, transparency) has tied or split the critics twelve times out of fourteen. The two critics now disagree about the water itself: one rewards anything that breaks the mirror, the other anything that keeps the dark mirror clean. The remaining gains are elsewhere:
 
-1. **A glitter path from the lantern** (about +0.75–1.0): every M14 critic, in all eleven rounds, named the lantern's soft reflection first or second. The photos break it into a long column of sharp, clipped glints running toward the camera on the ripple crests (ref02, ref11). That needs a narrow, very bright specular lobe on the fine ripples, not a brighter blur.
-2. **New grass clumps** (about +0.5 on the inner screen): the critics' complaint is the clumps themselves ("identical", "evenly spaced", "cards"), and the M14 mat between them only hid the puddles. Fewer, more varied clumps with uneven spacing would cost less than the mat did.
-3. **See-through shallows** (about +0.5): two M14 critics pointed out that, looking this steeply down, the stream should show its bed through the dark reflections, with the mirror strongest only toward the far water.
-4. **Mist in the air** (about +0.25–0.5): thin, uneven haze lit by the lantern, which no milestone has yet managed without it reading as a filter.
+1. **A camera look** (about +0.5, the cheapest): every M15 critic listed "no camera": no grain at a dusk exposure, no glow round the lantern in damp air, everything equally sharp, fireflies as crisp dots. Fine sensor noise in the shadows and a soft halation round the lantern are post effects the phone can afford.
+2. **The ground under the grass** (about +0.5 on the inner screen): the critics now name the flat, repeating clover-like ground texture and smooth moss lumps, not the grass layout. A ground texture with more varied leaf litter, soil and stems, and moss with fibrous height, replaces surfaces rather than adding plants.
+3. **Rain in the air** (about +0.25–0.5): the water shows rain rings but nothing falls; faint streaks lit by the lantern near the camera.
 
-Critics' own ceiling estimates stay at about 6.5–7, still short of 7.5. Before any of these, the build needs a phone check for frame time with the M12 banks.
+Critics' own ceiling estimates stay at about 6.5–7, short of 7.5. The phone check for frame time with the M12 banks is still outstanding.
 
 ## Running on the phone
 

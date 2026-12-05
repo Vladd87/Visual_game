@@ -413,3 +413,13 @@ M14's additions over existing surfaces lost or tied; the critics' standing compl
 3. **New grass clumps**: fewer, more varied clumps with uneven spacing in place of the identical, evenly spaced ones (the mat between them lost in round 77).
 
 The final APK is rebuilt at the end.
+
+**M15 results** (CRITIC_LOG rounds 78–82):
+
+- Sparkle kept at round 78 (+0.04; `sparkle` defaults to 6). The v3 area source (`?spw=0.05`, round 80, +0.00) is in the code, off.
+- Shallows rejected twice: round 79 −0.22 (mirror cut and bed lift), round 81 −0.13 (absorption only). `clear` stays 0.
+- Grass stands rejected: round 82 +0.00. `stands` stays 0; the two new clump shapes (tall wispy, broad sedge) are only used by it.
+
+Decisions:
+- Grass stopped after one round (not the rule): ±0.06 from both critics; their bank complaint moved to the ground texture and moss, and a denser try would cost triangles.
+- Final build is round 78. Next candidates, in FINAL_REPORT: a camera look (grain, halation), a new ground texture and fibrous moss, rain in the air.

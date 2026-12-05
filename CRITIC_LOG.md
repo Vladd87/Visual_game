@@ -2312,3 +2312,31 @@ The final build is round 73. Every round's critics still named the same top give
   - Critic b: "shallow stream water seen from above is see-through" (ref06, ref08); the lit pebble pool anchors the lantern.
   - Critic a: a "milky lilac veil" that greys out the foliage reflections; at dusk "a real paper lantern barely lights the water" (ref01).
 - **Stop rule:** rounds 79 (−0.22) and 81 (−0.13) are both under +0.3, so M15.2 stops; the water stays as round 78. Next: grass stands (round 82, `stands=1`).
+
+## Round 82: grass in stands (M15.3)
+
+**What changed** (on round 78, `?stands=1`): the bank grass beyond 12 cm from the water grows in stands, not one tuft per 7 cm cell. Stand centres sit on a 30 cm jittered grid, about half of them empty. Each stand has one character (scanned clumps, dry and flattened, tall wispy grass, broad sedge, or mixed) and 2–15 tufts packed toward its middle, the tallest at the centre and the rim tufts leaning outward. Two new clump shapes: a tall wispy grass and a broad-bladed sedge. 11.3k tufts against 10.1k, with fewer blades per tuft on the new shapes.
+
+**Panel** (vs `captures/round-78`)
+
+| Critic | Round 82 (new) | Round 78 | Difference |
+|---|---|---|---|
+| a (new = X) | 5.34 | 5.41 | −0.06 |
+| b (new = Y) | 5.16 | 5.09 | +0.06 |
+
+- **Gain +0.00**, spread 0.12: **rejected**; `stands` stays 0.
+- **What they saw:**
+  - Critic a preferred round 78's denser cover; round 82 shows more of the "flat, repeating clover-like texture".
+  - Critic b preferred round 82's ferns and moss mounds among the grass over round 78's "uniform carpet of identical grass tufts crushed to black".
+  - Both put the banks' problem in the ground texture, smooth moss and dry stones.
+- **Stopped after one round** (a decision, not the rule): see PLAN.md.
+
+## M15 summary
+
+| Step | Rounds | Kept |
+|---|---|---|
+| 1. Glitter path under the lantern | 78 (+0.04), 80 (+0.00) | yes: round 78 |
+| 2. See-through shallows | 79 (−0.22), 81 (−0.13) | no |
+| 3. Grass stands | 82 (+0.00) | no |
+
+The final build is round 78. Every M15 critic still named the water's opaque, smeared mirror first, and listed the lantern's clean box, the tiled banks and the missing camera look (no grain, no halation, no depth of field).
