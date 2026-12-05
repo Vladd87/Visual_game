@@ -99,6 +99,9 @@ material {
     { type: vec4, name: rk5, default: [0.0, 0.0, 0.0, 0.0] },
     { type: float, name: wake_amp, default: 0.0007 },
     { type: float, name: seam_amount, default: 1.0 },
+    // v3 (round 69 critics: the V crests read as "stamped rings round the
+    // rocks"): a trail of current-aligned streaks instead (1 = on).
+    { type: float, name: wake_v3, default: 0.0 },
     { type: vec4, name: lw_motion, default: [0.0, 0.0, 0.0, 0.0] },
     { type: float, name: lw_speed, default: 0.0012 },
     // v2: rings broken into uneven arcs with a wobbling radius (1 = on).
@@ -278,6 +281,25 @@ fragment {
     float R = r.z;
     float a = dot(d, dir), b = dot(d, perp);
     if (a < -0.3 * R || a > 10.0 * R + 0.3) return vec2(0.0);
+    if (material_params.wake_v3 > 0.0) {
+      // A torn trail downstream: lines running with the current, a few mm
+      // apart, that wander and break (refs 02, 09: seams and current lines
+      // behind stones, never crests round them). Widens slowly, fades out.
+      float aa = max(a, 0.0);
+      float hw = 0.8 * R + aa * 0.18;
+      float edge = 1.0 - smoothstep(0.6 * hw, 1.15 * hw, abs(b));
+      if (edge <= 0.0) return vec2(0.0);
+      vec2 tn = SampleSlope(vec2(aa * 2.2, b * 9.0) + r.xy * 3.1)
+              - SampleSlope(vec2(aa * 1.3, b * 5.0) + r.xy * 1.7 + 0.37);
+      float lamS = 0.007 + 0.004 * aa;
+      float kS = 6.2831853 / lamS;
+      float ph = kS * b + 5.0 * tn.x + 3.0 * sin(aa * 9.0 + r.x * 13.0);
+      float A = material_params.wake_amp * r.w * clamp(speed / 0.2, 0.0, 1.5)
+              * exp(-aa / (4.0 * R + 0.12)) * smoothstep(-0.3 * R, 0.6 * R, a)
+              * edge * clamp(0.35 + 1.4 * tn.y, 0.0, 1.0);
+      // Mostly across the current; a little along it where the lines kink.
+      return perp * (A * kS * cos(ph)) + dir * (A * kS * 0.25 * tn.x * sin(ph));
+    }
     const float tanT = 0.58, cosT = 0.865, sinT = 0.5;
     // v2 (preview: ruled straight stripes): the arm wanders with the
     // ripples and breaks up along its length.

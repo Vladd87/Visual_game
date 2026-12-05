@@ -2095,3 +2095,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **What they saw:** critic b: round 67 "keeps drawing clean concentric rings centred on the lantern, like a target ... a ripple-emitter effect"; round 68's water by the lantern "carries ordinary flow ripples instead". Critic a liked round 67's rings ("the lantern looks like it is in the water rather than on it"), but found them "too even and too perfectly circular".
 - **Both, on the stream:** "rings around rocks where there should be downstream wakes", "no flow direction" (the next step).
 - **Stop rule:** rounds 67 (+0.03) and 68 (+0.05) are both under +0.3, so M14.1 stops.
+
+## Round 69: moving water (M14.2)
+
+**What changed** (on round 68, `?flow2=1`): rough and smooth bands drifting with the current (`seam` 1.4), and a V wake (a 30° arm with a train of crests behind it) behind each of the six stream rocks nearest the lantern.
+
+**Panel** (vs `captures/round-68`, order flipped; packets without `device/`)
+
+| Critic | Round 69 (new) | Round 68 | Difference |
+|---|---|---|---|
+| a (new = X) | 5.81 | 5.81 | +0.00 |
+| b (new = Y) | 4.69 | 4.91 | −0.22 |
+
+- **Gain −0.11**, spread 0.22: **rejected**; `flow2` stays off.
+- **What they saw:** critic b found round 69's rock wakes "5–8 even, nearly perfect circles ... a stamped decal", and the "curl-noise-like whorls" in the sky reflection stronger. Critic a called it a tie, but also read the new arcs as "crisper concentric rings around the two stones", where "real flow around stones makes V-shaped wakes and boils, not neat circles" (ref03, ref10).
+- **Both, still:** "the water is a warped mirror"; critic b, new: at this steep view the water should be mostly see-through to the bed, not "a bright, opaque sky mirror".
+- **Stop rule:** one slow round; one more attempt (round 70): the crests behind the rocks become a torn trail of streaks running with the current (`wakev3=1`).

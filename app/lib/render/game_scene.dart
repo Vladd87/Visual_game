@@ -532,6 +532,7 @@ class GameScene {
     _waterMat!.parameters.setFloat('rain3', _tune('rain3', 0.0));
     _waterMat!.parameters.setFloat('wake_amp', _tune('wakeamp', 0.0007));
     _waterMat!.parameters.setFloat('seam_amount', _tune('seam', 1.4));
+    _waterMat!.parameters.setFloat('wake_v3', _tune('wakev3', 0.0));
     _waterMat!.parameters.setFloat('rain_fine', _tune('rainfine', 1.0));
     // M12.3: rain carried by the water (`?rain2=1`).
     _waterMat!.parameters.setFloat('rain2', _tune('rain2', 0.0));
