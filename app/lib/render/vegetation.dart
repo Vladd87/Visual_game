@@ -417,16 +417,16 @@ void _grassStands(Course c, _Place place, bool Function(V2, double) clearOfRocks
       final List<int> vs;
       double size, radius, lean;
       int n;
-      if (scanGrassVariants > 0 && k < 0.2) {
+      if (scanGrassVariants > 0 && k < 0.4) {
         vs = const [-1];
-        size = 0.9; n = 2 + (_hash(i, j, 705) * 4).floor(); radius = 0.09; lean = 0.12;
+        size = 0.95; n = 3 + (_hash(i, j, 705) * 4).floor(); radius = 0.1; lean = 0.12;
       } else if (kn > 0.62 && k < 0.7) {
         vs = const [6, 6, 3];
         size = 0.9; n = 4 + (_hash(i, j, 705) * 7).floor(); radius = 0.14; lean = 0.4;
       } else if (kn < 0.35 && k < 0.55) {
         vs = const [7, 4, 2];
         size = 1.0; n = 4 + (_hash(i, j, 705) * 5).floor(); radius = 0.1; lean = 0.08;
-      } else if (k > 0.85) {
+      } else if (k > 0.88) {
         vs = const [8, 8, 1];
         size = 1.0; n = 3 + (_hash(i, j, 705) * 5).floor(); radius = 0.08; lean = 0.1;
       } else {
