@@ -1073,7 +1073,7 @@ class GameScene {
       // M12 paper v3 (`?paper3=0` restores round 53's paper).
       ..setFloat('v3', _tune('paper3', 0.0))
       // M14.4: the candle's light on the paper (`?candle=1`).
-      ..setFloat('candle', _tune('candle', 0.0));
+      ..setFloat('candle', _tune('candle', 1.0));
     _paperMat?.parameters.setFloat('glow', (_tune('pglow', 0.15) + _tune('pglowf', 1.25) * f * flicker) * _tune('pdim', paperDim));
     final fl = 0.2 + 1.0 * f * flicker;
     _flame.color = vm.Vector4(1.0 * fl, 0.62 * fl, 0.26 * fl, 1.0) * _tune('flame', 4.0);

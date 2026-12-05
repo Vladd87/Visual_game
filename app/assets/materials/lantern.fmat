@@ -172,8 +172,19 @@ fragment {
       // a few centimetres from the paper (the paper's own scatter softens it).
       float bodyC = mix(1.0, 0.26, smoothstep(0.18, 1.0, v)) * (1.0 - 0.35 * dxs * dxs);
       float glowC = mix(bodyC, 0.5, band) + 2.2 * hotC * (1.0 - band);
-      glow = mix(glow, glowC, material_params.candle);
-      hot = mix(hot, hotC, material_params.candle);
+      // v2 (candle = 2; round 73: the hot spot still unseen, and one
+      // critic found the brighter paper's halo too wide): a smaller,
+      // hotter flame spot that clips, over dimmer paper, so the box gives
+      // off no more light in all than round 73's.
+      float c2 = clamp(material_params.candle - 1.0, 0.0, 1.0);
+      float hot2 = exp(-(dxs * dxs * 3.0 + (v - 0.27) * (v - 0.27) * 30.0));
+      float body2 = mix(0.82, 0.18, smoothstep(0.15, 0.9, v)) * (1.0 - 0.4 * dxs * dxs);
+      float glow2 = mix(body2, 0.42, band) + 3.6 * hot2 * (1.0 - band);
+      glowC = mix(glowC, glow2, c2);
+      hotC = mix(hotC, min(hot2 * 1.4, 1.0), c2);
+      float cw = min(material_params.candle, 1.0);
+      glow = mix(glow, glowC, cw);
+      hot = mix(hot, hotC, cw);
     }
     // Folded corners and the rim edge: a little darker.
     float edge = mix(0.8, 1.0, smoothstep(0.0, 0.05, u) * smoothstep(1.0, 0.95, u));
