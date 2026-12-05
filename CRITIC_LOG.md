@@ -2141,3 +2141,18 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 
 - **Gain +0.00**: **rejected**. Both critics scored every shot identically and found the two sets "the same build", differing only in animation phase; both still list "matte, dry-looking rocks" as a giveaway. The effect was too faint to survive the critics' image size: at this steep view the Fresnel term is 2–4 %.
 - **Stop rule:** one slow round; one more attempt (round 72, `wet3=2`): the whole stone soaked darker and richer, a faint sky gloss even facing the camera, brighter rim points.
+
+## Round 72: wet rocks, stronger (M14.3 v2)
+
+**What changed** (on round 68, `?wet3=2`): round 71's wet stone, plus the whole stone soaked darker and more saturated, a sky gloss on the film even where it faces the camera, and rim points 3.4× brighter.
+
+**Panel** (vs `captures/round-68`, order flipped; packets without `device/`)
+
+| Critic | Round 72 (new) | Round 68 | Difference |
+|---|---|---|---|
+| a (new = X) | 4.50 | 5.62 | −1.12 |
+| b (new = Y) | 4.81 | 5.50 | −0.69 |
+
+- **Gain −0.91**, spread 0.44: **rejected**; `wet3` stays 0.
+- **What they saw:** both, in nearly the same words: the rocks have "hard-edged, blown-white patches ... like crumpled foil or chrome" (shots 2, 3, 5–8), where "real wet stone at dusk has a soft, graded sheen ... it never breaks into scattered white flakes". The gloss also lit the clover pattern on the bank mounds into "pale, flat leaf prints ... like decals", and washed the moss off the boulder tops ("bare grey stone"). Critic a: "a soft version of X's sheen on Y's materials would beat both".
+- **Stop rule:** rounds 71 (+0.00) and 72 (−0.91) are both under +0.3, so M14.3 stops. The rocks stay as in round 68. Next: the candle (round 73, `candle=1`).
