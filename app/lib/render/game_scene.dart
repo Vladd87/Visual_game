@@ -525,7 +525,7 @@ class GameScene {
     _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.25));
     // M14: the lantern's rings, bow swell and meniscus (water.fmat LanternWaves).
     _waterMat!.parameters.setFloat('lw_speed', _tune('lwspeed', 0.0025));
-    _waterMat!.parameters.setFloat('lw_v2', _tune('lwv2', 0.0));
+    _waterMat!.parameters.setFloat('lw_v2', _tune('lwv2', 1.0));
     _waterMat!.parameters.setFloat('lw_bow', _tune('lwbow', 0.01));
     _waterMat!.parameters.setFloat('lw_meniscus', _tune('lwmen', 0.0015));
     _waterMat!.parameters.setFloat('flow2', _flow2 ? 1.0 : 0.0);
@@ -1113,7 +1113,7 @@ class GameScene {
       final u = w.flow.velocityAt(w.lantern.pos, t);
       final rel = w.lantern.vel - u;
       _waterMat!.parameters.setVec4('lw_motion',
-          vm.Vector4(rel.x, -rel.y, _tune('lwbob', 0.0004), _lwOn ? 1.0 : 0.0));
+          vm.Vector4(rel.x, -rel.y, _tune('lwbob', 0.00025), _lwOn ? 1.0 : 0.0));
     }
 
     // Fireflies: hover, blink; collected ones spiral up into the lantern and

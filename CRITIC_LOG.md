@@ -2079,3 +2079,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Gain +0.03**, spread 0.56: **kept**; on by default (`?lwake=0`: round 66). It is also the user's own ask.
 - **What they saw:** critic b: "a floating object always disturbs the surface" (ref02, ref11); round 66's lantern "sits on undisturbed mirror water, which makes it look pasted in", and round 67's sits lower, "less like a stand under a box sitting on a mirror". Critic a read the same rings as "a centred target", "a game effect". Both: the rings are "perfect circles centred on the lantern".
 - **Stop rule:** one slow round; one more attempt (round 68): broken, uneven rings (arcs of varying strength, a wobbling radius), fainter bobbing rings.
+
+## Round 68: the lantern's rings broken up (M14.1 v2)
+
+**What changed** (on round 67, `?lwv2=1`): each ring breaks into arcs of uneven strength and its radius wobbles (fixed at its birth, so it keeps its shape as it spreads); the bobbing rings are fainter (0.25 mm, was 0.4 mm).
+
+**Panel** (vs `captures/round-67`, order flipped; packets without `device/`)
+
+| Critic | Round 68 (new) | Round 67 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.50 | 5.58 | −0.08 | 5.5 vs 5.75 |
+| b (new = Y) | 5.41 | 5.22 | +0.19 | 5.5 vs 5.0 |
+
+- **Gain +0.05**, spread 0.27: **kept**; on by default (`?lwv2=0`: round 67).
+- **What they saw:** critic b: round 67 "keeps drawing clean concentric rings centred on the lantern, like a target ... a ripple-emitter effect"; round 68's water by the lantern "carries ordinary flow ripples instead". Critic a liked round 67's rings ("the lantern looks like it is in the water rather than on it"), but found them "too even and too perfectly circular".
+- **Both, on the stream:** "rings around rocks where there should be downstream wakes", "no flow direction" (the next step).
+- **Stop rule:** rounds 67 (+0.03) and 68 (+0.05) are both under +0.3, so M14.1 stops.
