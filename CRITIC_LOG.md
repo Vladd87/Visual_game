@@ -2245,3 +2245,53 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 | 6. Grass mat | 77 (−0.02) | no |
 
 The final build is round 73. Every round's critics still named the same top giveaways: the lantern's reflection is a soft smear where the photos show a broken column of glints, and the banks are instanced game terrain.
+
+## Round 78: a glitter path under the lantern (M15.1)
+
+**What changed** (on round 73, `?sparkle=6`): sharp glints wherever a small ripple facet mirrors the lantern into the eye. Each pixel tests its own facet slope against the slope that would reflect the lantern (the half-vector), so hits are sparse and hard-edged. The facets are stretched along the view, so the glints run toward the camera.
+
+**Panel** (vs `captures/round-73`, order flipped; packets without `device/`)
+
+| Critic | Round 78 (new) | Round 73 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.52 | 5.67 | −0.16 | 5.5 vs 6.0 |
+| b (new = Y) | 5.61 | 5.38 | +0.24 | 4.8 vs 4.5 |
+
+- **Gain +0.04**, spread 0.39: **kept**; `sparkle` now defaults to 6.
+- **What they saw:** both critics saw the glints, but as a hairline: a thread about 10 % of the lantern's width running straight down from its centre, "what a point light produces in a renderer". A paper lantern is a lit panel, so its reflection should be as wide as the lantern and broken by ripples (ref02). Critic b still preferred it to round 73's unbroken warm slab.
+
+## Round 79: see-through shallows (M15.2)
+
+**What changed** (on round 78, `?clear=2&cleard=0.35`): less absorption. Over shallow water seen steeply, the mirror also gives way by up to 60 % and the bed is lifted by up to 80 %.
+
+**Panel** (vs `captures/round-78`)
+
+| Critic | Round 79 (new) | Round 78 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 4.75 | 5.47 | −0.72 | 4.5 vs 5.5 |
+| b (new = Y) | 5.56 | 5.28 | +0.28 | 5.5 vs 5.0 |
+
+- **Gain −0.22**, spread 1.00: **rejected**.
+- **What they saw:**
+  - Critic b liked seeing the bed from above (ref07, ref08) and the lantern's light falling on it.
+  - Both critics objected that the bed shows even under the bright sky reflection, "milky, like a double exposure", "dry gravel under cellophane".
+  - Critic a: at dusk the bed should be darker than the wet bank, and the rocks lost their mirror images.
+  - The common fix: show the bed only where the reflection is dark. That is what plain Fresnel does, without cutting the mirror or lifting the bed. That is v2 (round 81).
+
+## Round 80: the glitter path as wide as the lantern (M15.1 v3)
+
+**What changed** (on round 78, `?spw=0.05`): each pixel aims at the point of the paper nearest its flat-water reflected ray, not at the lantern's centre, so glints fill the lantern's whole mirror image. The slope window is tighter and the glints are stretched sideways into short dashes.
+
+**Panel** (vs `captures/round-78`)
+
+| Critic | Round 80 (new) | Round 78 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.09 | 5.41 | −0.31 | 5.0 vs 5.5 |
+| b (new = Y) | 5.28 | 4.97 | +0.31 | 5.0 vs 4.5 |
+
+- **Gain +0.00**, spread 0.62: **rejected**; `spw` stays 0.
+- **What they saw:**
+  - Critic b measured what was intended: the same light spread over the lantern's width instead of a centred thread (21 % vs 45–58 % of the bright pixels in the central column), which it judged more photographic.
+  - Critic a read the same patch as "a pixel-scale stipple ... a noisy rectangle pasted on otherwise smooth water".
+  - Both called the texture speckle where ref01 shows horizontal dashes.
+- **Stop rule:** rounds 78 (+0.04) and 80 (+0.00) are both under +0.3, so M15.1 stops; the glitter stays as round 78.
