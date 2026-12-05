@@ -384,3 +384,21 @@ Six steps, each a URL switch judged by the blind panel against the best round, k
 6. **Grass mat**: mixed blades and dead stems, watching the phone's triangle count (M13.1).
 
 The final APK is rebuilt at the end, as the user is testing on the phone.
+
+**Results** (CRITIC_LOG, rounds 67–77; the final build is round 73):
+
+| Step | Rounds | Outcome |
+|---|---|---|
+| 1. Lantern in the water | 67 +0.03, 68 +0.05 | **kept** (`lwake`, `lwv2` on) |
+| 2. Moving water | 69 −0.11, 70 +0.00 | off (`flow2`, `wakev3`) |
+| 3. Wet rocks | 71 +0.00, 72 −0.91 | off (`wet3`) |
+| 4. Candle | 73 +0.01, 74 −0.16 | **kept** at round 73 (`candle` 1) |
+| 5. Rain rings | 75 −0.04, 76 −0.08 | off (`rain3`) |
+| 6. Grass mat | 77 −0.02 | off (`thatch`) |
+
+Decisions:
+- **Rock wakes v3** follow the current's heading averaged on a ring round each rock: the local direction bends round the stone and curled the trail into rings (first v3 preview). Still lost; the critics split on whether flow-aligned chop reads as current or as a tiled texture.
+- **Wet rocks v2** at `wet3=2` was a deliberate overshoot after v1 was invisible at critic size. It read as foil, so the effect has no working middle at this view: the Fresnel term is 2–4 % looking down, and anything strong enough to see lights the ground textures' patterns too.
+- **Grass mat: stopped after one round** rather than two. It costs about 1 M triangles. It lost by hiding the puddles' sky sheen, and a sparser retry would be cheaper but less visible. The critics' bank complaint is about the clumps' shape and spacing, not the bare ground between them.
+- **All rejected switches stay in the code, off**, as with earlier milestones: `?flow2=1&wakev3=1`, `?wet3=1|2`, `?candle=2`, `?rain3=1|2`, `?thatch=1`.
+- **The phone cost of what shipped:** the lantern waves add one loop of 8 rings plus a box distance per water pixel within 60 cm of the lantern. The candle is a few more ALU ops on the paper. Neither adds draws, textures or geometry.

@@ -101,9 +101,27 @@ You asked for the four items I proposed after M12. Items 1–3 fix what you saw 
 - **The phone cost (not measured, as agreed):** item 1 takes about 40 % of the plant triangles off the denser M12 banks. The new reflection adds four texture samples and one box test per water pixel, about as much as the glitter path already does. `?glints=0` is the switch if it shows in the frame time.
 - **On the phone:** at your request the final release was rebuilt with all of M13 (`releases/lantern-final-release.apk`). Nothing in M13 has been seen on the phone yet.
 
+## M14: more lifelike
+
+You asked for all six proposed items, and for the lantern to disturb the water instead of hovering over it. Each item went through the blind critic loop against the best round.
+
+| Item | Rounds | Gain | Outcome |
+|---|---|---|---|
+| 1. The lantern in the water | 67, 68 | +0.03, +0.05 | **kept** |
+| 2. Moving water (current seams, wakes behind rocks) | 69, 70 | −0.11, +0.00 | off |
+| 3. Wet rocks (soaked waterline, sky sheen, rim highlights) | 71, 72 | +0.00, −0.91 | off |
+| 4. A candle inside the lantern | 73, 74 | +0.01, −0.16 | **kept** (round 73) |
+| 5. Rain rings of varied size | 75, 76 | −0.04, −0.08 | off |
+| 6. A denser grass mat with dead stems | 77 | −0.02 | off |
+
+- **The lantern in the water:** it now floats 8 mm deep instead of sitting on the surface, so its bobbing no longer lifts it clear. It sheds broken rings as it bobs; when you nudge it, the rings it leaves behind form a V-shaped wake, with a swell ahead of it, and a thin meniscus runs round the tray. A lantern simply carried by the current makes no wake, as on real water.
+- **The candle:** the paper is brightest low down, where the flame is, fading to a quarter at the rim, and the bright spot sways a little. One critic liked the near-clipping face and the halo ("the way a real exposure would"); the other found the halo too wide. A smaller, hotter flame over dimmer paper lost to it.
+- **What did not work:** the moving water's chop split the critics (one saw current, the other a tiled texture). The wet rocks were either invisible or, stronger, "crumpled foil". Varied rain rings left the dark water emptier, and smaller, denser ones read as grain. The grass mat hid the puddles' sky sheen and cost about a million triangles.
+- **On the phone:** the final release is rebuilt with round 73 (`releases/lantern-final-release.apk`). Nothing from M14 has been seen on the phone yet.
+
 ## What still gives it away
 
-These are ranked by how often the M12 and M13 critics named them (rounds 57–66):
+These are ranked by how often the M12–M14 critics named them (rounds 57–77):
 
 1. **The water** reads as "a smeared, painted mirror" or "a glossy floor": no current lines and no wakes behind rocks. Since round 66 the lantern's reflection is a column broken by the ripples, but it is still shorter and softer than in the photos, which show glints running toward the camera (ref02, ref11). The rain rings are soft and identical. Critics put the gain from fixing this at +1.0 to +1.5, the largest single item.
 2. **The grass:** identical, opaque, dark-bladed procedural clumps spaced evenly over a clover-like ground texture. Critics want "dense, layered, mixed growth with dead material" (ref03, ref04). The new moss, weeds and leaves did not change that impression, because the grass is still most of the bank.
@@ -113,15 +131,14 @@ These are ranked by how often the M12 and M13 critics named them (rounds 57–66
 
 ## What would raise the score next
 
-My estimates, ranked by expected gain per unit of work:
+My estimates, ranked by expected gain per unit of work. M14 tried moving water, wet stone and a grass mat as additions over the existing surfaces, and each lost or tied; what is left points at replacing things rather than layering on them.
 
-1. **Moving water** (about +0.75–1.5): current lines, V-shaped wakes behind rocks and the lantern, and denser rain dimpling, which would also stretch the lantern's reflection toward the camera. M13 broke the reflection into a banded column (round 66, +0.08), but the surface around it still reads as a still mirror. Both round 66 critics put this first.
-2. **A continuous grass mat** (about +0.5 on the inner screen): replace the evenly spaced procedural clumps with dense, mixed, overlapping growth with dead blades and thatch, so no bare ground shows between them.
-3. **Wet stone** (about +0.3–0.5): a sky sheen on every upward face of rocks and banks, a dark waterline, and white edge highlights, in place of the broad milky sheen.
-4. **Moss grain** (about +0.25): keep round 63's moss shape and green, and add a fine, fibrous, directional grain with fuzzy edges (ref08).
-5. **Mist in the air** (about +0.25–0.5): thin, uneven haze lit by the lantern, which neither M11 nor M12 managed without it reading as a filter.
+1. **A glitter path from the lantern** (about +0.75–1.0): every M14 critic, in all eleven rounds, named the lantern's soft reflection first or second. The photos break it into a long column of sharp, clipped glints running toward the camera on the ripple crests (ref02, ref11). That needs a narrow, very bright specular lobe on the fine ripples, not a brighter blur.
+2. **New grass clumps** (about +0.5 on the inner screen): the critics' complaint is the clumps themselves ("identical", "evenly spaced", "cards"), and the M14 mat between them only hid the puddles. Fewer, more varied clumps with uneven spacing would cost less than the mat did.
+3. **See-through shallows** (about +0.5): two M14 critics pointed out that, looking this steeply down, the stream should show its bed through the dark reflections, with the mirror strongest only toward the far water.
+4. **Mist in the air** (about +0.25–0.5): thin, uneven haze lit by the lantern, which no milestone has yet managed without it reading as a filter.
 
-Critics' own ceiling estimates stay at about 6.5–7, still short of 7.5. Before any of these, the M12 build needs a phone check for frame time with the denser banks.
+Critics' own ceiling estimates stay at about 6.5–7, still short of 7.5. Before any of these, the build needs a phone check for frame time with the M12 banks.
 
 ## Running on the phone
 

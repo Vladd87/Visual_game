@@ -2217,3 +2217,31 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Gain −0.08**, spread 0.47: **rejected**; `rain3` stays 0.
 - **What they saw:** opposite readings of the same water. Critic b: round 76's far water breaks "into finer, irregular facets" and its ring sets are "broken up by chop", where round 73's are "stamped decals". Critic a: round 76's far water is "covered in fine stipple, like grain or noise" (3–12 % more energy at the finest scale), and its rings "smeared into a milky sheen".
 - **Stop rule:** rounds 75 (−0.04) and 76 (−0.08) are both under +0.3, so M14.5 stops. Next: the grass mat (round 77, `thatch=1`).
+
+## Round 77: a denser grass mat with dead stems (M14.6)
+
+**What changed** (on round 73, `?thatch=1`): a low mat of short, leaning, part-dead tufts (16 blades, 60 % dead) on a fine grid over the banks, filling the ground between the clumps: 10,949 more tufts, about 1.05 M triangles.
+
+**Panel** (vs `captures/round-73`, order flipped; packets without `device/`)
+
+| Critic | Round 77 (new) | Round 73 | Difference |
+|---|---|---|---|
+| a (new = X) | 5.53 | 5.64 | −0.11 |
+| b (new = Y) | 6.06 | 6.00 | +0.06 |
+
+- **Gain −0.02**, spread 0.17: **rejected**; `thatch` stays off.
+- **What they saw:** neither critic saw a new grass mat; both saw the bank's tone change. The mat covers the ground between the clumps, so it also covers the puddles' sky sheen. Critic a missed that sheen ("Y's bank picks up a cool sky sheen ... X's bank stays matte and dry-looking while rain is hitting the water"). Critic b preferred the darker bank, where round 73's reads "like grey satin with a pale veil" and the water should be the brightest surface.
+- **Stopped after one round** (a decision, not the rule): a second try would have to be sparser to leave the puddles clear, which makes it still less visible, and the mat costs about a million triangles on a phone already carrying the M12 banks. The bank critique ("instanced grass clumps", "decal ground cover") needs new clump shapes, not more of them.
+
+## M14 summary
+
+| Step | Rounds | Kept |
+|---|---|---|
+| 1. The lantern in the water | 67 (+0.03), 68 (+0.05) | yes: draft, rings, bow and meniscus |
+| 2. Moving water | 69 (−0.11), 70 (+0.00) | no |
+| 3. Wet rocks | 71 (+0.00), 72 (−0.91) | no |
+| 4. The candle | 73 (+0.01), 74 (−0.16) | yes: round 73 |
+| 5. Rain rings | 75 (−0.04), 76 (−0.08) | no |
+| 6. Grass mat | 77 (−0.02) | no |
+
+The final build is round 73. Every round's critics still named the same top giveaways: the lantern's reflection is a soft smear where the photos show a broken column of glints, and the banks are instanced game terrain.
