@@ -2156,3 +2156,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Gain −0.91**, spread 0.44: **rejected**; `wet3` stays 0.
 - **What they saw:** both, in nearly the same words: the rocks have "hard-edged, blown-white patches ... like crumpled foil or chrome" (shots 2, 3, 5–8), where "real wet stone at dusk has a soft, graded sheen ... it never breaks into scattered white flakes". The gloss also lit the clover pattern on the bank mounds into "pale, flat leaf prints ... like decals", and washed the moss off the boulder tops ("bare grey stone"). Critic a: "a soft version of X's sheen on Y's materials would beat both".
 - **Stop rule:** rounds 71 (+0.00) and 72 (−0.91) are both under +0.3, so M14.3 stops. The rocks stay as in round 68. Next: the candle (round 73, `candle=1`).
+
+## Round 73: the candle (M14.4)
+
+**What changed** (on round 68, `?candle=1`): the paper's light falls off steeply up the box (a quarter at the rim) from a larger hot spot low in it, which sways a little with the flame.
+
+**Panel** (vs `captures/round-68`, order flipped; packets without `device/`)
+
+| Critic | Round 73 (new) | Round 68 | Difference |
+|---|---|---|---|
+| a (new = X) | 5.59 | 5.76 | −0.17 |
+| b (new = Y) | 5.59 | 5.41 | +0.19 |
+
+- **Gain +0.01**, spread 0.36: **kept**; on by default (`?candle=0`: round 68).
+- **What they saw:** the same change, judged both ways. Critic b: the face "partly blows out, the way a real exposure would" (pixels above 230: 8 → 170 in inner 1), with "a camera's halo in damp air" that warms the lit pebbles; round 68's lantern "looks pasted onto a flat scene". Critic a: the "wider, warmer halo" reads as bloom (10–25 levels brighter 60–140 px out), where "a small candle lantern seen without fog barely glows"; it liked the whiter core.
+- **Both, still:** "no hot spot from a flame inside", "the same brightness all over each face".
+- **Stop rule:** one slow round; one more attempt (round 74, `candle=2`): a smaller, hotter flame spot that clips, over dimmer paper, so the box gives off no more light in all.
