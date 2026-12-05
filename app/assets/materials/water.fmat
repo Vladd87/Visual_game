@@ -571,7 +571,9 @@ fragment {
     vec2 sStar = -H.xz / H.y;
     // The window: the paper's half-size seen from here, in slope units
     // (a facet tilt of a turns the ray by 2a).
-    float tol = 0.5 * (0.05 / dist) / (H.y * H.y);
+    // Capped (preview: right under the lantern the window was wider than
+    // the whole slope spread, a solid pale patch): even the core breaks.
+    float tol = min(0.5 * (0.05 / dist) / (H.y * H.y), 0.07);
     vec2 vh = v.xz;
     float lv = length(vh);
     vh = lv > 1e-4 ? vh / lv : vec2(0.0, 1.0);
@@ -581,7 +583,7 @@ fragment {
     highp vec2 b = q * vec2(19.0, 37.0) + vec2(-t * 0.09, t * 0.19) + 0.37;
     vec2 g = ((SampleSlope(a) - SampleSlope(a * 0.71 + 0.53)) * 0.6 +
               (SampleSlope(b) - SampleSlope(b * 0.71 + 0.29)) * 0.4) * material_params.sparkle_sigma;
-    vec2 sl = meanSlope + across * (g.x * 0.6) + vh * (g.y * 1.6);
+    vec2 sl = meanSlope + across * (g.x * 0.6) + vh * (g.y * 2.2);
     vec2 dv = sl - sStar;
     float e = length(dv) / tol;
     float hit = 1.0 - smoothstep(0.55, 1.0, e);
