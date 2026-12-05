@@ -2172,3 +2172,18 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **What they saw:** the same change, judged both ways. Critic b: the face "partly blows out, the way a real exposure would" (pixels above 230: 8 → 170 in inner 1), with "a camera's halo in damp air" that warms the lit pebbles; round 68's lantern "looks pasted onto a flat scene". Critic a: the "wider, warmer halo" reads as bloom (10–25 levels brighter 60–140 px out), where "a small candle lantern seen without fog barely glows"; it liked the whiter core.
 - **Both, still:** "no hot spot from a flame inside", "the same brightness all over each face".
 - **Stop rule:** one slow round; one more attempt (round 74, `candle=2`): a smaller, hotter flame spot that clips, over dimmer paper, so the box gives off no more light in all.
+
+## Round 74: the candle, a smaller hotter flame (M14.4 v2)
+
+**What changed** (on round 73, `?candle=2`): a smaller flame spot that clips, over paper dimmed toward the rim, so the box gives off no more light in all than round 73's.
+
+**Panel** (vs `captures/round-73`, order flipped; packets without `device/`)
+
+| Critic | Round 74 (new) | Round 73 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.28 | 5.59 | −0.31 | 4.5 vs 5.0 |
+| b (new = Y) | 5.72 | 5.73 | −0.02 | 5.5 vs 5.5 |
+
+- **Gain −0.16**, spread 0.30: **rejected**; the candle stays as round 73 (`candle` 1).
+- **What they saw:** both preferred round 73's brighter paper. Critic a: round 74's lantern is "a dim box with a hot top opening" with "hard edges against black water ... pasted in", where round 73's veiling glow is what "real night photos always show"; its warmer light on the nearby water blends into the reflections. Critic b: round 73's paper "clips towards cream-white with a warm fringe", as a dusk exposure would; round 74's is "a smaller, darker amber box ... tone-mapped".
+- **Stop rule:** rounds 73 (+0.01) and 74 (−0.16) are both under +0.3, so M14.4 stops. Next: rain rings (round 75, `rain3=1`).
