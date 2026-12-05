@@ -234,7 +234,7 @@ fragment {
       // The waterline: a few centimetres of soaked stone, darker than the
       // damp stone above (refs 01, 03).
       float soak = (1.0 - under) * (1.0 - smoothstep(0.0, 0.035, y)) * (1.0 - 0.5 * moss);
-      col *= mix(1.0, 0.62, soak * w3);
+      col *= mix(1.0, 0.62, soak * min(w3, 1.0));
       // The water film mirrors the sky where the stone turns away from the
       // camera (Fresnel), broken into patches where the film pools in the
       // stone's grain and is thin over its bumps.
@@ -254,7 +254,16 @@ fragment {
       vec3 Rm = reflect(-V, n);
       float Fm = pow(1.0 - clamp(dot(n, V), 0.0, 1.0), 5.0);
       float pts = smoothstep(0.55, 0.8, Rm.y) * Fm * rimE;
-      gGlint += (sky * F * film * 1.6 + material_params.sheen_sky * pts * 2.5) * w3 * (1.0 - under);
+      // v2 (wet3 = 2; round 71 at wet3 = 1 was invisible at critic size,
+      // "rocks matte, dry-looking" from both): rain soaks the whole stone
+      // darker and richer, the film keeps a faint sky gloss even where it
+      // faces the camera, and the rim points are brighter.
+      float w2 = clamp(w3 - 1.0, 0.0, 1.0);
+      float lum = dot(col, vec3(0.3, 0.55, 0.15));
+      col = max(mix(vec3(lum), col, 1.0 + 0.3 * w2), vec3(0.0)) * mix(1.0, 0.72, w2 * (1.0 - under));
+      w3 = min(w3, 1.0);
+      gGlint += (sky * F * film * 1.6 + material_params.sheen_sky * pts * (2.5 + 6.0 * w2)) * w3 * (1.0 - under);
+      gGlint += sky * (0.05 + F) * film * 5.0 * w2 * (1.0 - under);
       rough = mix(rough, rough * 0.6, film * w3);
     }
 

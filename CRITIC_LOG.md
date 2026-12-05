@@ -2127,3 +2127,17 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **What they saw:** both saw the same change and judged it opposite ways. Critic b: the fine chop "following the current" in the riffles beats round 68's "gel or liquid chrome", and it breaks reflection edges into jagged cells "exactly" as in ref11. Critic a: the same chop is "one even pattern of short parallel strokes ... like a tiled texture", which "cuts reflections into horizontal streaks", though "putting a riffle downstream of the rock bars is physically correct".
 - **Both, on round 68:** the rings round the two upstream rocks in shot 4 (from the base ripples bending round the stones), which neither v2 nor v3 removed.
 - **Stop rule:** rounds 69 (−0.11) and 70 (+0.00) are both under +0.3, so M14.2 stops. Next: wet rocks (round 71, `wet3=1`).
+
+## Round 71: wet rocks (M14.3)
+
+**What changed** (on round 68, `?wet3=1`): a soaked band a few centimetres above the waterline, a sky gloss on the water film where stone turns away from the camera (Fresnel, broken by the grain), and small sharp sky points on the rims.
+
+**Panel** (vs `captures/round-68`, order flipped; packets without `device/`)
+
+| Critic | Round 71 (new) | Round 68 | Difference |
+|---|---|---|---|
+| a (new = X) | 5.38 | 5.38 | +0.00 |
+| b (new = Y) | 5.75 | 5.75 | +0.00 |
+
+- **Gain +0.00**: **rejected**. Both critics scored every shot identically and found the two sets "the same build", differing only in animation phase; both still list "matte, dry-looking rocks" as a giveaway. The effect was too faint to survive the critics' image size: at this steep view the Fresnel term is 2–4 %.
+- **Stop rule:** one slow round; one more attempt (round 72, `wet3=2`): the whole stone soaked darker and richer, a faint sky gloss even facing the camera, brighter rim points.
