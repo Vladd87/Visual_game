@@ -603,6 +603,9 @@ fragment {
     vh = lv > 1e-4 ? vh / lv : vec2(0.0, 1.0);
     vec2 across = vec2(-vh.y, vh.x);
     highp vec2 q = vec2(dot(p, across), dot(p, vh));
+    // v3: half the across frequency, so each glint is a short sideways
+    // dash, as in ref02, not a pixel speck.
+    q.x *= sw > 0.0 ? 0.45 : 1.0;
     highp vec2 a = q * vec2(11.0, 23.0) + vec2(t * 0.06, -t * 0.15);
     highp vec2 b = q * vec2(19.0, 37.0) + vec2(-t * 0.09, t * 0.19) + 0.37;
     vec2 g = ((SampleSlope(a) - SampleSlope(a * 0.71 + 0.53)) * 0.6 +
