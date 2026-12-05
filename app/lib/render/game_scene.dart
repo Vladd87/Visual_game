@@ -529,6 +529,7 @@ class GameScene {
     _waterMat!.parameters.setFloat('sparkle_sigma', _tune('spsig', 0.35));
     _waterMat!.parameters.setFloat('clear', _tune('clear', 0.0));
     _waterMat!.parameters.setFloat('clear_depth', _tune('cleard', 0.2));
+    _waterMat!.parameters.setFloat('clear_refl', _tune('crefl', 1.0));
     // M14: the lantern's rings, bow swell and meniscus (water.fmat LanternWaves).
     _waterMat!.parameters.setFloat('lw_speed', _tune('lwspeed', 0.0025));
     _waterMat!.parameters.setFloat('lw_v2', _tune('lwv2', 1.0));

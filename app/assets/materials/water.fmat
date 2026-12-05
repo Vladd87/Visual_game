@@ -119,6 +119,9 @@ material {
     // M15.2 see-through shallows (0 = off).
     { type: float, name: clear, default: 0.0 },
     { type: float, name: clear_depth, default: 0.2 },
+    // v2 (round 79 critics: "milky bed under the bright sky reflection",
+    // "rocks lose their reflections"): 0 drops the mirror cut and the bed lift.
+    { type: float, name: clear_refl, default: 1.0 },
   ],
 }
 
@@ -750,8 +753,8 @@ fragment {
     float clr = material_params.clear;
     float shallowK = clr * (1.0 - smoothstep(0.02, material_params.clear_depth, thick0))
                    * smoothstep(0.35, 0.85, v.y);
-    vec3 trans = exp(-material_params.absorption * path * (1.0 - 0.45 * min(clr, 1.0)));
-    behind *= 1.0 + 0.8 * shallowK;
+    vec3 trans = exp(-material_params.absorption * path * (1.0 - 0.45 * min(clr, 1.0) - 0.25 * clamp(clr - 1.0, 0.0, 1.0)));
+    behind *= 1.0 + 0.8 * shallowK * material_params.clear_refl;
     vec3 light = material_params.ambient + LanternIrradiance(wp) * 0.35;
     vec3 scatter = material_params.murk * light * (1.0 - trans.g);
 
@@ -770,7 +773,7 @@ fragment {
     // the rock meshes, fixed in rock.fmat.)
     vec3 r = reflect(-v, nSky);
     vec3 reflected = mix(Sky(r, wp), mir.rgb, covered) * f * material_params.reflection;
-    reflected *= 1.0 - 0.6 * min(shallowK, 1.0);
+    reflected *= 1.0 - 0.6 * min(shallowK, 1.0) * material_params.clear_refl;
     // The lantern's own reflection along the full ripple tilt. The paper is
     // drawn unclipped, far below a real candle-lit paper's radiance, so its
     // mirror image (2.5 % at this view) would vanish; `lantern_mirror`
