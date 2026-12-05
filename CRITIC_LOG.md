@@ -2111,3 +2111,19 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **What they saw:** critic b found round 69's rock wakes "5–8 even, nearly perfect circles ... a stamped decal", and the "curl-noise-like whorls" in the sky reflection stronger. Critic a called it a tie, but also read the new arcs as "crisper concentric rings around the two stones", where "real flow around stones makes V-shaped wakes and boils, not neat circles" (ref03, ref10).
 - **Both, still:** "the water is a warped mirror"; critic b, new: at this steep view the water should be mostly see-through to the bed, not "a bright, opaque sky mirror".
 - **Stop rule:** one slow round; one more attempt (round 70): the crests behind the rocks become a torn trail of streaks running with the current (`wakev3=1`).
+
+## Round 70: moving water, wakes as streaks (M14.2 v3)
+
+**What changed** (on round 68, `?flow2=1&wakev3=1`): round 69's current seams, but the crests behind each rock become a torn trail of streaks running with the current. The trail follows the current's heading past the rock, averaged on a ring round it: the local direction bends round the stone and curled the first v3 preview into rings.
+
+**Panel** (vs `captures/round-68`, order flipped; packets without `device/`)
+
+| Critic | Round 70 (new) | Round 68 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.50 | 5.81 | −0.31 | 5.0 vs 5.5 |
+| b (new = Y) | 5.75 | 5.44 | +0.31 | 6.0 vs 5.5 |
+
+- **Gain +0.00**, spread 0.62: **rejected** (a gain must be above zero); `flow2` stays off.
+- **What they saw:** both saw the same change and judged it opposite ways. Critic b: the fine chop "following the current" in the riffles beats round 68's "gel or liquid chrome", and it breaks reflection edges into jagged cells "exactly" as in ref11. Critic a: the same chop is "one even pattern of short parallel strokes ... like a tiled texture", which "cuts reflections into horizontal streaks", though "putting a riffle downstream of the rock bars is physically correct".
+- **Both, on round 68:** the rings round the two upstream rocks in shot 4 (from the base ripples bending round the stones), which neither v2 nor v3 removed.
+- **Stop rule:** rounds 69 (−0.11) and 70 (+0.00) are both under +0.3, so M14.2 stops. Next: wet rocks (round 71, `wet3=1`).
