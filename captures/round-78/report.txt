@@ -1,0 +1,16 @@
+inner shot1 704.813s  luma=24.7±28.1 samplers<=13
+inner shot2 674.408s  luma=24.2±27.8 samplers<=13
+inner shot3 672.107s  luma=25.6±27.4 samplers<=13
+inner shot4 678.372s  luma=24.6±28.9 samplers<=13
+inner shot5 698.301s  luma=23.8±25.0 samplers<=13
+inner shot6 676.072s  luma=24.2±27.8 samplers<=13
+inner shot7 664.071s  luma=20.6±25.5 samplers<=13
+inner shot8 677.627s  luma=27.5±25.0 samplers<=13
+cover shot1 459.667s shot=1 t=7.00 d=1.67 ff=6 luma=35.4±35.4 samplers<=13
+cover shot2 609.71s shot=2 t=36.18 d=7.35 ff=10 luma=31.5±34.3 samplers<=13
+cover shot3 424.144s shot=3 t=16.62 d=3.59 ff=6 luma=34.7±34.8 samplers<=13
+cover shot4 443.574s shot=4 t=111.88 d=24.00 ff=27 luma=32.6±35.2 samplers<=13
+cover shot5 428.769s shot=5 t=72.51 d=16.50 ff=18 luma=29.2±31.3 samplers<=13
+cover shot6 403.793s shot=6 t=36.26 d=7.37 ff=10 luma=31.5±34.2 samplers<=13
+cover shot7 441.452s shot=7 t=152.50 d=32.00 ff=33 luma=27.7±31.4 samplers<=13
+cover shot8 407.948s shot=8 t=196.57 d=40.26 ff=43 luma=35.7±32.4 samplers<=13
