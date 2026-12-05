@@ -70,20 +70,24 @@ Future<List<PlantModel>> loadPlants() async {
 /// tuft repeated (critics' top giveaway since M6): the four M6 clumps, a tall
 /// sparse one, a short dense tuft and a flattened, mostly dead one. Dead
 /// blades are shorter, droop more and use the straw half of the texture.
-const int grassClumpVariants = 7;
+/// M15.3: two more, used only by grass stands (`?stands=1`): a tall wispy
+/// grass and a broad-bladed sedge.
+const int grassClumpVariants = 9;
 
 MeshGeometry buildGrassClumpVariant(int s) => switch (s) {
       0 || 1 || 2 || 3 => buildGrassClump(101 + s, blades: 16 + 4 * s, height: 0.09 + 0.02 * s, dead: 0.12),
       4 => buildGrassClump(211, blades: 10, height: 0.2, dead: 0.2, leanMin: 0.35),
       5 => buildGrassClump(223, blades: 28, height: 0.07, dead: 0.05, spread: 0.012),
       6 => buildGrassClump(237, blades: 14, height: 0.08, dead: 0.7, leanMin: 0.6),
+      7 => buildGrassClump(241, blades: 9, height: 0.27, dead: 0.25, leanMin: 0.15, width: 0.7),
+      8 => buildGrassClump(257, blades: 12, height: 0.14, dead: 0.1, leanMin: 0.3, width: 2.2, spread: 0.01),
       // M14.6: thatch, the low mat of short, mostly dead and flattened
       // blades that fills the ground between stands (refs 03, 04).
       _ => buildGrassClump(311, blades: 16, height: 0.04, dead: 0.6, leanMin: 0.8, spread: 0.035),
     };
 
 MeshGeometry buildGrassClump(int seed,
-    {int blades = 14, double height = 0.13, double dead = 0.0, double leanMin = 0.25, double spread = 0.018}) {
+    {int blades = 14, double height = 0.13, double dead = 0.0, double leanMin = 0.25, double spread = 0.018, double width = 1.0}) {
   final rnd = math.Random(seed);
   const segs = 3;
   final pos = <double>[];
@@ -99,7 +103,7 @@ MeshGeometry buildGrassClump(int seed,
     final h = height * (0.55 + 0.6 * rnd.nextDouble()) * (isDead ? 0.8 : 1.0);
     // How far the tip arches out, x height; dead blades droop further.
     final lean = leanMin + 0.55 * rnd.nextDouble() + (isDead ? 0.35 : 0.0);
-    final w0 = 0.0028 + 0.0022 * rnd.nextDouble();
+    final w0 = (0.0028 + 0.0022 * rnd.nextDouble()) * width;
     final first = pos.length ~/ 3;
     for (var s = 0; s <= segs; s++) {
       final t = s / segs;
@@ -193,7 +197,8 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
     int scanGrassVariants = 0,
     int weedVariants = 0,
     int nettleVariants = 0,
-    bool thatch = false}) {
+    bool thatch = false,
+    bool stands = false}) {
   final out = <PlantPlacement>[];
   const span = 2.6;
 
@@ -280,6 +285,13 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
             _hash(i, j, 6) * math.pi * 2,
             tiltX: wz * lean, tiltZ: -wx * lean);
       } else if (o < 2.5) {
+        // M15.3: grass in stands instead (below); a few loners between.
+        if (stands) {
+          if (r > 0.012 || !clearOfRocks(p, 0.03)) continue;
+          place(PlantKind.grass, grassVariant(p, i, j, r), p, (0.6 + 0.6 * _hash(i, j, 5)) * heightZone(p),
+              _hash(i, j, 6) * math.pi * 2);
+          continue;
+        }
         // Stands of grass (up to most cells) separated by bare patches.
         final density = banks2
             ? 0.75 * _smooth(0.5, 0.68, patch) * (1 - 0.4 * (o / 2.5)) + 0.015
@@ -311,7 +323,7 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
           final b = _hash(i, j, 15) * math.pi * 2;
           final off = 0.015 + 0.02 * _hash(i, j, 16);
           final q = V2(p.x + math.cos(b) * off, p.y + math.sin(b) * off);
-          final v2 = (variant + 1 + (_hash(i, j, 17) * 3).floor()) % grassClumpVariants;
+          final v2 = (variant + 1 + (_hash(i, j, 17) * 3).floor()) % 7;  // the M11 shapes only
           final l2 = 0.1 + 0.25 * _hash(i, j, 18);
           place(PlantKind.grass, grassVariants < grassClumpVariants ? v2 % grassVariants : v2, q, size * (0.55 + 0.3 * _hash(i, j, 19)),
               _hash(i, j, 20) * math.pi * 2,
@@ -320,6 +332,7 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
       }
     }
   }
+  if (stands) _grassStands(c, place, clearOfRocks, outside, heightZone, dEnd, span, scanGrassVariants: useScan ? scanGrassVariants : 0);
   // Coarse grids: ferns and sorrel.
   for (final (kind, cell, oMin, oMax, prob) in const [
     (PlantKind.fern, 0.42, 0.08, 1.4, 0.55),
@@ -375,6 +388,77 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
     }
   }
   return out;
+}
+
+/// M15.3: grass grows in stands (tussocks), not one tuft per grid cell:
+/// critics kept seeing "evenly spaced clumps" (rounds 50-77). Stand centres
+/// on a coarse jittered grid, most cells empty; each stand has one character
+/// (lush and tall, short and dense, dry and flattened, sedge, scanned) and
+/// 3-14 tufts packed toward its middle, the tallest at the centre, so the
+/// banks show clusters of very different sizes with bare ground between.
+void _grassStands(Course c, _Place place, bool Function(V2, double) clearOfRocks, double Function(V2) outside,
+    double Function(V2) heightZone, double dEnd, double span,
+    {int scanGrassVariants = 0}) {
+  const cell = 0.3;
+  for (var i = (-2.5 / cell).floor(); i * cell < dEnd; i++) {
+    final d0 = i * cell;
+    final cx = c.centerX(d0.clamp(0.0, c.length));
+    for (var j = (-span / cell).floor(); j * cell <= span; j++) {
+      final ctr = V2(cx + (j + _hash(i, j, 701)) * cell, d0 + _hash(i, j, 702) * cell);
+      final o = outside(ctr);
+      if (o < 0.1 || o > 2.5) continue;
+      final patch = _patch(ctr, 5);
+      // Stands crowd where the ground is grassy, thin out further back.
+      final pr = (0.2 + 0.75 * _smooth(0.4, 0.7, patch)) * (1 - 0.35 * (o / 2.5));
+      if (_hash(i, j, 703) > pr) continue;
+      final k = _hash(i, j, 704);
+      final kn = _noise(ctr, 0.9, 17);
+      // Character: (variants, size, tuft count, radius, lean).
+      final List<int> vs;
+      double size, radius, lean;
+      int n;
+      if (scanGrassVariants > 0 && k < 0.2) {
+        vs = const [-1];
+        size = 0.9; n = 2 + (_hash(i, j, 705) * 3).floor(); radius = 0.07; lean = 0.12;
+      } else if (kn > 0.62 && k < 0.7) {
+        vs = const [6, 6, 3];
+        size = 0.9; n = 4 + (_hash(i, j, 705) * 6).floor(); radius = 0.12; lean = 0.4;
+      } else if (kn < 0.35 && k < 0.55) {
+        vs = const [7, 4, 2];
+        size = 1.0; n = 3 + (_hash(i, j, 705) * 5).floor(); radius = 0.08; lean = 0.08;
+      } else if (k > 0.85) {
+        vs = const [8, 8, 1];
+        size = 1.0; n = 3 + (_hash(i, j, 705) * 5).floor(); radius = 0.06; lean = 0.1;
+      } else {
+        vs = const [5, 0, 1, 2, 3];
+        size = 0.85 + 0.4 * _hash(i, j, 706); n = 5 + (_hash(i, j, 705) * 10).floor(); radius = 0.06 + 0.1 * _hash(i, j, 707); lean = 0.12;
+      }
+      final hz = heightZone(ctr);
+      for (var t = 0; t < n; t++) {
+        // Packed toward the middle: radius ~ u^0.7 leaves a dense core.
+        final u = _hash(i * 31 + t, j, 710);
+        final rr = radius * math.pow(u, 0.7);
+        final a = _hash(i * 31 + t, j, 711) * math.pi * 2;
+        final p = V2(ctr.x + math.cos(a) * rr, ctr.y + math.sin(a) * rr);
+        if (outside(p) < 0.08 || !clearOfRocks(p, 0.03)) continue;
+        // Tallest at the centre, shorter toward the rim.
+        final sc = size * hz * (1.25 - 0.55 * (rr / radius)) * (0.8 + 0.4 * _hash(i * 31 + t, j, 712));
+        final la = _hash(i * 31 + t, j, 713) * math.pi * 2;
+        // Rim tufts lean outward, away from the stand's middle.
+        final l = lean + 0.25 * (rr / radius) * _hash(i * 31 + t, j, 714);
+        final tx = math.cos(a) * l * 0.7 + math.cos(la) * l * 0.3;
+        final tz = math.sin(a) * l * 0.7 + math.sin(la) * l * 0.3;
+        final v = vs[(_hash(i * 31 + t, j, 715) * vs.length).floor() % vs.length];
+        if (v < 0) {
+          place(PlantKind.scanGrass, (_hash(i * 31 + t, j, 716) * scanGrassVariants).floor() % scanGrassVariants, p,
+              sc, _hash(i * 31 + t, j, 717) * math.pi * 2,
+              tiltX: tz, tiltZ: -tx);
+        } else {
+          place(PlantKind.grass, v, p, sc, _hash(i * 31 + t, j, 717) * math.pi * 2, tiltX: tz, tiltZ: -tx);
+        }
+      }
+    }
+  }
 }
 
 typedef _Place = void Function(PlantKind kind, int variant, V2 p, double scale, double yaw,
