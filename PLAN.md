@@ -402,3 +402,14 @@ Decisions:
 - **Grass mat: stopped after one round** rather than two. It costs about 1 M triangles. It lost by hiding the puddles' sky sheen, and a sparser retry would be cheaper but less visible. The critics' bank complaint is about the clumps' shape and spacing, not the bare ground between them.
 - **All rejected switches stay in the code, off**, as with earlier milestones: `?flow2=1&wakev3=1`, `?wet3=1|2`, `?candle=2`, `?rain3=1|2`, `?thatch=1`.
 - **The phone cost of what shipped:** the lantern waves add one loop of 8 rings plus a box distance per water pixel within 60 cm of the lantern. The candle is a few more ALU ops on the paper. Neither adds draws, textures or geometry.
+
+
+### M15: the giveaways every M14 critic named (user: "Continue")
+
+M14's additions over existing surfaces lost or tied; the critics' standing complaints point at replacing things instead. Order by how often they were named in rounds 67–77, same loop and stop rule as M14:
+
+1. **Lantern sparkle** (`?sparkle=`): the lantern as a small light seen in many tiny facets, each lit only if its slope sends the eye's ray into the paper (within the paper's angular size of the half vector). A solid core under the lantern breaking into sparse, hard-edged, clipping dashes toward the camera. Decision: an analytic half-vector test, not a ray into the mirrored box (the M13 approach), because the box test only ever tilts a smooth image; the window here is a small fraction of the slope spread, so most of the water misses and the hits are sharp.
+2. **See-through shallows**: at this steep view water reflects 2–4 %, so the bed should show through the dark reflections, the mirror strongest toward the far water (two M14 critics).
+3. **New grass clumps**: fewer, more varied clumps with uneven spacing in place of the identical, evenly spaced ones (the mat between them lost in round 77).
+
+The final APK is rebuilt at the end.

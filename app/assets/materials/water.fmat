@@ -108,6 +108,12 @@ material {
     { type: float, name: lw_v2, default: 0.0 },
     { type: float, name: lw_bow, default: 0.006 },
     { type: float, name: lw_meniscus, default: 0.0015 },
+    // M15.1: sharp glints from the lantern (every M14 critic: "a soft
+    // smear, not a broken column of sharp glints", ref02). sparkle is their
+    // brightness in units of the lantern's light (0 = off), sparkle_sigma
+    // the spread of the fine facet slopes (how far the column reaches).
+    { type: float, name: sparkle, default: 0.0 },
+    { type: float, name: sparkle_sigma, default: 0.2 },
   ],
 }
 
@@ -542,6 +548,48 @@ fragment {
     return lm * ff;
   }
 
+  // M15.1: the lantern as a small light seen in many tiny facets. A facet
+  // mirrors the lantern into the eye only if its slope is within the
+  // lantern's angular size of the one slope that does it (the half vector).
+  // A fine, drifting slope field, finer than the ripples the reflection
+  // already follows, tilts every point; where it lands inside that window
+  // the point lights, hard-edged and bright enough to clip. Under the
+  // lantern the slope needed is small, so most points match: a solid
+  // core. Toward the camera it grows, so only the steepest crests match:
+  // the column breaks into sparse dashes. Across the view the needed slope
+  // changes fast, so the column stays narrow; the facets are crests seen
+  // obliquely, steeper along the view, which stretches it toward the eye.
+  vec3 LanternSparkle(highp vec2 p, highp vec3 wp, vec3 v, vec2 meanSlope, highp float t) {
+    highp vec3 lc = material_params.lantern_pos + vec3(0.0, 0.03, 0.0);
+    highp vec3 lw = lc - wp;
+    float dist = float(length(lw));
+    if (dist > 1.6 || lw.y <= 0.0) return vec3(0.0);
+    vec3 L = vec3(lw / dist);
+    vec3 H = normalize(v + L);
+    if (H.y < 0.2) return vec3(0.0);
+    // The slope that mirrors the lantern's centre into the eye.
+    vec2 sStar = -H.xz / H.y;
+    // The window: the paper's half-size seen from here, in slope units
+    // (a facet tilt of a turns the ray by 2a).
+    float tol = 0.5 * (0.05 / dist) / (H.y * H.y);
+    vec2 vh = v.xz;
+    float lv = length(vh);
+    vh = lv > 1e-4 ? vh / lv : vec2(0.0, 1.0);
+    vec2 across = vec2(-vh.y, vh.x);
+    highp vec2 q = vec2(dot(p, across), dot(p, vh));
+    highp vec2 a = q * vec2(11.0, 23.0) + vec2(t * 0.06, -t * 0.15);
+    highp vec2 b = q * vec2(19.0, 37.0) + vec2(-t * 0.09, t * 0.19) + 0.37;
+    vec2 g = ((SampleSlope(a) - SampleSlope(a * 0.71 + 0.53)) * 0.6 +
+              (SampleSlope(b) - SampleSlope(b * 0.71 + 0.29)) * 0.4) * material_params.sparkle_sigma;
+    vec2 sl = meanSlope + across * (g.x * 0.6) + vh * (g.y * 1.6);
+    vec2 dv = sl - sStar;
+    float e = length(dv) / tol;
+    float hit = 1.0 - smoothstep(0.55, 1.0, e);
+    // Fresnel at the facet, and the paper's brighter lower half.
+    float ff = 0.025 + 0.975 * pow(1.0 - clamp(dot(H, v), 0.0, 1.0), 5.0);
+    return material_params.lantern_light * (hit * ff * 40.0);
+  }
+
   // Planar reflection sampled at a ripple-displaced world point.
   vec4 Mirror(highp vec3 wp, vec2 slope) {
     if (planar_reflection_info.params.x < 0.5) return vec4(0.0);
@@ -724,6 +772,9 @@ fragment {
     reflected += LanternMirror(wp, reflect(-v, nM)).rgb * fM * material_params.lantern_mirror * gain * blob;
     if (material_params.glints > 0.0) {
       reflected += LanternGlints(p, wp, v, slope * 0.42, t) * material_params.lantern_mirror * material_params.glints;
+    }
+    if (material_params.sparkle > 0.0) {
+      reflected += LanternSparkle(p, wp, v, slope * 0.42, t) * material_params.sparkle;
     }
 
     // --- foam ----------------------------------------------------------------------
