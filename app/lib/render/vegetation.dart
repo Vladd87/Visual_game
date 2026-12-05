@@ -287,7 +287,7 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
       } else if (o < 2.5) {
         // M15.3: grass in stands instead (below); a few loners between.
         if (stands) {
-          if (r > 0.012 || !clearOfRocks(p, 0.03)) continue;
+          if (r > 0.03 || !clearOfRocks(p, 0.03)) continue;
           place(PlantKind.grass, grassVariant(p, i, j, r), p, (0.6 + 0.6 * _hash(i, j, 5)) * heightZone(p),
               _hash(i, j, 6) * math.pi * 2);
           continue;
@@ -394,7 +394,7 @@ List<PlantPlacement> vegetationPlacements(Course c, List<RockPlacement> rocks,
 /// critics kept seeing "evenly spaced clumps" (rounds 50-77). Stand centres
 /// on a coarse jittered grid, most cells empty; each stand has one character
 /// (lush and tall, short and dense, dry and flattened, sedge, scanned) and
-/// 3-14 tufts packed toward its middle, the tallest at the centre, so the
+/// 2-15 tufts packed toward its middle, the tallest at the centre, so the
 /// banks show clusters of very different sizes with bare ground between.
 void _grassStands(Course c, _Place place, bool Function(V2, double) clearOfRocks, double Function(V2) outside,
     double Function(V2) heightZone, double dEnd, double span,
@@ -409,7 +409,7 @@ void _grassStands(Course c, _Place place, bool Function(V2, double) clearOfRocks
       if (o < 0.1 || o > 2.5) continue;
       final patch = _patch(ctr, 5);
       // Stands crowd where the ground is grassy, thin out further back.
-      final pr = (0.2 + 0.75 * _smooth(0.4, 0.7, patch)) * (1 - 0.35 * (o / 2.5));
+      final pr = (0.4 + 0.6 * _smooth(0.35, 0.65, patch)) * (1 - 0.3 * (o / 2.5));
       if (_hash(i, j, 703) > pr) continue;
       final k = _hash(i, j, 704);
       final kn = _noise(ctr, 0.9, 17);
@@ -419,19 +419,19 @@ void _grassStands(Course c, _Place place, bool Function(V2, double) clearOfRocks
       int n;
       if (scanGrassVariants > 0 && k < 0.2) {
         vs = const [-1];
-        size = 0.9; n = 2 + (_hash(i, j, 705) * 3).floor(); radius = 0.07; lean = 0.12;
+        size = 0.9; n = 2 + (_hash(i, j, 705) * 4).floor(); radius = 0.09; lean = 0.12;
       } else if (kn > 0.62 && k < 0.7) {
         vs = const [6, 6, 3];
-        size = 0.9; n = 4 + (_hash(i, j, 705) * 6).floor(); radius = 0.12; lean = 0.4;
+        size = 0.9; n = 4 + (_hash(i, j, 705) * 7).floor(); radius = 0.14; lean = 0.4;
       } else if (kn < 0.35 && k < 0.55) {
         vs = const [7, 4, 2];
-        size = 1.0; n = 3 + (_hash(i, j, 705) * 5).floor(); radius = 0.08; lean = 0.08;
+        size = 1.0; n = 4 + (_hash(i, j, 705) * 5).floor(); radius = 0.1; lean = 0.08;
       } else if (k > 0.85) {
         vs = const [8, 8, 1];
-        size = 1.0; n = 3 + (_hash(i, j, 705) * 5).floor(); radius = 0.06; lean = 0.1;
+        size = 1.0; n = 3 + (_hash(i, j, 705) * 5).floor(); radius = 0.08; lean = 0.1;
       } else {
         vs = const [5, 0, 1, 2, 3];
-        size = 0.85 + 0.4 * _hash(i, j, 706); n = 5 + (_hash(i, j, 705) * 10).floor(); radius = 0.06 + 0.1 * _hash(i, j, 707); lean = 0.12;
+        size = 0.85 + 0.4 * _hash(i, j, 706); n = 5 + (_hash(i, j, 705) * 11).floor(); radius = 0.07 + 0.12 * _hash(i, j, 707); lean = 0.12;
       }
       final hz = heightZone(ctr);
       for (var t = 0; t < n; t++) {
