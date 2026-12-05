@@ -2202,3 +2202,18 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Gain −0.04**, spread 0.08: **rejected**; `rain3` stays 0.
 - **What they saw:** critic b could not tell the two apart ("a different ripple field of the same quality"). Critic a preferred round 73: its bright water breaks into "finer, irregular chop with small rain pits" and shows "more visible impact rings inside the dark tree reflections"; round 75's water there "more glassy". The size spread moved strength into fewer, bigger rings and left the dark water emptier.
 - **Stop rule:** one slow round; one more attempt (round 76, `rain3=2`): mostly small drops at full strength, a third more of them, the odd big one.
+
+## Round 76: rain rings, mostly small (M14.5 v2)
+
+**What changed** (on round 73, `?rain3=2`): a third more drops, mostly small at full strength, the odd big one; small rings die early.
+
+**Panel** (vs `captures/round-73`, order flipped; packets without `device/`)
+
+| Critic | Round 76 (new) | Round 73 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.25 | 5.56 | −0.31 | 5.0 vs 5.5 |
+| b (new = Y) | 5.66 | 5.50 | +0.16 | 5.5 vs 5.0 |
+
+- **Gain −0.08**, spread 0.47: **rejected**; `rain3` stays 0.
+- **What they saw:** opposite readings of the same water. Critic b: round 76's far water breaks "into finer, irregular facets" and its ring sets are "broken up by chop", where round 73's are "stamped decals". Critic a: round 76's far water is "covered in fine stipple, like grain or noise" (3–12 % more energy at the finest scale), and its rings "smeared into a milky sheen".
+- **Stop rule:** rounds 75 (−0.04) and 76 (−0.08) are both under +0.3, so M14.5 stops. Next: the grass mat (round 77, `thatch=1`).
