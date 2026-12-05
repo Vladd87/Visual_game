@@ -2187,3 +2187,18 @@ Final panel absolute about 5.5 (cover 5.8), from about 4.2 at the same capture s
 - **Gain −0.16**, spread 0.30: **rejected**; the candle stays as round 73 (`candle` 1).
 - **What they saw:** both preferred round 73's brighter paper. Critic a: round 74's lantern is "a dim box with a hot top opening" with "hard edges against black water ... pasted in", where round 73's veiling glow is what "real night photos always show"; its warmer light on the nearby water blends into the reflections. Critic b: round 73's paper "clips towards cream-white with a warm fringe", as a dusk exposure would; round 74's is "a smaller, darker amber box ... tone-mapped".
 - **Stop rule:** rounds 73 (+0.01) and 74 (−0.16) are both under +0.3, so M14.4 stops. Next: rain rings (round 75, `rain3=1`).
+
+## Round 75: rain rings of varied size and age (M14.5)
+
+**What changed** (on round 73, `?rain3=1`): drops from drizzle to large (many small, few big, the big ones stronger), each ring dying out at its own radius, and a second fainter ring inside the bigger ones.
+
+**Panel** (vs `captures/round-73`, order flipped; packets without `device/`)
+
+| Critic | Round 75 (new) | Round 73 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 5.53 | 5.61 | −0.08 | 5.75 vs 6.0 |
+| b (new = Y) | 5.44 | 5.44 | +0.00 | 5.5 vs 5.5 |
+
+- **Gain −0.04**, spread 0.08: **rejected**; `rain3` stays 0.
+- **What they saw:** critic b could not tell the two apart ("a different ripple field of the same quality"). Critic a preferred round 73: its bright water breaks into "finer, irregular chop with small rain pits" and shows "more visible impact rings inside the dark tree reflections"; round 75's water there "more glassy". The size spread moved strength into fewer, bigger rings and left the dark water emptier.
+- **Stop rule:** one slow round; one more attempt (round 76, `rain3=2`): mostly small drops at full strength, a third more of them, the odd big one.
