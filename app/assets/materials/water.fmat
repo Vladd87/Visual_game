@@ -114,6 +114,8 @@ material {
     // the spread of the fine facet slopes (how far the column reaches).
     { type: float, name: sparkle, default: 0.0 },
     { type: float, name: sparkle_sigma, default: 0.2 },
+    // M15.1 v3: the paper's half-width (m); 0 = v2's point source.
+    { type: float, name: sparkle_w, default: 0.0 },
     // M15.2 see-through shallows (0 = off).
     { type: float, name: clear, default: 0.0 },
     { type: float, name: clear_depth, default: 0.2 },
@@ -564,6 +566,22 @@ fragment {
   // obliquely, steeper along the view, which stretches it toward the eye.
   vec3 LanternSparkle(highp vec2 p, highp vec3 wp, vec3 v, vec2 meanSlope, highp float t) {
     highp vec3 lc = material_params.lantern_pos + vec3(0.0, 0.03, 0.0);
+    float sw = material_params.sparkle_w;
+    if (sw > 0.0) {
+      // v3 (round 78 critics: "a hairline, ~10 % of the lantern's width,
+      // like a point light"): the paper is an area source. Aim at the point
+      // of the paper nearest the flat-water reflected ray, so the glints
+      // fill the lantern's whole mirror image and break it up, as in ref02.
+      highp vec3 c2 = material_params.lantern_pos + vec3(0.0, 0.08, 0.0);
+      vec3 R0 = vec3(-v.x, v.y, -v.z);
+      highp float tr = max(dot(c2 - wp, R0), 0.0);
+      highp vec3 m = wp + R0 * tr - c2;
+      vec2 rh = R0.xz;
+      float rl = length(rh);
+      rh = rl > 1e-4 ? rh / rl : vec2(1.0, 0.0);
+      highp vec3 ac = vec3(-rh.y, 0.0, rh.x);
+      lc = c2 + ac * clamp(dot(m, ac), -sw, sw) + vec3(0.0, clamp(m.y, -0.06, 0.06), 0.0);
+    }
     highp vec3 lw = lc - wp;
     float dist = float(length(lw));
     if (dist > 1.6 || lw.y <= 0.0) return vec3(0.0);
@@ -576,7 +594,10 @@ fragment {
     // (a facet tilt of a turns the ray by 2a).
     // Capped (preview: right under the lantern the window was wider than
     // the whole slope spread, a solid pale patch): even the core breaks.
-    float tol = min(0.5 * (0.05 / dist) / (H.y * H.y), 0.07);
+    // v3: the area source already spans the paper, so the window is only
+    // the glint's own size and stays tight.
+    float tol = sw > 0.0 ? min(0.5 * (0.012 / dist) / (H.y * H.y), 0.04)
+                         : min(0.5 * (0.05 / dist) / (H.y * H.y), 0.07);
     vec2 vh = v.xz;
     float lv = length(vh);
     vh = lv > 1e-4 ? vh / lv : vec2(0.0, 1.0);

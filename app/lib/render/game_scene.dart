@@ -523,7 +523,9 @@ class GameScene {
     _waterMat!.parameters.setFloat('glints', _tune('glints', 1.0) > 0 ? _tune('gbright', 1.5) : 0.0);
     _waterMat!.parameters.setFloat('glint_sigma', _tune('gsig2', 0.26));
     _waterMat!.parameters.setFloat('glint_blob', _tune('gblob', 0.25));
-    _waterMat!.parameters.setFloat('sparkle', _tune('sparkle', 0.0));
+    // M15.1: the glitter path (round 78 +0.04, kept).
+    _waterMat!.parameters.setFloat('sparkle', _tune('sparkle', 6.0));
+    _waterMat!.parameters.setFloat('sparkle_w', _tune('spw', 0.0));
     _waterMat!.parameters.setFloat('sparkle_sigma', _tune('spsig', 0.35));
     _waterMat!.parameters.setFloat('clear', _tune('clear', 0.0));
     _waterMat!.parameters.setFloat('clear_depth', _tune('cleard', 0.2));
