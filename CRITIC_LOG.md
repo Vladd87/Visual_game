@@ -2295,3 +2295,20 @@ The final build is round 73. Every round's critics still named the same top give
   - Critic a read the same patch as "a pixel-scale stipple ... a noisy rectangle pasted on otherwise smooth water".
   - Both called the texture speckle where ref01 shows horizontal dashes.
 - **Stop rule:** rounds 78 (+0.04) and 80 (+0.00) are both under +0.3, so M15.1 stops; the glitter stays as round 78.
+
+## Round 81: see-through shallows, absorption only (M15.2 v2)
+
+**What changed** (on round 78, `?clear=2&crefl=0`): only less absorption (the bed path's absorption cut to 30 %). The mirror is not weakened and the bed not lifted, so Fresnel alone decides: the bed shows where the reflection is dark and stays hidden under the bright sky.
+
+**Panel** (vs `captures/round-78`)
+
+| Critic | Round 81 (new) | Round 78 | Difference | Water, new vs old |
+|---|---|---|---|---|
+| a (new = X) | 4.97 | 5.41 | −0.44 | 5.0 vs 5.5 |
+| b (new = Y) | 6.12 | 5.95 | +0.17 | 5.5 vs 5.0 |
+
+- **Gain −0.13**, spread 0.61: **rejected**.
+- **What they saw:** both critics measured the same change, the water 10–20 % brighter and warmer where the lantern lights the bed, and judged it in opposite directions.
+  - Critic b: "shallow stream water seen from above is see-through" (ref06, ref08); the lit pebble pool anchors the lantern.
+  - Critic a: a "milky lilac veil" that greys out the foliage reflections; at dusk "a real paper lantern barely lights the water" (ref01).
+- **Stop rule:** rounds 79 (−0.22) and 81 (−0.13) are both under +0.3, so M15.2 stops; the water stays as round 78. Next: grass stands (round 82, `stands=1`).
