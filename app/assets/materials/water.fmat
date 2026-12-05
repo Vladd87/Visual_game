@@ -279,14 +279,18 @@ fragment {
     float a = dot(d, dir), b = dot(d, perp);
     if (a < -0.3 * R || a > 10.0 * R + 0.3) return vec2(0.0);
     const float tanT = 0.58, cosT = 0.865, sinT = 0.5;
-    float xn = (abs(b) - (0.9 * R + max(a, 0.0) * tanT)) * cosT;
+    // v2 (preview: ruled straight stripes): the arm wanders with the
+    // ripples and breaks up along its length.
+    vec2 wn = SampleSlope(p * 4.0 + vec2(0.31, 0.77)) - SampleSlope(p * 2.9 + vec2(0.53, 0.11));
+    float xn = (abs(b) - (0.9 * R + max(a, 0.0) * tanT)) * cosT + wn.x * 0.012;
     float lam = 0.014 + 0.012 * max(a, 0.0);
     if (xn > 0.6 * lam || xn < -4.0 * lam) return vec2(0.0);
     float k = 6.2831853 / lam;
     // A steep front at the arm, crests fading in behind it.
     float env = xn > 0.0 ? exp(-xn * xn / (0.09 * lam * lam)) : exp(xn / (1.6 * lam));
     float A = material_params.wake_amp * r.w * clamp(speed / 0.2, 0.0, 1.5)
-            * exp(-a / (5.0 * R + 0.12)) * smoothstep(-0.3 * R, 0.4 * R, a);
+            * exp(-a / (3.0 * R + 0.08)) * smoothstep(-0.3 * R, 0.4 * R, a)
+            * clamp(0.5 + 1.2 * wn.y, 0.0, 1.0);
     vec2 nArm = sign(b) * perp * cosT - dir * sinT;
     return nArm * (-A * k * env * sin(k * xn));
   }
